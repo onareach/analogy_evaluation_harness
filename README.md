@@ -1,40 +1,40 @@
 # Analogy Evaluation Harness (AEH)
 
-**Does fine-tuning FLAN-T5-large on formal semantic parsing, or on analogy material, change how well it solves analogy questions?**
+This repository contains the code, step-by-step procedures, and results of research conducted for ENG 617A, Introduction to Computational Linguistics, at the University of Nevada, Reno (Fall 2026). The Analogy Evaluation Harness (AEH) provides a framework for evaluating analogical reasoning in language models and reproducing the experiments reported here. This is the author’s independent work and does not imply endorsement by the university. The central research question was:
 
-This repository holds the code, the step-by-step procedure and the text-free results of a study of that question. One model, `google/flan-t5-large`, is evaluated as released and after four kinds of fine-tuning, on eight analogy benchmarks, two control sets and the SLOG semantic-parsing benchmark.
+**Does fine-tuning the FLAN-T5-large language model on formal semantic parsing, analogy tasks, or both change how well the model solves analogy questions?**
 
-**Principal findings.** Fine-tuning on semantic parsing alone lowered analogy accuracy. Interleaving instruction-following data with that training recovered most of the loss. Adding an analogy training corpus raised accuracy on conventional word-pair analogies, and did not raise it on narrative analogies or on SCAN.
+In this exploratory research project, one model, `google/flan-t5-large`, is evaluated using its pretrained weights and under four fine-tuning conditions. Each condition is evaluated on eight analogy benchmarks, two control datasets, and the SLOG semantic-parsing benchmark.
 
-The repository was prepared as the final project of ENG 617A, Introduction to Computational Linguistics, at the University of Nevada, Reno (Fall 2026). It is the author's own work; the university and the course do not endorse it.
+**Principal findings.** Fine-tuning on semantic parsing alone lowered analogy accuracy relative to the pretrained model. The condition that interleaved semantic parsing with instruction-following data recovered some of that loss. Both conditions that included analogy training improved accuracy on conventional word-pair analogies relative to the pretrained model, but neither improved accuracy on narrative or scientific analogies. The combined semantic-parsing, analogy, and instruction-following condition achieved the highest pooled analogy accuracy of the five conditions. Because training budgets and checkpoint-selection procedures differed, these findings do not isolate the effects of individual training components.
 
 ## The experiment
 
 | Condition | Training, starting from the pretrained model | SLOG / analogy / FIM updates | Checkpoint in the comparison |
 |---|---|---|---|
-| **A** | None | 0 / 0 / 0 | The released weights |
+| **A** | None | 0 / 0 / 0 | Pretrained weights released on Hugging Face |
 | **B** | SLOG (semantic parsing) only | 5,000 / 0 / 0 | Lowest SLOG development loss |
-| **C** | SLOG with FIM, four updates to one | 10,000 / 0 / 2,499 | Last checkpoint of a fixed length of training |
-| **D** | Analogy corpus with FIM, two to one | 0 / 2,500 / 1,250 | Last checkpoint of a fixed length of training |
-| **E** | SLOG, analogy corpus and FIM, four to two to one | 5,000 / 2,500 / 1,250 | Last checkpoint of a fixed length of training |
+| **C** | SLOG with FIM, four updates to one | 10,000 / 0 / 2,499 | Final checkpoint |
+| **D** | Analogy corpus with FIM, two to one | 0 / 2,500 / 1,250 | Final checkpoint |
+| **E** | SLOG, analogy corpus and FIM, four to two to one | 5,000 / 2,500 / 1,250 | Final checkpoint |
 
-Each condition was trained once, with one seed. No benchmark result was used to stop a training run or to choose a checkpoint or a setting.
+Each fine-tuning condition was run once with a single random seed. Condition B used an early-stopping rule based on SLOG development loss, but the rule did not trigger: training reached its cap of 5,000 SLOG updates, which also yielded the lowest development loss. Condition C reached the same cap in its first stage and was subsequently extended to 10,000 SLOG updates; early stopping was not enforced in the final continuation. Conditions D and E used fixed update budgets. The continuation of C was motivated by provisional evaluation results, rather than specified in advance. Update counts in the table refer to optimizer updates, not individual training examples.
 
 **Training data**
 
-- **SLOG**: 32,755 sentences paired with logical forms (B, C, E).
-- **FIM**: an instruction-following mixture, 8,522 examples drawn from the FLAN collection, interleaved with the other training so that fine-tuning does not erase the model's ability to follow instructions (C, D, E).
-- **The analogy training corpus**: 9,456 analogy tasks built for this study from four public sources, with every item of the evaluation benchmarks kept out (D, E).
+- **SLOG**: 32,755 sentences paired with logical forms (used in fine-tuning conditions B, C, E).
+- **FIM**: an instruction-following mixture, 8,522 examples drawn from the FLAN collection, interleaved with the other training with the aim of preserving the pretrained model’s instruction-following ability during fine-tuning (used in fine-tuning conditions C, D, E).
+- **The analogy training corpus**: 9,456 analogy tasks built for this study from four public sources, screened against the evaluation-item manifest to exclude benchmark overlap (used in fine-tuning conditions D, E).
 
 **Evaluation data**
 
-- **Eight analogy benchmarks**, 6,167 questions: SAT, U2, U4, Google, BATS (conventional word-pair analogies); SCAN (scientific and creative analogies); ARN and AnaloBench (narrative analogies).
-- **Two control sets**, 1,938 questions: PIQA and COPA. They are not analogy tasks; they show whether a change is specific to analogy.
-- **SLOG**: its test split (4,046 sentences) and its generalization split (17,000).
+- **Eight analogy benchmarks**, 6,167 questions: SAT, U2, U4, Google, BATS (conventional word-pair analogies); SCAN (Scientific and Creative Analogy, a benchmark of cross-domain word-pair analogies involving scientific relationships and metaphor); ARN and AnaloBench (narrative analogies).
+- **Two control sets**, 1,938 questions: PIQA and COPA. PIQA tests physical commonsense reasoning, and COPA tests causal commonsense reasoning. These non-analogy tasks provide a reference for whether changes in performance extend beyond analogy tasks.
+- **SLOG**: its in-distribution test split (4,046 sentences) and out-of-distribution generalization split (17,000 sentences), used to assess semantic parsing.
 
 ## Results
 
-Percentage correct, questions pooled, under the scoring rule fixed before any condition was trained.
+The table reports pooled (micro-averaged) accuracy as a percentage: each evaluation item receives equal weight. For the analogy benchmarks and controls, the scoring rule was fixed before fine-tuning. SLOG is evaluated by exact match between predicted and reference logical forms.
 
 | | n | A | B | C | D | E |
 |---|---:|---:|---:|---:|---:|---:|
@@ -46,18 +46,18 @@ Percentage correct, questions pooled, under the scoring rule fixed before any co
 | SLOG test, exact match | 4,046 | 0.00 | 97.97 | 98.44 | 0.00 | 96.94 |
 | SLOG generalization, exact match | 17,000 | 0.00 | 27.12 | 27.36 | 0.00 | 23.85 |
 
-On all eight benchmarks together, the paired differences from the pretrained model are B −5.64 points (95% interval −6.86 to −4.48), C −2.01 (−3.10 to −0.96), D +0.81 (−0.42 to +1.96, not supported after correction) and E +2.42 (+1.23 to +3.58).
+Across all eight analogy benchmarks, the paired accuracy differences relative to the pretrained model are B −5.64 percentage points (95% paired bootstrap confidence interval: −6.86 to −4.48), C −2.01 (−3.10 to −0.96), D +0.81 (−0.42 to +1.96), and E +2.42 (+1.23 to +3.58). The differences for B, C, and E are statistically significant under the reported Holm-adjusted McNemar tests; the difference for D is not. These tests quantify differences across evaluation questions, not variability across independent training runs.
 
-The complete tables, with every interval and test, are in [`15_results/tables.md`](15_results/tables.md) and [`15_results/paired_comparisons.md`](15_results/paired_comparisons.md). They also carry a column for an external reference model reached through an API, which is not a condition of the experiment ([`15_results/README.md`](15_results/README.md)).
+Complete results, including benchmark-level and macro-averaged accuracies, confidence intervals, and statistical tests, are in [`15_results/tables.md`](15_results/tables.md) and [`15_results/paired_comparisons.md`](15_results/paired_comparisons.md). The results also include an external reference model, identified in the study records as GPT-6.1-Sol and accessed through an API. Its scores provide descriptive context for the difficulty of the questions; it is not an experimental condition and was evaluated using a different scoring procedure (see [`15_results/README.md`](15_results/README.md)).
 
 ## The sixteen steps
 
-The repository is laid out as a procedure. Each numbered folder has a short README that says what the step does and how to run it.
+The repository is organized into sixteen numbered steps. Each step has a README describing its purpose, prerequisites, commands, outputs, and verification procedures, as applicable.
 
 | Step | Folder | What it does | Command | GPU |
 |---:|---|---|---|---|
 | 1 | [`01_architecture/`](01_architecture/README.md) | Describes the computing arrangement and what a reproduction needs | (read) | |
-| 2 | [`02_environment/`](02_environment/README.md) | Makes the Python environment | `./02_environment/setup.sh` | |
+| 2 | [`02_environment/`](02_environment/README.md) | Sets up the Python environment | `./02_environment/setup.sh` | |
 | 3 | [`03_shared_components/`](03_shared_components/README.md) | Indexes the code that the conditions share | (read) | |
 | 4 | [`04_model/`](04_model/README.md) | Fetches FLAN-T5-large at the pinned revision and verifies it | `./04_model/download.sh` | |
 | 5 | [`05_analogy_benchmarks/`](05_analogy_benchmarks/README.md) | Fetches the eight analogy benchmarks and lists the evaluation items | `./05_analogy_benchmarks/download.sh`, `verify.sh` | |
@@ -71,15 +71,17 @@ The repository is laid out as a procedure. Each numbered folder has a short READ
 | 13 | [`13_condition_D/`](13_condition_D/README.md) | Trains and evaluates D | `./13_condition_D/train.sh`, `evaluate.sh` | yes |
 | 14 | [`14_condition_E/`](14_condition_E/README.md) | Trains and evaluates E | `./14_condition_E/train.sh`, `evaluate.sh` | yes |
 | 15 | [`15_results/`](15_results/README.md) | Holds the reported results | (read) | |
-| 16 | [`16_reproduce_tables/`](16_reproduce_tables/README.md) | Regenerates the results and compares them with the reported ones | `./16_reproduce_tables/run.sh` | |
+| 16 | [`16_reproduce_tables/`](16_reproduce_tables/README.md) | Recomputes reported tables and statistical analyses from the archived evaluation records | `./16_reproduce_tables/run.sh` | |
 
-Other folders: `aeh/` is the evaluation harness (benchmark loaders, prompts, scoring); `scripts/` holds the study's programs (downloaders, trainers, evaluators, analysis); `data/` holds source records and identifiers of the evaluation data, without benchmark text; `tests/` holds the tests; `provenance/` says which code, configuration and data produced each condition's results.
+Other directories: `aeh/` contains the evaluation harness (benchmark loaders, prompts, and scoring); `scripts/` contains the study’s download, training, evaluation, and analysis programs; `data/` contains source records and evaluation-item identifiers, without benchmark text; `tests/` contains software tests, including smoke tests that check whether the training and evaluation programs work correctly (as distinct from benchmark questions used to measure model performance); and `provenance/` documents the code, configurations, and data associated with the reported results.
 
 ## Install the environment and obtain the data
 
-Run every command from the top folder of the repository. Working files (data, models, results) go to the folder named by `AEH_ROOT` (default `~/aeh`), not into the repository. Two things are written inside the repository, in folders that Git ignores: the analogy corpus (`09_analogy_corpus/data/`) and the list of evaluation items (`results/analysis/eval_item_manifest/`).
+Run the commands below from the root of the cloned repository. The repository directory and the working directory are distinct: `AEH_ROOT` specifies where the Python environment, downloaded data, model cache, and generated results are stored (default: `~/aeh`). The example below assumes the repository is cloned into a different directory. Checkpoints may also be directed to a separate disk by setting `AEH_SCRATCH`. Two generated artifacts are stored in Git-ignored directories within the repository itself: the analogy training corpus (`09_analogy_corpus/data/`) and the evaluation-item manifest (`results/analysis/eval_item_manifest/`).
 
 ```bash
+git clone https://github.com/onareach/analogy_evaluation_harness.git ~/aeh_repo
+cd ~/aeh_repo
 export AEH_ROOT=~/aeh
 ./02_environment/setup.sh && ./02_environment/check.sh
 ./04_model/download.sh
@@ -90,11 +92,11 @@ export AEH_ROOT=~/aeh
 ./09_analogy_corpus/build.sh
 ```
 
-These steps need no GPU, and no credential or private file. Steps 5 to 9 can be done in any order after step 2, except that step 9 needs step 5. [`01_architecture/README.md`](01_architecture/README.md) gives the time and disk space of every step.
+These steps require network access but do not require a GPU or credentials for the data and model hosting services. Steps 5 to 9 can be done in any order after step 2, except that step 9 needs step 5. [`01_architecture/README.md`](01_architecture/README.md) gives the time and disk space of every step.
 
 ## Run the experiments
 
-The study used one NVIDIA Tesla T4 (15 GB). The conditions are independent of one another; each condition's README lists the steps it needs.
+The study used one NVIDIA Tesla T4 (15 GB). All four fine-tuning conditions start from the same pretrained weights. Condition C is trained in two successive stages; no condition starts from the final checkpoint of another condition. The README file in each condition's subdirectory lists the steps required to train and test it.
 
 ```bash
 ./10_condition_A/evaluate.sh
@@ -106,7 +108,7 @@ The study used one NVIDIA Tesla T4 (15 GB). The conditions are independent of on
 ./16_reproduce_tables/compare_own_runs.sh      # compare your five conditions
 ```
 
-On that GPU the study's training took 5.1 hours (B), 6.7 and about 8 hours (the two stages of C), 4.2 hours (D) and 8.7 hours (E); an evaluation took about 4 hours for D and about 8 hours for a condition trained on SLOG. A checkpoint is 3.1 GB.
+On the study’s GPU, training took 5.1 hours for condition B, 14.7 hours for C, 4.2 hours for D, and 8.7 hours for E. Evaluation took about 4 hours for D and about 8 hours for the SLOG-trained conditions (estimated for B). Each saved model checkpoint requires approximately 3.1 GB of disk space; additional space is needed for resumable training states and other artifacts.
 
 To see what any step would run without running it, set `AEH_DRY_RUN=1`:
 
@@ -114,24 +116,26 @@ To see what any step would run without running it, set `AEH_DRY_RUN=1`:
 AEH_DRY_RUN=1 ./14_condition_E/train.sh
 ```
 
-To try the software with tiny budgets, set `AEH_SMOKE=1` on any training or evaluation command; `./tests/gpu_smoke_test.sh` does this for all of them. The numbers of such a run mean nothing.
+To check the software with reduced training and evaluation budgets, set `AEH_SMOKE=1` on a training or evaluation command. The script `./tests/gpu_smoke_test.sh` exercises the full set of experimental entry points, including checkpoint saving and restoration. Smoke-test outputs are stored separately under `$AEH_ROOT/smoke/`. These tests verify software operation; their accuracy scores are not research results.
 
 ## Regenerate the results
 
-This needs Python 3.11 or later and nothing else: no GPU, no download, no package. It takes about eight minutes.
+The reported tables can be regenerated independently of model training and evaluation. This requires Python 3.11 or later, but no GPU, additional data downloads, or third-party Python packages. It takes about eight minutes.
 
 ```bash
 git clone https://github.com/onareach/analogy_evaluation_harness.git aeh && cd aeh
 ./16_reproduce_tables/run.sh
 ```
 
-It recomputes every table, paired difference, bootstrap interval, McNemar test and Holm correction of `15_results/` from the published per-question records, and compares the outcome with the files of the repository. It ends with `All checks passed.`
+The script reads the archived, text-free evaluation records in `15_results/records/` and uses the study’s analysis programs to recompute the reported tables, paired accuracy differences, bootstrap confidence intervals, exact McNemar tests, and Holm-adjusted p-values. It compares the regenerated files byte for byte with the corresponding files in `15_results/`. A successful run ends with `All checks passed.`
 
-## Data, models and licences
+This verifies that the reported statistics follow from the archived evaluation records. It does not independently verify that the models produce those records; that requires running the training and evaluation procedures in steps 10–14.
 
-Nothing below is distributed by this repository. The steps fetch each item from its publisher at the revision the study used and check it. **The MIT licence of this repository covers the author's software and documents only. It does not cover any dataset, benchmark or model weight, each of which keeps its own terms** ([`NOTICE.md`](NOTICE.md)).
+## Data, models and licenses
 
-| Item | Source and pinned revision | Licence, as the study recorded it |
+The repository does not distribute the datasets, benchmarks, or model weights listed below. The setup steps retrieve the materials from their sources, using pinned revisions where available and checking them as documented in the corresponding step. **The MIT license of this repository covers the author's software and documents only. It does not cover any dataset, benchmark or model weight, each of which keeps its own terms** ([`NOTICE.md`](NOTICE.md)).
+
+| Item | Source and pinned revision | License, as the study recorded it |
 |---|---|---|
 | FLAN-T5-large | Hugging Face `google/flan-t5-large` @ `0613663d0d48` | Apache-2.0 (model card) |
 | SAT, U2, U4, Google, BATS | Hugging Face `relbert/analogy_questions` @ `d607d2b6dbe4` | CC BY-NC 4.0 (per its README) |
@@ -142,19 +146,19 @@ Nothing below is distributed by this repository. The steps fetch each item from 
 | COPA | Hugging Face `aps/super_glue` @ `3de24cf8022e` | BSD 2-Clause |
 | SLOG | GitHub `bingzhilee/SLOG` @ `1c55df85006d` | See the publisher's repository |
 | FIM sources | Five public datasets streamed by `scripts/fim/build_fim_v1.py`; not pinned | They vary: `scripts/fim/hf_license_lookup_2026-11-21.json` |
-| Analogy corpus sources | AnalogyKB, StoryAnalogy, ProPara-Logy, E-KAR training split, at pinned commits | [`09_analogy_corpus/docs/sources.md`](09_analogy_corpus/docs/sources.md). AnalogyKB states no licence |
+| Analogy corpus sources | AnalogyKB, StoryAnalogy, ProPara-Logy, E-KAR training split, at pinned commits | [`09_analogy_corpus/docs/sources.md`](09_analogy_corpus/docs/sources.md). AnalogyKB states no license |
 
-These are the study's readings of the publishers' pages, not legal advice; where the table says "see", the study did not establish the terms. The package of SAT, U2 and U4 does not state the origin of the SAT questions, and the site U2 and U4 come from prohibits reproduction. Read the publisher's terms before reusing any of the data. Source records with citations: `data/MANIFEST.json`.
+The license information above reflects the author’s reading of the available source documentation and is not legal advice. Where the terms could not be established, the relevant source is identified for further review. The package containing SAT, U2, and U4 does not identify the original source of the SAT questions, and the originating site for U2 and U4 prohibits reproduction. Consult the applicable source terms before reusing any data. Source records and citations are in [`data/MANIFEST.json`](data/MANIFEST.json).
 
 ## Limitations
 
 This is an exploratory study.
 
-- **One run and one seed per condition.** The statistical tests treat the questions as the sample. They say nothing about variation between training runs.
-- **The conditions differ in the amount of training as well as in its kind.** C has 10,000 SLOG updates; B and E have 5,000. B's checkpoint was chosen by early stopping; those of C, D and E are the ends of their training. C was trained in two stages, and the second was added after the first had been evaluated, so the length of its training was not fixed in advance.
-- **The analogy corpus was vetted by AI models, not by people.** Its acceptance decisions were checked for repeatability and for agreement between two models, which is not the same as being established as correct.
-- **A rerun will not give identical numbers.** Training on a GPU is not bit-reproducible, and the five source datasets of FIM were not pinned to a revision (step 8 detects a difference). The reported numbers are those of the study's original runs; the entry points of steps 10 to 14 reissue the commands those runs recorded.
-- **The external reference model is a reference point, not a comparison.** It was evaluated by a different method and cannot be reproduced exactly.
+- **One run and one seed per condition.** The statistical tests treat evaluation questions as the sample; they do not estimate variability across random seeds or independently repeated training runs. The experimental design evolved in response to provisional findings.
+- **The conditions differ in the amount of training as well as in its kind.** C has 10,000 SLOG updates; B and E have 5,000. B’s checkpoint was selected by minimum development loss (at the update cap); C, D, and E were evaluated at their final checkpoints. C was trained in two stages, and the second was added after the first had been evaluated, so the length of its training was not fixed in advance.
+- **The analogy corpus was partly vetted by AI models, not fully by people.** Acceptance decisions were checked for repeatability and agreement between two models, but agreement does not establish correctness.
+- **A rerun may not give identical numbers.** GPU training is not guaranteed to be bitwise reproducible, and the five FIM source datasets were not pinned to specific revisions (step 8 checks for differences). The reported numbers are those of the study's original runs. The entry points of steps 10 to 14 reissue the commands those runs used.
+- **The external reference model is not an experimental condition.** It was evaluated by a different method, its training data are unknown, and its API-generated responses cannot be reproduced exactly. Comparisons with it are descriptive.
 
 ## Citation
 
@@ -162,8 +166,8 @@ See [`CITATION.cff`](CITATION.cff).
 
 > Long, David. 2026. *Analogy Evaluation Harness (AEH): code and records for a study of fine-tuning FLAN-T5-large on semantic parsing and analogy material.* Final project, ENG 617A, University of Nevada, Reno. https://github.com/onareach/analogy_evaluation_harness
 
-## Licence and acknowledgements
+## License and acknowledgements
 
-The author's software and documents in this repository are released under the MIT licence ([`LICENSE`](LICENSE)). [`NOTICE.md`](NOTICE.md) lists what the licence does not cover: third-party datasets and benchmarks, model weights, and the files under `scripts/fim/flan_v2_pinned/`, which come from Google's FLAN repository under Apache-2.0.
+The author's software and documents in this repository are released under the MIT license ([`LICENSE`](LICENSE)). [`NOTICE.md`](NOTICE.md) lists what the license does not cover: third-party datasets and benchmarks, model weights, and the files under `scripts/fim/flan_v2_pinned/`, which come from Google's FLAN repository under Apache-2.0.
 
 The study depends on the work of the authors of FLAN-T5, SLOG and COGS, the FLAN collection, the analogy benchmarks (SAT, U2, U4, Google, BATS, SCAN, ARN, AnaloBench), PIQA, COPA, AnalogyKB, StoryAnalogy, ParallelPARC and E-KAR. Citations are in `data/MANIFEST.json` and `09_analogy_corpus/docs/sources.md`.
