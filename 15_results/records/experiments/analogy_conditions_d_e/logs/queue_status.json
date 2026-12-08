@@ -1,0 +1,146 @@
+{
+  "experiment_id": "analogy_conditions_d_e",
+  "jobs": {
+    "00_overlap_check": {
+      "status": "done",
+      "started_utc": "2026-12-05T04:25:39Z",
+      "finished_utc": "2026-12-05T04:25:42Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/00_overlap_check.log",
+      "description": "Check the analogy corpus against every evaluation item; write the report the trainer requires. Exit 1 (a prohibited match) stops both training jobs",
+      "attempts": 1,
+      "hours": 0.001
+    },
+    "01_d_train": {
+      "status": "done",
+      "started_utc": "2026-12-05T04:25:44Z",
+      "finished_utc": "2026-12-05T08:35:57Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/01_d_train.log",
+      "description": "Analogy and FIM interleaved (A,A,I x 1,250) from pretrained FLAN-T5-large; fixed budget; the final checkpoint is evaluated",
+      "attempts": 1,
+      "hours": 4.17
+    },
+    "02_d_archive_logs": {
+      "status": "done",
+      "started_utc": "2026-12-05T08:35:58Z",
+      "finished_utc": "2026-12-05T08:37:14Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/02_d_archive_logs.log",
+      "description": "Upload condition D's run logs to S3 and verify them (its kept checkpoints were uploaded and verified by the trainer)",
+      "attempts": 1,
+      "hours": 0.021
+    },
+    "03_d_analogy_final": {
+      "status": "done",
+      "started_utc": "2026-12-05T08:37:16Z",
+      "finished_utc": "2026-12-05T11:56:41Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/03_d_analogy_final.log",
+      "description": "Frozen analogy harness (8 analogy benchmarks + PIQA/COPA) on the final checkpoint of condition D",
+      "attempts": 1,
+      "hours": 3.324
+    },
+    "04_archive_results_d": {
+      "status": "done",
+      "started_utc": "2026-12-05T11:56:42Z",
+      "finished_utc": "2026-12-05T11:56:55Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/04_archive_results_d.log",
+      "description": "Upload the evaluation results so far to S3 and verify them",
+      "attempts": 1,
+      "hours": 0.003
+    },
+    "05_e1_train": {
+      "status": "done",
+      "started_utc": "2026-12-05T11:56:56Z",
+      "finished_utc": "2026-12-05T20:36:42Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/05_e1_train.log",
+      "description": "SLOG, analogy and FIM interleaved (S,S,A,S,S,A,I x 1,250) from pretrained FLAN-T5-large; fixed budget; the final checkpoint is evaluated",
+      "attempts": 1,
+      "hours": 8.663
+    },
+    "06_e1_archive_logs": {
+      "status": "done",
+      "started_utc": "2026-12-05T20:36:43Z",
+      "finished_utc": "2026-12-05T20:38:24Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/06_e1_archive_logs.log",
+      "description": "Upload condition E1's run logs to S3 and verify them",
+      "attempts": 1,
+      "hours": 0.028
+    },
+    "07_e1_analogy_final": {
+      "status": "done",
+      "started_utc": "2026-12-05T20:38:25Z",
+      "finished_utc": "2026-12-05T23:57:27Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/07_e1_analogy_final.log",
+      "description": "Frozen analogy harness (8 analogy benchmarks + PIQA/COPA) on the final checkpoint of condition E1",
+      "attempts": 1,
+      "hours": 3.317
+    },
+    "08_e1_slog_final": {
+      "status": "done",
+      "started_utc": "2026-12-05T23:57:28Z",
+      "finished_utc": "2026-12-06T04:41:52Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/08_e1_slog_final.log",
+      "description": "SLOG test (IID) and gen (OOD) for the final checkpoint of condition E1",
+      "attempts": 1,
+      "hours": 4.74
+    },
+    "09_archive_results_e1": {
+      "status": "done",
+      "started_utc": "2026-12-06T04:41:53Z",
+      "finished_utc": "2026-12-06T04:42:37Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/09_archive_results_e1.log",
+      "description": "Upload the evaluation results so far to S3 and verify them",
+      "attempts": 1,
+      "hours": 0.012
+    },
+    "10_d_slog_final": {
+      "status": "done",
+      "started_utc": "2026-12-06T04:42:38Z",
+      "finished_utc": "2026-12-06T05:21:05Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/10_d_slog_final.log",
+      "description": "SLOG test (IID) and gen (OOD) for the final checkpoint of condition D, which had no SLOG training (last, so that it delays nothing)",
+      "attempts": 1,
+      "hours": 0.641
+    },
+    "11_archive_results_final": {
+      "status": "done",
+      "started_utc": "2026-12-06T05:21:06Z",
+      "finished_utc": "2026-12-06T05:22:02Z",
+      "exit_code": 0,
+      "log": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/jobs/11_archive_results_final.log",
+      "description": "Upload all evaluation results to S3 and verify them",
+      "attempts": 1,
+      "hours": 0.015
+    }
+  },
+  "order": [
+    "00_overlap_check",
+    "01_d_train",
+    "02_d_archive_logs",
+    "03_d_analogy_final",
+    "04_archive_results_d",
+    "05_e1_train",
+    "06_e1_archive_logs",
+    "07_e1_analogy_final",
+    "08_e1_slog_final",
+    "09_archive_results_e1",
+    "10_d_slog_final",
+    "11_archive_results_final"
+  ],
+  "state": "finished",
+  "runner_pid": 106182,
+  "queue_file": "/home/ubuntu/aeh/exec_snapshots/analogy_conditions_d_e/20261205_322c20d/code/scripts/experiments/analogy_conditions_d_e/configs/queue.json",
+  "queue_started_utc": "2026-12-05T04:25:37Z",
+  "current_job": null,
+  "updated_utc": "2026-12-06T05:22:03Z",
+  "queue_finished_utc": "2026-12-06T05:22:03Z"
+}

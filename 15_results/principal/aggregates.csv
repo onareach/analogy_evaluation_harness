@@ -1,0 +1,37 @@
+condition,aggregate,n,correct,micro,macro
+A,"conventional word-pair (SAT, U2, U4, Google, BATS)",3296,1908,0.578883,0.518671
+A,"narrative (ARN, AnaloBench)",1255,668,0.532271,0.544954
+A,SCAN,1616,241,0.149134,0.149134
+A,"tier 1, excluding SCAN",4551,2576,0.566029,0.52618
+A,all eight analogy benchmarks,6167,2817,0.456786,0.47905
+A,"controls (PIQA, COPA)",1938,1380,0.712074,0.69691
+B,"conventional word-pair (SAT, U2, U4, Google, BATS)",3296,1680,0.509709,0.467608
+B,"narrative (ARN, AnaloBench)",1255,570,0.454183,0.392866
+B,SCAN,1616,219,0.13552,0.13552
+B,"tier 1, excluding SCAN",4551,2250,0.494397,0.446254
+B,all eight analogy benchmarks,6167,2469,0.400357,0.407412
+B,"controls (PIQA, COPA)",1938,1277,0.658927,0.574331
+C,"conventional word-pair (SAT, U2, U4, Google, BATS)",3296,1798,0.54551,0.502971
+C,"narrative (ARN, AnaloBench)",1255,682,0.543426,0.510128
+C,SCAN,1616,213,0.131807,0.131807
+C,"tier 1, excluding SCAN",4551,2480,0.544935,0.505016
+C,all eight analogy benchmarks,6167,2693,0.436679,0.458365
+C,"controls (PIQA, COPA)",1938,1370,0.706914,0.698917
+D,"conventional word-pair (SAT, U2, U4, Google, BATS)",3296,2010,0.60983,0.556582
+D,"narrative (ARN, AnaloBench)",1255,655,0.521912,0.52174
+D,SCAN,1616,202,0.125,0.125
+D,"tier 1, excluding SCAN",4551,2665,0.585586,0.546627
+D,all eight analogy benchmarks,6167,2867,0.464894,0.493924
+D,"controls (PIQA, COPA)",1938,1361,0.70227,0.668101
+E,"conventional word-pair (SAT, U2, U4, Google, BATS)",3296,2114,0.641383,0.573469
+E,"narrative (ARN, AnaloBench)",1255,630,0.501992,0.49619
+E,SCAN,1616,222,0.137376,0.137376
+E,"tier 1, excluding SCAN",4551,2744,0.602944,0.551389
+E,all eight analogy benchmarks,6167,2966,0.480947,0.499638
+E,"controls (PIQA, COPA)",1938,1351,0.69711,0.689021
+Sol,"conventional word-pair (SAT, U2, U4, Google, BATS)",3296,3238,0.982403,0.974118
+Sol,"narrative (ARN, AnaloBench)",1255,1094,0.871713,0.89707
+Sol,SCAN,1616,902,0.558168,0.558168
+Sol,"tier 1, excluding SCAN",4551,4332,0.951879,0.952104
+Sol,all eight analogy benchmarks,6167,5234,0.848711,0.902862
+Sol,"controls (PIQA, COPA)",1938,1896,0.978328,0.988575

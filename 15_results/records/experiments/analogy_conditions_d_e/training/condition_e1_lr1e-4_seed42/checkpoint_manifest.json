@@ -1,0 +1,289 @@
+{
+  "checkpoints": {
+    "ckpt_C00250": {
+      "verified": true,
+      "verified_utc": "2026-12-05T13:44:25+00:00",
+      "s3_dest": "s3://<private-bucket>/experiments/analogy_conditions_d_e/models/condition_e1_lr1e-4_seed42/ckpt_C00250/",
+      "kind": "kept",
+      "semantic_updates": 1000,
+      "fim_updates": 250,
+      "total_updates": 1750,
+      "dev_loss": null,
+      "resumable": true,
+      "early_stopping_enforced": null,
+      "weights_sha256": "01eb0407e22254223f234f601433f8a6b0fb5ab48e51edd1f7d81fa72caab6a2",
+      "training_state_sha256": "7f22b21cf26eb7f1692fa5576b4439329c0ae8f684db03e3051d9cf0fb1ff343",
+      "trainer_sha256": "cd6c705da1cd33b1f609f2c5f807fb96a05e1233f35b7b28133d40a59b676a70",
+      "created_utc": "2026-12-05T13:43:27+00:00",
+      "total_bytes": 3140926052,
+      "seconds": 48.0,
+      "files": [
+        {
+          "file": "checkpoint_meta.json",
+          "bytes": 2331,
+          "sha256": "3c4d78df47c669ea7ef321a6640e272a68c2c26e23b17ad7f4104a37df71ceaf"
+        },
+        {
+          "file": "config.json",
+          "bytes": 823,
+          "sha256": "de7f0fdde17274a9410c24b6debacf2dda281afd85201d93888cfe33a9b4680d"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 142,
+          "sha256": "db1f5af3230b3b9d2a0e7ac4ba9b1d391d3fafcb1a90d8304e94a97d985abe46"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 3132668808,
+          "sha256": "01eb0407e22254223f234f601433f8a6b0fb5ab48e51edd1f7d81fa72caab6a2"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 2424322,
+          "sha256": "a00397c1d9be036b872b7be293c6ea7a22310802a80492bb85261957026b6f24"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2381,
+          "sha256": "3239e1d2715ab96d3eb84aa30a6cfa93e632155a28e4510165828315202e31ed"
+        },
+        {
+          "file": "training_state.pt",
+          "bytes": 5827245,
+          "sha256": "7f22b21cf26eb7f1692fa5576b4439329c0ae8f684db03e3051d9cf0fb1ff343"
+        }
+      ],
+      "refused": null
+    },
+    "ckpt_C00500": {
+      "verified": true,
+      "verified_utc": "2026-12-05T15:27:14+00:00",
+      "s3_dest": "s3://<private-bucket>/experiments/analogy_conditions_d_e/models/condition_e1_lr1e-4_seed42/ckpt_C00500/",
+      "kind": "kept",
+      "semantic_updates": 2000,
+      "fim_updates": 500,
+      "total_updates": 3500,
+      "dev_loss": null,
+      "resumable": true,
+      "early_stopping_enforced": null,
+      "weights_sha256": "d205bd39a09353c2bb460081f411f5ffda1e1a626c89edb37097f755f5e8123e",
+      "training_state_sha256": "d98d22d19939bb247e9f8ce3ed08beb21733d8966a1635a328b0fd4086663c84",
+      "trainer_sha256": "cd6c705da1cd33b1f609f2c5f807fb96a05e1233f35b7b28133d40a59b676a70",
+      "created_utc": "2026-12-05T15:26:18+00:00",
+      "total_bytes": 3140953189,
+      "seconds": 46.8,
+      "files": [
+        {
+          "file": "checkpoint_meta.json",
+          "bytes": 2332,
+          "sha256": "a1f876df2706b2d8a0ce5b4e5c5a0cebc4325edbfd83495a83919346a03d326d"
+        },
+        {
+          "file": "config.json",
+          "bytes": 823,
+          "sha256": "de7f0fdde17274a9410c24b6debacf2dda281afd85201d93888cfe33a9b4680d"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 142,
+          "sha256": "db1f5af3230b3b9d2a0e7ac4ba9b1d391d3fafcb1a90d8304e94a97d985abe46"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 3132668808,
+          "sha256": "d205bd39a09353c2bb460081f411f5ffda1e1a626c89edb37097f755f5e8123e"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 2424322,
+          "sha256": "a00397c1d9be036b872b7be293c6ea7a22310802a80492bb85261957026b6f24"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2381,
+          "sha256": "3239e1d2715ab96d3eb84aa30a6cfa93e632155a28e4510165828315202e31ed"
+        },
+        {
+          "file": "training_state.pt",
+          "bytes": 5854381,
+          "sha256": "d98d22d19939bb247e9f8ce3ed08beb21733d8966a1635a328b0fd4086663c84"
+        }
+      ],
+      "refused": null
+    },
+    "ckpt_C00750": {
+      "verified": true,
+      "verified_utc": "2026-12-05T17:10:27+00:00",
+      "s3_dest": "s3://<private-bucket>/experiments/analogy_conditions_d_e/models/condition_e1_lr1e-4_seed42/ckpt_C00750/",
+      "kind": "kept",
+      "semantic_updates": 3000,
+      "fim_updates": 750,
+      "total_updates": 5250,
+      "dev_loss": null,
+      "resumable": true,
+      "early_stopping_enforced": null,
+      "weights_sha256": "9be15a82515ccdf1a5aff825fa3b85b77d6e6ef88dc6d3b3a986b23aa0f82f1d",
+      "training_state_sha256": "5125c74b522a013cdfcb928888af44a05e1a9c8e807c393894e763871ad21878",
+      "trainer_sha256": "cd6c705da1cd33b1f609f2c5f807fb96a05e1233f35b7b28133d40a59b676a70",
+      "created_utc": "2026-12-05T17:09:28+00:00",
+      "total_bytes": 3140980069,
+      "seconds": 49.1,
+      "files": [
+        {
+          "file": "checkpoint_meta.json",
+          "bytes": 2332,
+          "sha256": "3967799227bd88ebca73ef9e55c52ad1cf97beb6542be4b4ef0fd412bad1bdfe"
+        },
+        {
+          "file": "config.json",
+          "bytes": 823,
+          "sha256": "de7f0fdde17274a9410c24b6debacf2dda281afd85201d93888cfe33a9b4680d"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 142,
+          "sha256": "db1f5af3230b3b9d2a0e7ac4ba9b1d391d3fafcb1a90d8304e94a97d985abe46"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 3132668808,
+          "sha256": "9be15a82515ccdf1a5aff825fa3b85b77d6e6ef88dc6d3b3a986b23aa0f82f1d"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 2424322,
+          "sha256": "a00397c1d9be036b872b7be293c6ea7a22310802a80492bb85261957026b6f24"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2381,
+          "sha256": "3239e1d2715ab96d3eb84aa30a6cfa93e632155a28e4510165828315202e31ed"
+        },
+        {
+          "file": "training_state.pt",
+          "bytes": 5881261,
+          "sha256": "5125c74b522a013cdfcb928888af44a05e1a9c8e807c393894e763871ad21878"
+        }
+      ],
+      "refused": null
+    },
+    "ckpt_C01000": {
+      "verified": true,
+      "verified_utc": "2026-12-05T18:54:01+00:00",
+      "s3_dest": "s3://<private-bucket>/experiments/analogy_conditions_d_e/models/condition_e1_lr1e-4_seed42/ckpt_C01000/",
+      "kind": "kept",
+      "semantic_updates": 4000,
+      "fim_updates": 1000,
+      "total_updates": 7000,
+      "dev_loss": null,
+      "resumable": true,
+      "early_stopping_enforced": null,
+      "weights_sha256": "8702e6f905bc8e22814dcf555e09649b0869503b1677e421f0cb676cf130e8c8",
+      "training_state_sha256": "ed9b290e0f543cc415b33b4114c4ae7dd3de994d73b6325e93ccd151c944dcf0",
+      "trainer_sha256": "cd6c705da1cd33b1f609f2c5f807fb96a05e1233f35b7b28133d40a59b676a70",
+      "created_utc": "2026-12-05T18:53:05+00:00",
+      "total_bytes": 3141007207,
+      "seconds": 46.4,
+      "files": [
+        {
+          "file": "checkpoint_meta.json",
+          "bytes": 2334,
+          "sha256": "8973ee45a2d667ab5a338efaf8584ac53f30a89d2002eb29f19fdf4c375fd20a"
+        },
+        {
+          "file": "config.json",
+          "bytes": 823,
+          "sha256": "de7f0fdde17274a9410c24b6debacf2dda281afd85201d93888cfe33a9b4680d"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 142,
+          "sha256": "db1f5af3230b3b9d2a0e7ac4ba9b1d391d3fafcb1a90d8304e94a97d985abe46"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 3132668808,
+          "sha256": "8702e6f905bc8e22814dcf555e09649b0869503b1677e421f0cb676cf130e8c8"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 2424322,
+          "sha256": "a00397c1d9be036b872b7be293c6ea7a22310802a80492bb85261957026b6f24"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2381,
+          "sha256": "3239e1d2715ab96d3eb84aa30a6cfa93e632155a28e4510165828315202e31ed"
+        },
+        {
+          "file": "training_state.pt",
+          "bytes": 5908397,
+          "sha256": "ed9b290e0f543cc415b33b4114c4ae7dd3de994d73b6325e93ccd151c944dcf0"
+        }
+      ],
+      "refused": null
+    },
+    "ckpt_C01250": {
+      "verified": true,
+      "verified_utc": "2026-12-05T20:36:39+00:00",
+      "s3_dest": "s3://<private-bucket>/experiments/analogy_conditions_d_e/models/condition_e1_lr1e-4_seed42/ckpt_C01250/",
+      "kind": "kept",
+      "semantic_updates": 5000,
+      "fim_updates": 1250,
+      "total_updates": 8750,
+      "dev_loss": null,
+      "resumable": true,
+      "early_stopping_enforced": null,
+      "weights_sha256": "9b7e9d6ec3127ce0e318c3860bd6813a455b7d8ebe455d57a351df1eeccf7133",
+      "training_state_sha256": "dc156af65956a3872acc7afa62856ebaf9b59c4880862d3416a648f2a708256b",
+      "trainer_sha256": "cd6c705da1cd33b1f609f2c5f807fb96a05e1233f35b7b28133d40a59b676a70",
+      "created_utc": "2026-12-05T20:35:43+00:00",
+      "total_bytes": 3141034215,
+      "seconds": 46.9,
+      "files": [
+        {
+          "file": "checkpoint_meta.json",
+          "bytes": 2334,
+          "sha256": "14c3a35f82db7e67e904aad615c92ad7d86b2a6b064c59a9959a3facd7e205c3"
+        },
+        {
+          "file": "config.json",
+          "bytes": 823,
+          "sha256": "de7f0fdde17274a9410c24b6debacf2dda281afd85201d93888cfe33a9b4680d"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 142,
+          "sha256": "db1f5af3230b3b9d2a0e7ac4ba9b1d391d3fafcb1a90d8304e94a97d985abe46"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 3132668808,
+          "sha256": "9b7e9d6ec3127ce0e318c3860bd6813a455b7d8ebe455d57a351df1eeccf7133"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 2424322,
+          "sha256": "a00397c1d9be036b872b7be293c6ea7a22310802a80492bb85261957026b6f24"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2381,
+          "sha256": "3239e1d2715ab96d3eb84aa30a6cfa93e632155a28e4510165828315202e31ed"
+        },
+        {
+          "file": "training_state.pt",
+          "bytes": 5935405,
+          "sha256": "dc156af65956a3872acc7afa62856ebaf9b59c4880862d3416a648f2a708256b"
+        }
+      ],
+      "refused": null
+    }
+  },
+  "experiment_id": "analogy_conditions_d_e",
+  "run_id": "condition_e1_lr1e-4_seed42",
+  "seed": 42,
+  "learning_rate": 0.0001,
+  "updated_utc": "2026-12-05T20:36:40+00:00"
+}

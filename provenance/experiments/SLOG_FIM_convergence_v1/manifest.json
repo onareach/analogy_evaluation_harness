@@ -1,0 +1,104 @@
+{
+  "experiment_id": "SLOG_FIM_convergence_v1",
+  "purpose": "Full-scale SLOG-only comparison: no FIM vs interleaved FIM, with validation-loss early stopping on the complete ordinary SLOG development set. COGS/SLOG corpus comparison abandoned; historical COGS/SLOG and fixed-budget run-off preserved as exploratory evidence.",
+  "created_utc": "2026-11-22T16:40:00Z",
+  "base_model": {
+    "repo_id": "google/flan-t5-large",
+    "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+  },
+  "runs": [
+    {
+      "run_id": "slog_no_fim_early_stopping",
+      "schedule": "S_only",
+      "fim": false
+    },
+    {
+      "run_id": "slog_interleaved_fim_early_stopping",
+      "schedule": "interleaved_4s1i",
+      "fim": true,
+      "fim_ratio": "4 semantic : 1 FIM (20% of optimizer updates)"
+    }
+  ],
+  "training": {
+    "optimizer": "Adafactor",
+    "learning_rate": 1e-4,
+    "precision": "fp32",
+    "physical_batch_size": 2,
+    "grad_accumulation": 8,
+    "effective_batch_size": 16,
+    "seed": 42,
+    "max_source_len_s": 64,
+    "max_target_len_s": 512,
+    "max_source_len_i": 512,
+    "max_target_len_i": 256,
+    "prefix": "Translate this sentence into a logical form: "
+  },
+  "early_stopping": {
+    "validation_set": "complete ordinary SLOG development set (dev.tsv, 4046)",
+    "metric": "teacher-forced mean per-token cross-entropy (token-weighted)",
+    "check_every_semantic_updates": 200,
+    "patience_checks": 5,
+    "min_relative_improvement": 0.001,
+    "max_semantic_updates": 5000,
+    "selection": "best validation loss checkpoint (not last)",
+    "progress_counted_in": "semantic updates"
+  },
+  "datasets": {
+    "slog_train": {
+      "path_ec2": "/home/ubuntu/aeh/data/raw/slog/data/cogs_LF/train.tsv",
+      "expected_rows": 32755,
+      "expected_sha256": "4cd17fc70cad89bd93304bb46bf5feae10c429680783b35c0bf57bd4d4d50c04"
+    },
+    "slog_dev": {
+      "path_ec2": "/home/ubuntu/aeh/data/raw/slog/data/cogs_LF/dev.tsv",
+      "expected_rows": 4046,
+      "expected_sha256": "177128c3f64be56732a102db119139bbec33a771c485a525ea0f9f4e45926a5c",
+      "role": "early-stopping validation only; not used for final scoring"
+    },
+    "slog_test": {
+      "path_ec2": "/home/ubuntu/aeh/data/raw/slog/data/cogs_LF/test.tsv",
+      "expected_rows": 4046,
+      "expected_sha256": "b880e0b534f0b050ec43a8d7ede3e3113311561451806f6b72063f4561d3872f",
+      "role": "final ordinary evaluation"
+    },
+    "fim_train_exheld": {
+      "path_ec2": "/home/ubuntu/aeh/data/fim/v1/fim_v1_train_pilot_exheld.jsonl",
+      "expected_rows": 8522,
+      "expected_sha256": "31cfedacc1dc4acd7d5bfc34c820f7b7e2141a094508b7f4b419afb33937d80b"
+    },
+    "fim_instr_heldout": {
+      "path_ec2": "/home/ubuntu/aeh/data/fim/v1/pilot_eval/instr_heldout.jsonl",
+      "expected_rows": 200,
+      "expected_sha256": "1c44bf779f2374f0633ee71a041522c3c10868147c59288ebc15cca274f53023"
+    }
+  },
+  "final_evaluation": [
+    "SLOG test (4046) exact match",
+    "SLOG gen (17000) exact match by construction",
+    "COGS gen (21000) exact match by category if harness-compatible without code changes",
+    "Full AEH analogy battery (frozen prompts/scoring)",
+    "FIM instruction holdout (200) + PIQA/COPA controls where practical"
+  ],
+  "limitations": [
+    "Interleaved models receive additional FIM optimizer updates beyond shared semantic updates (budget confound).",
+    "Single seed (42).",
+    "Historical 223-example pilot sample discrepancy deferred; not investigated as a launch blocker."
+  ],
+  "paths": {
+    "docs": "docs/experiments/SLOG_FIM_convergence_v1/",
+    "mac_results": "results/SLOG_FIM_convergence_v1/",
+    "ec2_models": "~/aeh/models/SLOG_FIM_convergence_v1/<run_id>/",
+    "ec2_results": "~/aeh/results/SLOG_FIM_convergence_v1/<run_id>/",
+    "ec2_logs": "~/aeh/logs/SLOG_FIM_convergence_v1/",
+    "s3": "s3://<private-bucket>/experiments/SLOG_FIM_convergence_v1/",
+    "tmux": "SLOG_FIM_convergence_v1"
+  },
+  "isolation": {
+    "preserves_historical": ["B_slog", "C_cogs_slog_*", "fim_pilot", "semantic_corpus_fim_runoff_v1"],
+    "no_git_commit": true,
+    "no_broad_sync": true,
+    "no_ec2_stop": true,
+    "no_folder_reorganization": true,
+    "no_f1_implementation": true
+  }
+}

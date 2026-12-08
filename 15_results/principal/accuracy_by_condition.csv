@@ -1,0 +1,66 @@
+scope,benchmark,group,rule,model,correct,n,accuracy
+analogy,ALL,analogy,per question,A,2817,6167,0.45678611966920707
+analogy,ALL,analogy,per question,B,2469,6167,0.4003567374736501
+analogy,ALL,analogy,per question,C,2693,6167,0.43667909842711206
+analogy,ALL,analogy,per question,D,2867,6167,0.4648937895248905
+analogy,ALL,analogy,per question,E,2966,6167,0.4809469758391438
+control,ALL,control,per question,A,1380,1938,0.7120743034055728
+control,ALL,control,per question,B,1277,1938,0.6589267285861713
+control,ALL,control,per question,C,1370,1938,0.7069143446852425
+control,ALL,control,per question,D,1361,1938,0.7022703818369453
+control,ALL,control,per question,E,1351,1938,0.6971104231166151
+combined,ALL,combined,per question,A,4197,8105,0.5178285009253547
+combined,ALL,combined,per question,B,3746,8105,0.4621838371375694
+combined,ALL,combined,per question,C,4063,8105,0.5012954966070327
+combined,ALL,combined,per question,D,4228,8105,0.5216533004318322
+combined,ALL,combined,per question,E,4317,8105,0.5326341764342998
+benchmark,sat,analogy,likelihood,A,135,337,0.40059347181008903
+benchmark,sat,analogy,likelihood,B,119,337,0.35311572700296734
+benchmark,sat,analogy,likelihood,C,134,337,0.39762611275964393
+benchmark,sat,analogy,likelihood,D,127,337,0.3768545994065282
+benchmark,sat,analogy,likelihood,E,137,337,0.4065281899109792
+benchmark,u2,analogy,likelihood,A,94,228,0.41228070175438597
+benchmark,u2,analogy,likelihood,B,90,228,0.39473684210526316
+benchmark,u2,analogy,likelihood,C,102,228,0.4473684210526316
+benchmark,u2,analogy,likelihood,D,110,228,0.4824561403508772
+benchmark,u2,analogy,likelihood,E,107,228,0.4692982456140351
+benchmark,u4,analogy,likelihood,A,191,432,0.44212962962962965
+benchmark,u4,analogy,likelihood,B,174,432,0.4027777777777778
+benchmark,u4,analogy,likelihood,C,193,432,0.44675925925925924
+benchmark,u4,analogy,likelihood,D,209,432,0.4837962962962963
+benchmark,u4,analogy,likelihood,E,203,432,0.4699074074074074
+benchmark,google,analogy,likelihood,A,354,500,0.708
+benchmark,google,analogy,likelihood,B,323,500,0.646
+benchmark,google,analogy,likelihood,C,320,500,0.64
+benchmark,google,analogy,likelihood,D,395,500,0.79
+benchmark,google,analogy,likelihood,E,412,500,0.824
+benchmark,bats,analogy,likelihood,A,1134,1799,0.6303501945525292
+benchmark,bats,analogy,likelihood,B,974,1799,0.5414118954974986
+benchmark,bats,analogy,likelihood,C,1049,1799,0.5831017231795442
+benchmark,bats,analogy,likelihood,D,1169,1799,0.6498054474708171
+benchmark,bats,analogy,likelihood,E,1255,1799,0.697609783212896
+benchmark,scan,analogy,likelihood,A,241,1616,0.14913366336633663
+benchmark,scan,analogy,likelihood,B,219,1616,0.13551980198019803
+benchmark,scan,analogy,likelihood,C,213,1616,0.1318069306930693
+benchmark,scan,analogy,likelihood,D,202,1616,0.125
+benchmark,scan,analogy,likelihood,E,222,1616,0.1373762376237624
+benchmark,arn,analogy,calibrated,A,509,975,0.522051282051282
+benchmark,arn,analogy,calibrated,B,491,975,0.5035897435897436
+benchmark,arn,analogy,calibrated,C,556,975,0.5702564102564103
+benchmark,arn,analogy,calibrated,D,509,975,0.522051282051282
+benchmark,arn,analogy,calibrated,E,494,975,0.5066666666666667
+benchmark,analobench,analogy,calibrated,A,159,280,0.5678571428571428
+benchmark,analobench,analogy,calibrated,B,79,280,0.28214285714285714
+benchmark,analobench,analogy,calibrated,C,126,280,0.45
+benchmark,analobench,analogy,calibrated,D,146,280,0.5214285714285715
+benchmark,analobench,analogy,calibrated,E,136,280,0.4857142857142857
+benchmark,piqa,control,likelihood,A,1312,1838,0.7138193688792165
+benchmark,piqa,control,likelihood,B,1229,1838,0.6686615886833515
+benchmark,piqa,control,likelihood,C,1301,1838,0.7078346028291621
+benchmark,piqa,control,likelihood,D,1298,1838,0.70620239390642
+benchmark,piqa,control,likelihood,E,1283,1838,0.6980413492927094
+benchmark,copa,control,likelihood,A,68,100,0.68
+benchmark,copa,control,likelihood,B,48,100,0.48
+benchmark,copa,control,likelihood,C,69,100,0.69
+benchmark,copa,control,likelihood,D,63,100,0.63
+benchmark,copa,control,likelihood,E,68,100,0.68

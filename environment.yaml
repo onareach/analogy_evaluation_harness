@@ -1,0 +1,21 @@
+# Conda environment for the Analogy Evaluation Harness.
+#
+#   conda env create -f environment.yaml && conda activate aeh
+#   export AEH_ROOT=~/aeh
+#   ./02_environment/setup.sh --no-venv
+#
+# It wraps requirements.txt, the loose constraints the study's setup script installs, and adds
+# pytest for the tests. The study itself ran in a venv made by scripts/setup_env.sh, with
+# Python 3.13.13, torch 2.15.0+cu132 and transformers 5.22.2; the exact package list is
+# requirements-lock.txt.
+# See 02_environment/README.md.
+# This file was written for the public release and has not been used to run the experiments.
+name: aeh
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - -r requirements.txt
+      - pytest

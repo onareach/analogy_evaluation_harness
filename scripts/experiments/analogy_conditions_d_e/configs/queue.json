@@ -1,0 +1,355 @@
+{
+ "experiment_id": "analogy_conditions_d_e",
+ "notes": [
+  "NOT TO BE STARTED without approval of the substantive runs.",
+  "Both conditions start from pretrained FLAN-T5-large, train a fixed budget, and are evaluated at their final checkpoint (cycle 1,250). No result of any evaluation selects a checkpoint, a budget or a setting.",
+  "The training commands are those of configs/condition_d.json and configs/condition_e1.json (a test checks they are identical).",
+  "Held-out FIM loss and exact match, analogy validation loss and exact match, and (E1) the SLOG development measures are written by the trainer at every kept checkpoint, the final one included: history.json in each run folder.",
+  "Exit code 10 of a training job means it reached --max-hours and saved its state; the queue starts it again and it continues."
+ ],
+ "jobs": [
+  {
+   "id": "00_overlap_check",
+   "est_hours": 0.01,
+   "description": "Check the analogy corpus against every evaluation item; write the report the trainer requires. Exit 1 (a prohibited match) stops both training jobs",
+   "cmd": [
+    "{PY}",
+    "{DE}/check_corpus_overlap.py",
+    "--train",
+    "{ANALOGY_TRAIN}",
+    "--validation",
+    "{ANALOGY_VAL}",
+    "--manifest",
+    "{EVAL_MANIFEST}",
+    "--manifest-sha256",
+    "{EVAL_MANIFEST_SHA256}",
+    "--out",
+    "{OVERLAP_REPORT}"
+   ]
+  },
+  {
+   "id": "01_d_train",
+   "requires": [
+    "00_overlap_check"
+   ],
+   "est_hours": 4.8,
+   "retries": 2,
+   "no_retry_exit_codes": [
+    4,
+    6,
+    7,
+    8,
+    11,
+    12
+   ],
+   "description": "Analogy and FIM interleaved (A,A,I x 1,250) from pretrained FLAN-T5-large; fixed budget; the final checkpoint is evaluated",
+   "cmd": [
+    "{PY}",
+    "{DE}/train_interleaved.py",
+    "--run-id",
+    "condition_d_lr1e-4_seed42",
+    "--out",
+    "{MODELS}/condition_d_lr1e-4_seed42",
+    "--ckpt-dir",
+    "{CKPT}/condition_d_lr1e-4_seed42",
+    "--pattern",
+    "A,A,I",
+    "--cycles",
+    "1250",
+    "--analogy-train",
+    "{ANALOGY_TRAIN}",
+    "--analogy-val",
+    "{ANALOGY_VAL}",
+    "--max-source-len-a",
+    "512",
+    "--max-target-len-a",
+    "128",
+    "--seed-a",
+    "42",
+    "--fim",
+    "{FIM_TRAIN}",
+    "--fim-heldout",
+    "{FIM_HELDOUT}",
+    "--batch-size",
+    "2",
+    "--grad-accum",
+    "8",
+    "--lr",
+    "1e-4",
+    "--warmup-cycles",
+    "17",
+    "--seed",
+    "42",
+    "--val-every-cycles",
+    "125",
+    "--val-batch-size",
+    "4",
+    "--save-at-cycles",
+    "250",
+    "500",
+    "750",
+    "1000",
+    "1250",
+    "--resume-every-cycles",
+    "25",
+    "--overlap-report",
+    "{OVERLAP_REPORT}",
+    "--auto-resume",
+    "--max-hours",
+    "14",
+    "--s3-prefix",
+    "{S3}"
+   ]
+  },
+  {
+   "id": "02_d_archive_logs",
+   "requires": [
+    "01_d_train"
+   ],
+   "est_hours": 0.05,
+   "description": "Upload condition D's run logs to S3 and verify them (its kept checkpoints were uploaded and verified by the trainer)",
+   "cmd": [
+    "{PY}",
+    "{V2}/archive_run.py",
+    "dir",
+    "--dir",
+    "{MODELS}/condition_d_lr1e-4_seed42",
+    "--s3-dest",
+    "{S3}/models/condition_d_lr1e-4_seed42/run_logs/"
+   ]
+  },
+  {
+   "id": "03_d_analogy_final",
+   "requires": [
+    "01_d_train"
+   ],
+   "est_hours": 3.4,
+   "description": "Frozen analogy harness (8 analogy benchmarks + PIQA/COPA) on the final checkpoint of condition D",
+   "cmd": [
+    "{PY}",
+    "{V2}/eval_checkpoint.py",
+    "--task",
+    "analogy",
+    "--model-dir",
+    "{CKPT}/condition_d_lr1e-4_seed42/ckpt_C01250",
+    "--label",
+    "final",
+    "--run-id",
+    "condition_d_lr1e-4_seed42",
+    "--results-root",
+    "{RESULTS}"
+   ]
+  },
+  {
+   "id": "04_archive_results_d",
+   "est_hours": 0.05,
+   "description": "Upload the evaluation results so far to S3 and verify them",
+   "cmd": [
+    "{PY}",
+    "{V2}/archive_run.py",
+    "dir",
+    "--dir",
+    "{RESULTS}",
+    "--s3-dest",
+    "{S3}/results/",
+    "--allow-missing"
+   ]
+  },
+  {
+   "id": "05_e1_train",
+   "requires": [
+    "00_overlap_check"
+   ],
+   "est_hours": 9.5,
+   "retries": 2,
+   "no_retry_exit_codes": [
+    4,
+    6,
+    7,
+    8,
+    11,
+    12
+   ],
+   "description": "SLOG, analogy and FIM interleaved (S,S,A,S,S,A,I x 1,250) from pretrained FLAN-T5-large; fixed budget; the final checkpoint is evaluated",
+   "cmd": [
+    "{PY}",
+    "{DE}/train_interleaved.py",
+    "--run-id",
+    "condition_e1_lr1e-4_seed42",
+    "--out",
+    "{MODELS}/condition_e1_lr1e-4_seed42",
+    "--ckpt-dir",
+    "{CKPT}/condition_e1_lr1e-4_seed42",
+    "--pattern",
+    "S,S,A,S,S,A,I",
+    "--cycles",
+    "1250",
+    "--analogy-train",
+    "{ANALOGY_TRAIN}",
+    "--analogy-val",
+    "{ANALOGY_VAL}",
+    "--max-source-len-a",
+    "512",
+    "--max-target-len-a",
+    "128",
+    "--seed-a",
+    "42",
+    "--semantic-train",
+    "{SLOG_TRAIN}",
+    "--semantic-dev",
+    "{SLOG_DEV}",
+    "--dev-subset-ids",
+    "{SUBSET}",
+    "--fim",
+    "{FIM_TRAIN}",
+    "--fim-heldout",
+    "{FIM_HELDOUT}",
+    "--batch-size",
+    "2",
+    "--grad-accum",
+    "8",
+    "--lr",
+    "1e-4",
+    "--warmup-cycles",
+    "17",
+    "--seed",
+    "42",
+    "--val-every-cycles",
+    "125",
+    "--slog-val-every-cycles",
+    "250",
+    "--val-batch-size",
+    "4",
+    "--save-at-cycles",
+    "250",
+    "500",
+    "750",
+    "1000",
+    "1250",
+    "--resume-every-cycles",
+    "25",
+    "--overlap-report",
+    "{OVERLAP_REPORT}",
+    "--auto-resume",
+    "--max-hours",
+    "24",
+    "--s3-prefix",
+    "{S3}"
+   ]
+  },
+  {
+   "id": "06_e1_archive_logs",
+   "requires": [
+    "05_e1_train"
+   ],
+   "est_hours": 0.05,
+   "description": "Upload condition E1's run logs to S3 and verify them",
+   "cmd": [
+    "{PY}",
+    "{V2}/archive_run.py",
+    "dir",
+    "--dir",
+    "{MODELS}/condition_e1_lr1e-4_seed42",
+    "--s3-dest",
+    "{S3}/models/condition_e1_lr1e-4_seed42/run_logs/"
+   ]
+  },
+  {
+   "id": "07_e1_analogy_final",
+   "requires": [
+    "05_e1_train"
+   ],
+   "est_hours": 3.4,
+   "description": "Frozen analogy harness (8 analogy benchmarks + PIQA/COPA) on the final checkpoint of condition E1",
+   "cmd": [
+    "{PY}",
+    "{V2}/eval_checkpoint.py",
+    "--task",
+    "analogy",
+    "--model-dir",
+    "{CKPT}/condition_e1_lr1e-4_seed42/ckpt_C01250",
+    "--label",
+    "final",
+    "--run-id",
+    "condition_e1_lr1e-4_seed42",
+    "--results-root",
+    "{RESULTS}"
+   ]
+  },
+  {
+   "id": "08_e1_slog_final",
+   "requires": [
+    "05_e1_train"
+   ],
+   "est_hours": 4.8,
+   "description": "SLOG test (IID) and gen (OOD) for the final checkpoint of condition E1",
+   "cmd": [
+    "{PY}",
+    "{V2}/eval_checkpoint.py",
+    "--task",
+    "slog",
+    "--model-dir",
+    "{CKPT}/condition_e1_lr1e-4_seed42/ckpt_C01250",
+    "--label",
+    "final",
+    "--run-id",
+    "condition_e1_lr1e-4_seed42",
+    "--results-root",
+    "{RESULTS}"
+   ]
+  },
+  {
+   "id": "09_archive_results_e1",
+   "est_hours": 0.05,
+   "description": "Upload the evaluation results so far to S3 and verify them",
+   "cmd": [
+    "{PY}",
+    "{V2}/archive_run.py",
+    "dir",
+    "--dir",
+    "{RESULTS}",
+    "--s3-dest",
+    "{S3}/results/",
+    "--allow-missing"
+   ]
+  },
+  {
+   "id": "10_d_slog_final",
+   "requires": [
+    "01_d_train"
+   ],
+   "est_hours": 6.0,
+   "description": "SLOG test (IID) and gen (OOD) for the final checkpoint of condition D, which had no SLOG training (last, so that it delays nothing)",
+   "cmd": [
+    "{PY}",
+    "{V2}/eval_checkpoint.py",
+    "--task",
+    "slog",
+    "--model-dir",
+    "{CKPT}/condition_d_lr1e-4_seed42/ckpt_C01250",
+    "--label",
+    "final",
+    "--run-id",
+    "condition_d_lr1e-4_seed42",
+    "--results-root",
+    "{RESULTS}"
+   ]
+  },
+  {
+   "id": "11_archive_results_final",
+   "est_hours": 0.05,
+   "description": "Upload all evaluation results to S3 and verify them",
+   "cmd": [
+    "{PY}",
+    "{V2}/archive_run.py",
+    "dir",
+    "--dir",
+    "{RESULTS}",
+    "--s3-dest",
+    "{S3}/results/",
+    "--allow-missing"
+   ]
+  }
+ ],
+ "failure_policy": "A failed job is recorded and the queue moves on; jobs that require it are skipped. Nothing stops or shuts down the instance."
+}

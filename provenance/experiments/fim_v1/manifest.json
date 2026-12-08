@@ -1,0 +1,64 @@
+{
+ "created": "2026-11-21T23:18:18+00:00",
+ "seed": 42,
+ "semantic_ordinary": {
+  "path": "/home/ubuntu/aeh/data/fim/v1/pilot_eval/semantic_ordinary.tsv",
+  "n": 223,
+  "per_type_cap": 40,
+  "source": "data/raw/slog/data/cogs_LF/dev.tsv",
+  "sha256": "1fb3a99340e1ad0e40461e1e36afad7e0d4212b150e72766af6ccc2ecc0fd7a8"
+ },
+ "semantic_gen": {
+  "path": "/home/ubuntu/aeh/data/fim/v1/pilot_eval/semantic_gen.tsv",
+  "n": 255,
+  "per_case_cap": 15,
+  "source": "aeh.slog.load_split('gen') -> gen_cogsLF.tsv (password-protected zip; README password)",
+  "sha256": "65ef503ca4e815a8ef9066cf3ce0fd9d306ee7787e0cadb781240f2923b34117",
+  "cases": [
+   "CP_3",
+   "CP_5-12",
+   "PP_3",
+   "PP_5-12",
+   "PP_modif_iobj",
+   "PP_modif_subj",
+   "Q_dobj_ditransV",
+   "Q_iobj_ditransV",
+   "Q_long_mv",
+   "Q_modified_NPs",
+   "Q_subj_active",
+   "Q_subj_passive",
+   "RC_iobj_extracted",
+   "RC_modif_iobj",
+   "RC_modif_subj",
+   "center_embed_3",
+   "center_embed_5-12"
+  ]
+ },
+ "analogy": {
+  "path": "/home/ubuntu/aeh/data/fim/v1/pilot_eval/analogy_ids.json",
+  "counts": {
+   "sat": 37,
+   "u2": 24,
+   "u4": 40,
+   "google": 40,
+   "bats": 40,
+   "arn": 120,
+   "analobench": 60
+  },
+  "total_items": 361
+ },
+ "instruction_heldout": {
+  "heldout": "/home/ubuntu/aeh/data/fim/v1/pilot_eval/instr_heldout.jsonl",
+  "heldout_n": 200,
+  "heldout_sha256": "1c44bf779f2374f0633ee71a041522c3c10868147c59288ebc15cca274f53023",
+  "train_exheld": "/home/ubuntu/aeh/data/fim/v1/fim_v1_train_pilot_exheld.jsonl",
+  "train_exheld_n": 8522,
+  "train_exheld_sha256": "31cfedacc1dc4acd7d5bfc34c820f7b7e2141a094508b7f4b419afb33937d80b",
+  "seed": 45
+ },
+ "policy": [
+  "Do not repeatedly tune against official final test / full gen batteries",
+  "All pilot models evaluated on identical items",
+  "All ordering schedules use fim_v1_train_pilot_exheld.jsonl (same I examples)"
+ ]
+}

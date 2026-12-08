@@ -1,0 +1,185 @@
+{
+ "corpus": "AEH analogy training corpus",
+ "version": "v1",
+ "seed": 20261204,
+ "built_by": {
+  "script": "scripts/build_training_corpus.py",
+  "script_sha256": "3fe9ece57aea188bd933458083131b275c5689ce267add01fcf34dc2b59f0c8e",
+  "configuration": "config/training_corpus_v1.toml",
+  "configuration_sha256": "b44455fcb2b49712acc9edf492563376e938b12c36e3e0e5e20990763a355657"
+ },
+ "inputs": {
+  "source_files": {
+   "analogykb/Analogous_Relation_Wikidata.json": "9809b8c8a889795c3ab600e79ec6c0a76359f59b30360760635b3e68284823c5",
+   "analogykb/Same_Relation_ConceptNet.json": "73f4025aeb704d6606c4aa0f20d995c45973e48cdbe6dedd33f37b13cdf78e0a",
+   "analogykb/Same_Relation_Wikidata.json": "a9bb779a26fb8c5c02950ec72c7b16192ef1a4350e3229b820e8b75f9912fcb7",
+   "ekar_english/train.json": "2120b2fbf7c2853100c51bd73bbc3c9609c6ead21142cfdd5ff42d10f1d97766",
+   "parallelparc/github_orensul_ParallelPARC/datasets/gold_test_set/gold_set_analogies_w_challenging_distractors_w_randoms.csv": "1982b96577d5b149bdd707e87edecc0e930fbd88aee437579bc27246ac35d2f7",
+   "parallelparc/github_orensul_ParallelPARC/datasets/silver_training_set/silver_set_analogies_w_challenging_distractors_w_random.csv": "7afe13a7ec1a077ceff93ff8de37fd82602b8fdada8af15013afe0a305a8a65f",
+   "story_analogy/github_loginaway_StoryAnalogy/src/data/storyanalogy_multiple_choice.json": "17d17bb054857084f18d3dbec0cad50f89fba44665d3f05e247e1191d0173eef",
+   "story_analogy/huggingface_JoeyCheng_story_analogy/StoryAnalogy.csv": "a74f1799ec6eec32a1d82aea5e036ac70c39feb298554c05da8382bf1d80319c"
+  },
+  "evaluation_item_manifest": {
+   "path": "../results/analysis/eval_item_manifest/aeh_eval_items.jsonl",
+   "sha256": "24c321e08360d0db8d7a05e25d53ca3d5ed01e71f30250a54eeec7e13249a76f",
+   "items": 9723
+  },
+  "tokenizer": {
+   "model": "google/flan-t5-large",
+   "path": "data/exports/training_source_audit/story_analogy/tokenizer/flan-t5-large.tokenizer.json",
+   "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+  }
+ },
+ "limits": {
+  "max_input_tokens": 512,
+  "max_output_tokens": 128
+ },
+ "targets": {
+  "story_analogy": 4500,
+  "analogykb": 3000,
+  "ekar": 1300,
+  "proparalogy": 700
+ },
+ "counts": {
+  "by partition": {
+   "train": 8281,
+   "validation": 918
+  },
+  "by source": {
+   "AnalogyKB": 2817,
+   "E-KAR": 1214,
+   "ProPara-Logy": 684,
+   "StoryAnalogy": 4484
+  },
+  "by source and partition": {
+   "AnalogyKB | train": 2535,
+   "AnalogyKB | validation": 282,
+   "E-KAR | train": 1094,
+   "E-KAR | validation": 120,
+   "ProPara-Logy | train": 616,
+   "ProPara-Logy | validation": 68,
+   "StoryAnalogy | train": 4036,
+   "StoryAnalogy | validation": 448
+  },
+  "by analogy form": {
+   "multi-term": 527,
+   "narrative": 4484,
+   "proportional": 3504,
+   "scientific process": 684
+  },
+  "by task": {
+   "completion": 372,
+   "explanation": 819,
+   "generation": 2190,
+   "recognition": 5818
+  },
+  "by answer kind": {
+   "reference": 3009,
+   "unique": 6190
+  },
+  "by source, form, task and partition": {
+   "AnalogyKB | proportional | completion | train": 342,
+   "AnalogyKB | proportional | completion | validation": 30,
+   "AnalogyKB | proportional | recognition | train": 2193,
+   "AnalogyKB | proportional | recognition | validation": 252,
+   "E-KAR | multi-term | explanation | train": 185,
+   "E-KAR | multi-term | explanation | validation": 21,
+   "E-KAR | multi-term | recognition | train": 291,
+   "E-KAR | multi-term | recognition | validation": 30,
+   "E-KAR | proportional | explanation | train": 260,
+   "E-KAR | proportional | explanation | validation": 26,
+   "E-KAR | proportional | recognition | train": 358,
+   "E-KAR | proportional | recognition | validation": 43,
+   "ProPara-Logy | scientific process | explanation | train": 295,
+   "ProPara-Logy | scientific process | explanation | validation": 32,
+   "ProPara-Logy | scientific process | recognition | train": 321,
+   "ProPara-Logy | scientific process | recognition | validation": 36,
+   "StoryAnalogy | narrative | generation | train": 1957,
+   "StoryAnalogy | narrative | generation | validation": 233,
+   "StoryAnalogy | narrative | recognition | train": 2079,
+   "StoryAnalogy | narrative | recognition | validation": 215
+  }
+ },
+ "underlying_material": {
+  "AnalogyKB": {
+   "tasks": 2817,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 2817,
+   "source records drawn on for analogies": 193,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 5634,
+   "partition groups": 134,
+   "partition groups in validation": 18
+  },
+  "E-KAR": {
+   "tasks": 1214,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 722,
+   "source records drawn on for analogies": 722,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 722,
+   "partition groups": 703,
+   "partition groups in validation": 67
+  },
+  "StoryAnalogy": {
+   "tasks": 4484,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 4484,
+   "source records drawn on for analogies": 4484,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 4484,
+   "partition groups": 3896,
+   "partition groups in validation": 383
+  },
+  "ProPara-Logy": {
+   "tasks": 684,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 684,
+   "source records drawn on for analogies": 684,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 684,
+   "partition groups": 105,
+   "partition groups in validation": 16
+  }
+ },
+ "train_validation_overlap": {
+  "groups in both partitions": 0,
+  "source pairings (AnalogyKB items; E-KAR stems and answers) in both partitions": 0,
+  "stories or paragraphs in both partitions": 0,
+  "sentences of five or more words in both partitions": 0,
+  "single expressions of proportional examples in both partitions (ordinary shared vocabulary; not prevented)": {
+   "count": 463,
+   "of validation expressions": 1387
+  },
+  "source items in both partitions, wrong choices included": 0
+ },
+ "files": {
+  "excluded_records.tsv": {
+   "sha256": "e501f805faab3b058067051b68c065d715163ad8fdde75402d39423ca267d27c",
+   "bytes": 1577092
+  },
+  "exclusion_report.json": {
+   "sha256": "784df1a039ddf45088f54b82560f48f67aba199a138bbf194d9ed7b659f8a8c5",
+   "bytes": 3730
+  },
+  "length_report.json": {
+   "sha256": "76c0b984ab279744fc79749afc517131daef11950b5579278244358d4c6bbff1",
+   "bytes": 4661
+  },
+  "overlap_findings.json": {
+   "sha256": "c0ddc608876ed214844250295f28f7f61bd8eaf6f29b43d75ed667b91eccfaa0",
+   "bytes": 459
+  },
+  "partition_manifest.tsv": {
+   "sha256": "e6dea376f1dbce639c5d147a8ca03cd18ddd82f29ed39c7e8030d5455707afac",
+   "bytes": 1083516
+  },
+  "representative_examples.jsonl": {
+   "sha256": "1d963376857ded540f257c3466ee58424dd30d45ff7ea57840c7e5bcf71e23a4",
+   "bytes": 68373,
+   "examples": 30
+  },
+  "train.jsonl": {
+   "sha256": "683cbfabf82de996ffec7a6e57f8d0d0b8e74c96b0bf17a8982196c0bec7f6ee",
+   "bytes": 20639906,
+   "examples": 8281
+  },
+  "validation.jsonl": {
+   "sha256": "016be4d3c76b5239de9106bfbd39ef44bad8a313b5e42f24f85d94c264b784d5",
+   "bytes": 2289656,
+   "examples": 918
+  }
+ }
+}

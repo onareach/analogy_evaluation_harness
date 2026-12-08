@@ -1,0 +1,178 @@
+{
+ "experiment_id": "pretrained_baseline",
+ "run_id": "flan_t5_large/2026-12-02_slog_zero_shot",
+ "purpose": "Zero-shot SLOG baseline: pretrained FLAN-T5-large with no fine-tuning of any kind.",
+ "model": {
+  "repository": "google/flan-t5-large",
+  "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+  "training": "none",
+  "weights_file_sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e"
+ },
+ "dataset": {
+  "source": "bingzhilee/SLOG",
+  "revision": "1c55df85006d58b842520c79dcb8e1b43df2836f",
+  "target_representation": "SLOG logical forms (cogs_LF), as published"
+ },
+ "evaluation": {
+  "script": "scripts/eval_slog.py",
+  "command": "see logs/run_command.sh",
+  "machine": "EC2 g4dn.2xlarge, Tesla T4",
+  "settings": {
+   "prefix": "Translate this sentence into a logical form: ",
+   "decoding": {
+    "greedy": true,
+    "batch_size": 8,
+    "max_new_tokens": "longest gold in batch + 32",
+    "max_source_len": 128
+   },
+   "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal"
+  }
+ },
+ "micro_f1": {
+  "script": "scripts/analysis/evaluate_lf_relations.py",
+  "analysis_run": "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot",
+  "command": [
+   "evaluate_lf_relations.py",
+   "--pred",
+   "pretrained_baseline/flan_t5_large_zero_shot/slog_test=results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/test.predictions.jsonl",
+   "--pred",
+   "pretrained_baseline/flan_t5_large_zero_shot/slog_gen=results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/gen.predictions.jsonl",
+   "--analysis-run-id",
+   "2026-12-02_pretrained_slog_zero_shot"
+  ],
+  "code_sha256": {
+   "aeh/lf_relational_metrics.py": "6493c4f7e94a62f4585571624fdde7b574443cd1ec8371cebb46aca3cdf1f806",
+   "scripts/analysis/evaluate_lf_relations.py": "64ee3b1575bff05d6e5f23d184a0cb64da780ed07fcb968c1c5bfc0fb9596660",
+   "aeh/slog.py": "f40183393abcd252bbe3f15c08ffcd395fefc8cd53677317015623b90858d9c4"
+  },
+  "same_code_as_trained_model_analysis": true
+ },
+ "results": {
+  "test": {
+   "dataset": "IID (SLOG test)",
+   "data_file": "slog/data/cogs_LF/test.tsv",
+   "data_file_sha256": "b880e0b534f0b050ec43a8d7ede3e3113311561451806f6b72063f4561d3872f",
+   "n_examples": 4046,
+   "exact_match": {
+    "correct": 0,
+    "n": 4046,
+    "accuracy": 0.0
+   },
+   "micro_f1_index_invariant": {
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "gold_atoms": 19913,
+    "predicted_units": 4046,
+    "matched_atoms": 0,
+    "n_scorable": 4046,
+    "n_unscorable": 0,
+    "predictions_with_malformed_text": 4046
+   },
+   "diagnostic_index_sensitive_micro_f1": 0.0,
+   "evaluation_settings": {
+    "prefix": "Translate this sentence into a logical form: ",
+    "decoding": {
+     "greedy": true,
+     "batch_size": 8,
+     "max_new_tokens": "longest gold in batch + 32",
+     "max_source_len": 128
+    },
+    "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal"
+   },
+   "model": {
+    "model": "large",
+    "model_source": "google/flan-t5-large",
+    "model_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+   }
+  },
+  "gen": {
+   "dataset": "OOD (SLOG generalization)",
+   "data_file": "slog/data/generalization_sets.zip",
+   "data_file_sha256": "99a13618b033b9f5721107f4c163d035d92a2fee340b217a5a1f6abc63842647",
+   "n_examples": 17000,
+   "exact_match": {
+    "correct": 0,
+    "n": 17000,
+    "accuracy": 0.0
+   },
+   "micro_f1_index_invariant": {
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "gold_atoms": 186703,
+    "predicted_units": 17000,
+    "matched_atoms": 0,
+    "n_scorable": 17000,
+    "n_unscorable": 0,
+    "predictions_with_malformed_text": 17000
+   },
+   "diagnostic_index_sensitive_micro_f1": 0.0,
+   "evaluation_settings": {
+    "prefix": "Translate this sentence into a logical form: ",
+    "decoding": {
+     "greedy": true,
+     "batch_size": 8,
+     "max_new_tokens": "longest gold in batch + 32",
+     "max_source_len": 128
+    },
+    "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal"
+   },
+   "model": {
+    "model": "large",
+    "model_source": "google/flan-t5-large",
+    "model_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+   }
+  }
+ },
+ "prediction_behaviour": {
+  "test": {
+   "predictions": 4046,
+   "prediction_repeats_the_input_sentence": 2790,
+   "prediction_is_other_english_text": 1256,
+   "prediction_is_empty": 0,
+   "prediction_contains_a_parenthesis_or_variable": 0
+  },
+  "gen": {
+   "predictions": 17000,
+   "prediction_repeats_the_input_sentence": 13580,
+   "prediction_is_other_english_text": 3420,
+   "prediction_is_empty": 0,
+   "prediction_contains_a_parenthesis_or_variable": 0
+  }
+ },
+ "sample": {
+  "file": "sample_predictions.jsonl",
+  "records": 48,
+  "rule": "2 records per record type, random.Random(42), records ordered by id, test before gen"
+ },
+ "trained_reference": {
+  "analysis_run": "results/analysis/lf_relational_metrics/2026-11-24_convergence_v1"
+ },
+ "files_sha256": {
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/checksums.sha256": "647b1852513c8e7b5096c4169dd2688e2a524a6db1ecfa2391b00f013205aa4b",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/config.json": "35015324a86e952f0f78a70458c65146c99de33c7d5e00d932dc719e7af0478b",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/diagnostics/alignment.json": "cb9f6a7bc99cf425aeab6e1201cfbb748ad63fb996ac05d28b7c56f2ae2f5c73",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/diagnostics/em_vs_equivalence.json": "07da1d19310f3a341d0c6220437d30ba3118a9f25a391c13b31276e976edee6f",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/diagnostics/parser.json": "9249f72ce88c58330a993bd6d0dcd573968e3a62ec3dbb117cf10e04638fd439",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/per_example/pretrained_baseline__flan_t5_large_zero_shot__slog_gen.jsonl.gz": "6d9b9792a075169d59b6d2c7c2f1f7baa03e47b07c4354ded97e5abac5b680fd",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/per_example/pretrained_baseline__flan_t5_large_zero_shot__slog_test.jsonl.gz": "ca16a76870d25eb99e38c77f72df191f480ecc58b935820e9d884d77f8db2065",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/summary.json": "e6fd3d50bfa9b08aa4ce464d67de392e472bb7ce55dafd119bab523c21b7f550",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/tables/aggregate_by_input.csv": "136d15347386f1a3db3d125eea472350a38579f079ac655554442c20459bae9b",
+  "results/analysis/lf_relational_metrics/2026-12-02_pretrained_slog_zero_shot/tables/by_construction.csv": "c3f7ba5fedbee9a3d81dcd04fcd011681c6ad2d1fd1bad31c5b77687365b8826",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/gen.predictions.jsonl": "0578e99147c2aad9731967e644af39b1514973e2a1b82c5479c2ca33df39216d",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/gen.summary.json": "de136ef70bfe7ac349376793c070e4d9df252f529d699e877648c978df99e5b0",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/gen.summary.md": "3404313de2c0e7ad6cc47bb2329167b4f0d852321e396d4095587390e69e8b59",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/test.predictions.jsonl": "06476c50448255ea5b397e11b6beed95e217c36a153a21d106bbc85075184139",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/test.summary.json": "f4a4fb0974325ac7f1fb861900b67726791a6c94c4da2e5dfecbdf38b142f239",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/evaluations/semantic_parsing/slog/test.summary.md": "e55ce75be5e363b8d9529ed667575269859e01d6f17d5bbfe713bb1a413cbd10",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/logs/eval_slog.log": "473b935236045f7954c238bd1b51e773c62690a3c516e8d74e85d9ca525a7e27",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/logs/run_command.sh": "b35c827a5f15ca0d6e3a9411fec8eb340f2f6c5bb53a5ae902d4ddfc7803d0a0",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/provenance/ec2_code_sha256.txt": "f9a2c5f632cdfc9eb4db9854d1236fdaa5cfc97b184c2c569dfa7eaf3ca3dd59",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/provenance/ec2_data_sha256.txt": "adbc6718a702f9b2d3de4d98a0f657896134e2af83783e52593a49524a96cd33",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/provenance/ec2_environment.txt": "3363d3c90042539ed9c788b1d8f86a2376abe39c0d2de1c32e25f3991b8e3328",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/provenance/ec2_model_snapshot_files.txt": "ba65ccb5a0a63c16ee2cc3ce4a4648aea819d9a708009c18c683235e36b82a6f",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/provenance/ec2_output_sha256.txt": "0c9f9f69df5658c503f32754d686af09f6c5f75cadcaab2a3a8a68562b614c7f",
+  "results/experiments/pretrained_baseline/flan_t5_large/2026-12-02_slog_zero_shot/provenance/ec2_pip_freeze.txt": "10d97703c943b8ba53805aafd672b74d6fae57ba268c833f8181599bbc488e25"
+ }
+}

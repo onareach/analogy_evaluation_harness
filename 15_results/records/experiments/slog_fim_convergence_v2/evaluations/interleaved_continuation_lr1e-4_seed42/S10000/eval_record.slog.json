@@ -1,0 +1,41 @@
+{
+  "task": "slog",
+  "run_id": "interleaved_continuation_lr1e-4_seed42",
+  "label": "S10000",
+  "model_dir": "/opt/dlami/nvme/aeh/SLOG_FIM_convergence_v2/interleaved_continuation_lr1e-4_seed42/ckpt_S10000",
+  "weights_sha256": "eb71aa4d35e21900763484f4eeaa010a63a08f0eb92ce9aec2e37070ca9124c4",
+  "checkpoint_meta": {
+    "experiment_id": "SLOG_FIM_convergence_v2",
+    "run_id": "interleaved_continuation_lr1e-4_seed42",
+    "parent_run": "SLOG_FIM_convergence_v1/slog_interleaved_fim_early_stopping",
+    "kind": "milestone",
+    "schedule": "interleaved",
+    "seed": 42,
+    "learning_rate": 0.0001,
+    "semantic_updates": 10000,
+    "fim_updates": 2499,
+    "total_updates": 12499,
+    "dev_loss": 0.0005297472680844582,
+    "base_model": {
+      "repo_id": "google/flan-t5-large",
+      "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    },
+    "trainer_sha256": "989f11c840f24416d4fff87fb5e8e6cd21b8419071de0f872af440af77aba636",
+    "smoke": false,
+    "early_stopping_enforced": false,
+    "max_semantic_updates": 10000,
+    "best_semantic_updates": 9800,
+    "best_dev_loss": 0.000448719853060744,
+    "patience_remaining": 4,
+    "training_state_sha256": "666695107d4a0a7252e559f7ef50fcbc16aa43e286dbb887ad04688b3174975b",
+    "training_state_bytes": 5893101,
+    "resumable": true,
+    "weights_sha256": "eb71aa4d35e21900763484f4eeaa010a63a08f0eb92ce9aec2e37070ca9124c4",
+    "weights_bytes": 3132668808,
+    "created_utc": "2026-12-03T04:55:35+00:00"
+  },
+  "started_utc": "2026-12-03T11:42:35+00:00",
+  "smoke_limit": null,
+  "finished_utc": "2026-12-03T16:27:57+00:00",
+  "exit_code": 0
+}

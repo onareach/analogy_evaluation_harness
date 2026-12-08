@@ -1,0 +1,263 @@
+{
+ "unit": "FLAN-T5 tokens, end-of-sequence token included",
+ "limits": {
+  "input": 512,
+  "output": 128
+ },
+ "released examples over a limit": 0,
+ "by source and task": {
+  "AnalogyKB | proportional | completion": {
+   "examples": 372,
+   "input": {
+    "median": 21,
+    "p90": 26,
+    "p95": 27,
+    "p99": 33,
+    "longest": 34,
+    "mean": 21.4
+   },
+   "output": {
+    "median": 4,
+    "p90": 7,
+    "p95": 9,
+    "p99": 10,
+    "longest": 17,
+    "mean": 4.6
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 0,
+   "total tokens": 9669
+  },
+  "AnalogyKB | proportional | recognition": {
+   "examples": 2445,
+   "input": {
+    "median": 62,
+    "p90": 73,
+    "p95": 76,
+    "p99": 82,
+    "longest": 94,
+    "mean": 62.5
+   },
+   "output": {
+    "median": 9,
+    "p90": 14,
+    "p95": 15,
+    "p99": 18,
+    "longest": 23,
+    "mean": 9.9
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 0,
+   "total tokens": 176894
+  },
+  "E-KAR | multi-term | explanation": {
+   "examples": 206,
+   "input": {
+    "median": 26,
+    "p90": 34,
+    "p95": 36,
+    "p99": 42,
+    "longest": 45,
+    "mean": 27.6
+   },
+   "output": {
+    "median": 60,
+    "p90": 101,
+    "p95": 111,
+    "p99": 121,
+    "longest": 125,
+    "mean": 65.5
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 82,
+   "total tokens": 19161
+  },
+  "E-KAR | multi-term | recognition": {
+   "examples": 321,
+   "input": {
+    "median": 63,
+    "p90": 77,
+    "p95": 82,
+    "p99": 93,
+    "longest": 103,
+    "mean": 65.0
+   },
+   "output": {
+    "median": 10,
+    "p90": 15,
+    "p95": 16,
+    "p99": 19,
+    "longest": 30,
+    "mean": 10.5
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 0,
+   "total tokens": 24217
+  },
+  "E-KAR | proportional | explanation": {
+   "examples": 286,
+   "input": {
+    "median": 18,
+    "p90": 24,
+    "p95": 26,
+    "p99": 32,
+    "longest": 45,
+    "mean": 19.5
+   },
+   "output": {
+    "median": 43,
+    "p90": 79,
+    "p95": 91,
+    "p99": 115,
+    "longest": 126,
+    "mean": 47.3
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 57,
+   "total tokens": 19086
+  },
+  "E-KAR | proportional | recognition": {
+   "examples": 401,
+   "input": {
+    "median": 45,
+    "p90": 57,
+    "p95": 60,
+    "p99": 67,
+    "longest": 98,
+    "mean": 46.2
+   },
+   "output": {
+    "median": 6,
+    "p90": 9,
+    "p95": 11,
+    "p99": 14,
+    "longest": 29,
+    "mean": 6.7
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 0,
+   "total tokens": 21232
+  },
+  "ProPara-Logy | scientific process | explanation": {
+   "examples": 327,
+   "input": {
+    "median": 159,
+    "p90": 188,
+    "p95": 202,
+    "p99": 229,
+    "longest": 256,
+    "mean": 161.1
+   },
+   "output": {
+    "median": 65,
+    "p90": 77,
+    "p95": 83,
+    "p99": 96,
+    "longest": 111,
+    "mean": 66.3
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 167,
+   "total tokens": 74350
+  },
+  "ProPara-Logy | scientific process | recognition": {
+   "examples": 357,
+   "input": {
+    "median": 300,
+    "p90": 342,
+    "p95": 356,
+    "p99": 386,
+    "longest": 421,
+    "mean": 302.5
+   },
+   "output": {
+    "median": 2,
+    "p90": 2,
+    "p95": 2,
+    "p99": 2,
+    "longest": 2,
+    "mean": 2.0
+   },
+   "input over 256": 340,
+   "input over 384": 4,
+   "output over 64": 0,
+   "total tokens": 108716
+  },
+  "StoryAnalogy | narrative | generation": {
+   "examples": 2190,
+   "input": {
+    "median": 37,
+    "p90": 46,
+    "p95": 49,
+    "p99": 58,
+    "longest": 81,
+    "mean": 37.6
+   },
+   "output": {
+    "median": 22,
+    "p90": 32,
+    "p95": 35,
+    "p99": 43,
+    "longest": 56,
+    "mean": 22.9
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 0,
+   "total tokens": 132522
+  },
+  "StoryAnalogy | narrative | recognition": {
+   "examples": 2294,
+   "input": {
+    "median": 129,
+    "p90": 156,
+    "p95": 163,
+    "p99": 178,
+    "longest": 231,
+    "mean": 130.2
+   },
+   "output": {
+    "median": 22,
+    "p90": 31,
+    "p95": 34,
+    "p99": 42,
+    "longest": 79,
+    "mean": 22.5
+   },
+   "input over 256": 0,
+   "input over 384": 0,
+   "output over 64": 1,
+   "total tokens": 350314
+  },
+  "all | all | all": {
+   "examples": 9199,
+   "input": {
+    "median": 61,
+    "p90": 151,
+    "p95": 175,
+    "p99": 321,
+    "longest": 421,
+    "mean": 81.8
+   },
+   "output": {
+    "median": 17,
+    "p90": 34,
+    "p95": 59,
+    "p99": 80,
+    "longest": 126,
+    "mean": 19.9
+   },
+   "input over 256": 340,
+   "input over 384": 4,
+   "output over 64": 307,
+   "total tokens": 936161
+  }
+ }
+}

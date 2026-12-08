@@ -1,0 +1,215 @@
+# Training corpus v1 for AEH conditions D and E.
+# Read by scripts/build_training_corpus.py. Described in docs/training_corpus.md.
+# Every choice that decides what enters the corpus is in this file.
+
+version = "v1"
+seed = 20261204
+validation_share = 0.10
+release_dir = "data/exports/training_corpus/v1"
+
+# Sizes aimed at, in tasks. They are targets, not quotas: a source that cannot
+# reach its target after the exclusions simply gives fewer tasks.
+[targets]
+story_analogy = 4500
+analogykb = 3000
+ekar = 1300
+proparalogy = 700
+
+# An example longer than these limits is not released (never cut short).
+# Counts are FLAN-T5 tokens and include the end-of-sequence token.
+[limits]
+max_input_tokens = 512
+max_output_tokens = 128
+
+[tokenizer]
+# tokenizer.json of google/flan-t5-large, as downloaded for the audit.
+path = "data/exports/training_source_audit/story_analogy/tokenizer/flan-t5-large.tokenizer.json"
+sha256 = "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+
+[benchmarks]
+# The AEH evaluation-item manifest: the one file shared with AEH.
+manifest = "../results/analysis/eval_item_manifest/aeh_eval_items.jsonl"
+sha256 = "24c321e08360d0db8d7a05e25d53ca3d5ed01e71f30250a54eeec7e13249a76f"
+
+# Retained source files, relative to data/raw. Checksums are those recorded at import.
+[files]
+analogykb_same_conceptnet = "analogykb/Same_Relation_ConceptNet.json"
+analogykb_same_wikidata = "analogykb/Same_Relation_Wikidata.json"
+analogykb_analogous_wikidata = "analogykb/Analogous_Relation_Wikidata.json"
+ekar_train = "ekar_english/train.json"
+story_pairs = "story_analogy/huggingface_JoeyCheng_story_analogy/StoryAnalogy.csv"
+story_questions = "story_analogy/github_loginaway_StoryAnalogy/src/data/storyanalogy_multiple_choice.json"
+proparalogy_gold = "parallelparc/github_orensul_ParallelPARC/datasets/gold_test_set/gold_set_analogies_w_challenging_distractors_w_randoms.csv"
+proparalogy_silver = "parallelparc/github_orensul_ParallelPARC/datasets/silver_training_set/silver_set_analogies_w_challenging_distractors_w_random.csv"
+
+# --------------------------------------------------------------------------
+[analogykb]
+# An item is a pair of expressions listed under one relation.
+max_words_per_term = 3
+# Wikidata: the number with an item is a page-view count. It is used only as a
+# floor for familiarity, never as a score of correctness, and items above the
+# floor are drawn at random (by the seed), not taken from the top of the list.
+min_page_views = 1000000
+# Each expression of a Wikidata item must also occur in at least this many
+# entries of the Wikidata file (any relation). An expression that occurs once
+# is usually an obscure one; this favours expressions a reader may know.
+min_entries_per_expression = 3
+# ConceptNet: the number is the ConceptNet edge weight.
+min_conceptnet_weight = 3.0
+# Tasks made from one relation, and from one pair of analogous relations.
+tasks_per_relation = 18
+tasks_per_analogous_pair = 12
+tasks_per_conceptnet_relation = 16
+# A relation is used only if it can give at least this many tasks.
+min_tasks_per_relation = 4
+
+# Words that keep an item out (crude or offensive content in ConceptNet).
+blocked_words = ["sex", "sexual", "penis", "vagina", "orgasm", "masturbate", "fuck", "shit", "porn", "pornography",
+                 "prostitute", "whore", "rape", "cocaine", "heroin", "marijuana", "kill", "murder", "suicide", "die", "dying",
+                 "condom", "ejaculate", "erection", "breast", "breasts", "naked", "nude", "drunk", "urinate", "pee", "fart"]
+
+# ConceptNet relations used. Left out: relations whose items are loose phrases
+# (HasSubevent, HasPrerequisite, Causes, CausesDesire, MotivatedByGoal, Desires,
+# NotDesires, HasFirstSubevent, HasLastSubevent, DefinedAs, NotCapableOf,
+# CapableOf, ReceivesAction: their second term is a verb phrase), and
+# relations whose weight never rises above 2.0 (Entails, MannerOf, HasContext,
+# LocatedNear, and nearly all of Synonym).
+conceptnet_relations = ["Antonym", "AtLocation", "HasA", "HasProperty", "IsA", "MadeOf", "PartOf", "UsedFor", "CreatedBy"]
+
+# Wikidata properties used, by subject. A property is here because the relation
+# it names is well specified: given one expression, a reader knows what kind of
+# thing the other must be. Left out on purpose:
+#   - pairs that can be read off the words (given name, family name, discography,
+#     filmography, flag, coat of arms, "history of", "geography of", lists,
+#     office held by head of state or government, facet of, applies to jurisdiction);
+#   - loose or associative properties (main subject, uses, used by, has quality,
+#     different from, said to be the same as, relative, significant event, movement,
+#     field of work, described by source, interested in, affiliation, dedicated to);
+#   - properties whose sampled items were often wrong (award received, language
+#     used, subsidiary, country, residence, instrument, product or material
+#     produced, software engine, languages spoken, country of citizenship,
+#     academic degree, place of publication, basic form of government, time zone);
+#   - sensitive personal matters (religion, ethnic group, medical condition,
+#     convicted of, place of detention, cause and manner of death, killed by,
+#     unmarried partner, political ideology and alignment).
+#
+# The properties themselves are listed by subject in [analogykb.wikidata_relations] below.
+
+# Relations that hold in both directions: a reversed pair is not a wrong answer.
+symmetric_relations = ["Antonym", "P26", "P3373", "P47", "P461", "P2789"]
+
+# Relations where one expression has, as a rule, one partner. Only these give
+# completion tasks (the model writes the missing term), and only for an item
+# whose first expression has a single partner in the source's own list.
+single_answer_relations = ["P36", "P1376", "P38", "P78", "P22", "P25", "P19", "P20", "P171", "P35", "P6", "P57", "P50",
+                           "P112", "P159", "P176", "P178", "P61", "P84", "P169", "P403", "P610", "P131", "P495", "P364",
+                           "P449", "P740", "P37", "P85", "P286", "P115", "P118", "P264", "P123", "P641", "P413", "P102",
+                           "P425", "P111", "P282", "P414", "P4552", "P1308", "P562", "P119", "P179", "P272", "P407"]
+
+# Relations where a wrongly joined pair ("the first expression of one item with
+# the second of another") may well be true: classes, parts, uses, properties.
+# For these no such distractor is made.
+no_mismatched_distractor = ["AtLocation", "CapableOf", "HasA", "HasProperty", "IsA", "MadeOf", "PartOf", "UsedFor",
+                            "ReceivesAction", "CreatedBy", "P279", "P31", "P361", "P527", "P106", "P136", "P366", "P186",
+                            "P452", "P180", "P2408", "P149", "P400", "P828", "P1542", "P780", "P2175", "P2176", "P2578",
+                            "P2579", "P205", "P206", "P47", "P131", "P150", "P407", "P364", "P37", "P103", "P641", "P1995",
+                            "P2012", "P277", "P306", "P1072", "P689", "P927", "P618", "P2079", "P282", "P461", "P840",
+                            "P915", "P495", "P413", "P410", "P39", "P97", "P241", "P1034"]
+
+# Relations kept in one partition because they say the same thing in the other
+# direction, or nearly so. Relations joined by a used pair of analogous
+# relations are joined as well, by the builder.
+relation_families = [
+  ["P36", "P1376"], ["P155", "P156", "P1365", "P1366"], ["P527", "P361", "P150", "P131"], ["P40", "P22", "P25"],
+  ["P184", "P185", "P1066", "P802"], ["P2175", "P2176"], ["P2578", "P2579", "P425"], ["P127", "P1830", "P749", "P199"],
+  ["P1582", "P1672"], ["P674", "P1441"], ["P828", "P1542"], ["P279", "P31"], ["P609", "P559"], ["P403", "P974"],
+  ["P35", "P1308"], ["PartOf", "HasA"], ["IsA", "P279", "P31"], ["PartOf", "P361"], ["Antonym", "P461"],
+]
+
+# Pairs of relations that AnalogyKB names as analogous, by record number in
+# Analogous_Relation_Wikidata.json. Reviewed by reading: these are kept because
+# the two relations plainly correspond. Left out: pairs judged doubtful
+# (location of final assembly ~ place of birth, allegiance ~ dedicated to,
+# affiliation ~ sibling, operator ~ software engine, avionics ~ input method,
+# highway system ~ original network, place of birth ~ start point,
+# director ~ director/manager, and others) and pairs with too few familiar items.
+# The 20 records of three-term items are not used.
+analogous_records = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 16, 18, 23, 25, 26, 27, 28, 34, 36, 40, 41, 42, 43, 47, 49, 53,
+                     54, 64, 65, 68, 69]
+
+# Wikidata properties used, by subject. The subject also decides where a wrong
+# choice "of another relation" is taken from: the same subject where possible,
+# so that it is not given away by the kind of thing it names.
+[analogykb.wikidata_relations]
+places = ["P36", "P1376", "P38", "P37", "P78", "P35", "P6", "P131", "P150", "P47", "P610", "P206", "P403", "P194", "P85",
+          "P4552", "P974", "P201", "P177", "P205", "P931", "P1308", "P562"]
+people = ["P26", "P40", "P22", "P25", "P3373", "P19", "P20", "P69", "P106", "P54", "P102", "P108", "P463", "P641", "P413",
+          "P184", "P185", "P1066", "P802", "P737", "P800", "P39", "P53", "P119", "P103", "P607", "P241", "P410", "P97", "P647"]
+works = ["P50", "P57", "P58", "P86", "P161", "P162", "P175", "P170", "P136", "P123", "P178", "P264", "P272", "P449", "P364",
+         "P407", "P840", "P915", "P674", "P1441", "P144", "P179", "P676", "P725", "P344", "P1040", "P1431", "P84", "P149",
+         "P400", "P750", "P371", "P87", "P2438", "P155", "P156", "P2512", "P1877", "P495", "P180", "P2408", "P2554", "P2515", "P483"]
+organizations = ["P112", "P159", "P169", "P127", "P749", "P176", "P452", "P115", "P286", "P118", "P488", "P137", "P740", "P414",
+                 "P199", "P113", "P1830", "P1716", "P822", "P1037", "P1346", "P664", "P1923", "P598", "P195", "P1990", "P504",
+                 "P609", "P559", "P1427", "P1444", "P542", "P1027"]
+science = ["P279", "P31", "P361", "P527", "P171", "P461", "P186", "P366", "P61", "P138", "P2175", "P2176", "P780", "P828",
+           "P1542", "P425", "P2578", "P2579", "P111", "P282", "P277", "P306", "P880", "P516", "P618", "P689", "P927", "P2286",
+           "P2289", "P2789", "P183", "P1582", "P1672", "P1034", "P427", "P703", "P1995", "P2079", "P417", "P841", "P837",
+           "P2012", "P1072"]
+
+# --------------------------------------------------------------------------
+[story_analogy]
+# Human ratings in the file, each from 0 to 3.
+min_relation_similarity = 2.0      # the two stories share their relational structure
+max_entity_similarity_below = 2.0  # and are not about the same things
+excluded_domains = ["wordanalogy"] # made from SAT, U2, U4 and SCAN questions
+# Tasks from each domain. propara has far more qualifying pairs than the other
+# two; it is capped so that it does not crowd them out. Within a capped domain,
+# pairs are ranked by relation similarity / (1 + entity similarity).
+[story_analogy.domain_caps]
+conceptnet = 1100
+rocstories = 1100
+propara = 2400
+
+# --------------------------------------------------------------------------
+[ekar]
+explanation_tasks = 500   # questions that also give an explanation task, drawn by the seed
+
+# --------------------------------------------------------------------------
+[proparalogy]
+recognition_choices = 3
+# Records left out. "set" is gold or silver; "record_no" counts data rows from 1.
+[[proparalogy.excluded]]
+set = "silver"
+record_no = 234
+sample_id = "293How does a combustion engine work?"
+reason = "same pair of domains as the SCAN mapping respiration / combustion"
+[[proparalogy.excluded]]
+set = "silver"
+record_no = 61
+sample_id = "381How does a computer virus infect a computer?"
+reason = "same pair of domains as the SCAN mapping virus / computer virus"
+[[proparalogy.excluded]]
+set = "silver"
+record_no = 240
+sample_id = "834How does a computer virus infect a computer system?"
+reason = "same pair of domains as the SCAN mapping virus / computer virus"
+[[proparalogy.excluded]]
+set = "silver"
+record_no = 347
+sample_id = "834How does a computer virus infect a computer?"
+reason = "same pair of domains as the SCAN mapping virus / computer virus"
+[[proparalogy.excluded]]
+set = "silver"
+record_no = 69
+sample_id = "369How does a mechanical system of water pump works?"
+reason = "target reuses the authors' generation example (water pump)"
+[[proparalogy.excluded]]
+set = "silver"
+record_no = 235
+sample_id = "547How does a mechanical system of water pump works?"
+reason = "target reuses the authors' generation example (water pump)"
+[[proparalogy.excluded]]
+set = "gold"
+record_no = 183
+sample_id = "588How does a mechanical system of water pump works?"
+reason = "target reuses the authors' generation example (water pump)"

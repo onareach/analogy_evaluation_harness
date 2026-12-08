@@ -1,0 +1,316 @@
+{
+ "corpus": "AEH analogy training corpus",
+ "version": "v2",
+ "seed": 20261204,
+ "built_by": {
+  "script": "scripts/build_training_corpus_v2.py",
+  "script_sha256": "231d0bcc3f4bdf47a52604df5a55aad5c10d01cad4a38e3c6140bc1e645e9056",
+  "v1_script": "scripts/build_training_corpus.py",
+  "v1_script_sha256": "3fe9ece57aea188bd933458083131b275c5689ce267add01fcf34dc2b59f0c8e",
+  "configuration": "config/training_corpus_v2.toml",
+  "configuration_sha256": "3adcba394df982b27f39f62094d35f689c66e0a47b81eec8c14bedab0af99879",
+  "v1_configuration": "config/training_corpus_v1.toml",
+  "v1_configuration_sha256": "b44455fcb2b49712acc9edf492563376e938b12c36e3e0e5e20990763a355657"
+ },
+ "inputs": {
+  "source_files": {
+   "analogykb/Analogous_Relation_Wikidata.json": "9809b8c8a889795c3ab600e79ec6c0a76359f59b30360760635b3e68284823c5",
+   "analogykb/Same_Relation_ConceptNet.json": "73f4025aeb704d6606c4aa0f20d995c45973e48cdbe6dedd33f37b13cdf78e0a",
+   "analogykb/Same_Relation_Wikidata.json": "a9bb779a26fb8c5c02950ec72c7b16192ef1a4350e3229b820e8b75f9912fcb7",
+   "ekar_english/train.json": "2120b2fbf7c2853100c51bd73bbc3c9609c6ead21142cfdd5ff42d10f1d97766",
+   "parallelparc/github_orensul_ParallelPARC/datasets/gold_test_set/gold_set_analogies_w_challenging_distractors_w_randoms.csv": "1982b96577d5b149bdd707e87edecc0e930fbd88aee437579bc27246ac35d2f7",
+   "parallelparc/github_orensul_ParallelPARC/datasets/silver_training_set/silver_set_analogies_w_challenging_distractors_w_random.csv": "7afe13a7ec1a077ceff93ff8de37fd82602b8fdada8af15013afe0a305a8a65f",
+   "story_analogy/github_loginaway_StoryAnalogy/src/data/storyanalogy_multiple_choice.json": "17d17bb054857084f18d3dbec0cad50f89fba44665d3f05e247e1191d0173eef",
+   "story_analogy/huggingface_JoeyCheng_story_analogy/StoryAnalogy.csv": "a74f1799ec6eec32a1d82aea5e036ac70c39feb298554c05da8382bf1d80319c"
+  },
+  "evaluation_item_manifest": {
+   "path": "../results/analysis/eval_item_manifest/aeh_eval_items.jsonl",
+   "sha256": "24c321e08360d0db8d7a05e25d53ca3d5ed01e71f30250a54eeec7e13249a76f",
+   "items": 9723
+  },
+  "tokenizer": {
+   "model": "google/flan-t5-large",
+   "path": "data/exports/training_source_audit/story_analogy/tokenizer/flan-t5-large.tokenizer.json",
+   "sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+  }
+ },
+ "limits": {
+  "max_input_tokens": 512,
+  "max_output_tokens": 128
+ },
+ "targets": {
+  "total": 10000,
+  "story_analogy": 4900,
+  "analogykb": 3750,
+  "ekar": 1000,
+  "proparalogy": 800
+ },
+ "counts": {
+  "by partition": {
+   "train": 9456,
+   "validation": 1000
+  },
+  "by source": {
+   "AnalogyKB": 4091,
+   "E-KAR": 1082,
+   "ProPara-Logy": 609,
+   "StoryAnalogy": 4674
+  },
+  "by source and partition": {
+   "AnalogyKB | train": 3701,
+   "AnalogyKB | validation": 390,
+   "E-KAR | train": 971,
+   "E-KAR | validation": 111,
+   "ProPara-Logy | train": 550,
+   "ProPara-Logy | validation": 59,
+   "StoryAnalogy | train": 4234,
+   "StoryAnalogy | validation": 440
+  },
+  "by analogy form": {
+   "multi-term": 499,
+   "narrative": 4674,
+   "proportional": 4674,
+   "scientific process": 609
+  },
+  "by task": {
+   "completion": 457,
+   "explanation": 801,
+   "generation": 2233,
+   "recognition": 6965
+  },
+  "by answer kind": {
+   "reference": 3097,
+   "unique": 7359
+  },
+  "by source, form, task and partition": {
+   "AnalogyKB | proportional | completion | train": 417,
+   "AnalogyKB | proportional | completion | validation": 40,
+   "AnalogyKB | proportional | recognition | train": 3284,
+   "AnalogyKB | proportional | recognition | validation": 350,
+   "E-KAR | multi-term | explanation | train": 214,
+   "E-KAR | multi-term | explanation | validation": 22,
+   "E-KAR | multi-term | recognition | train": 238,
+   "E-KAR | multi-term | recognition | validation": 25,
+   "E-KAR | proportional | explanation | train": 245,
+   "E-KAR | proportional | explanation | validation": 32,
+   "E-KAR | proportional | recognition | train": 274,
+   "E-KAR | proportional | recognition | validation": 32,
+   "ProPara-Logy | scientific process | explanation | train": 261,
+   "ProPara-Logy | scientific process | explanation | validation": 27,
+   "ProPara-Logy | scientific process | recognition | train": 289,
+   "ProPara-Logy | scientific process | recognition | validation": 32,
+   "StoryAnalogy | narrative | generation | train": 2014,
+   "StoryAnalogy | narrative | generation | validation": 219,
+   "StoryAnalogy | narrative | recognition | train": 2220,
+   "StoryAnalogy | narrative | recognition | validation": 221
+  }
+ },
+ "underlying_material": {
+  "AnalogyKB": {
+   "tasks": 4091,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 4091,
+   "source records drawn on for analogies": 193,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 8182,
+   "partition groups": 134,
+   "partition groups in validation": 18
+  },
+  "E-KAR": {
+   "tasks": 1082,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 614,
+   "source records drawn on for analogies": 614,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 614,
+   "partition groups": 597,
+   "partition groups in validation": 56
+  },
+  "StoryAnalogy": {
+   "tasks": 4674,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 4674,
+   "source records drawn on for analogies": 4674,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 4674,
+   "partition groups": 3717,
+   "partition groups in validation": 363
+  },
+  "ProPara-Logy": {
+   "tasks": 609,
+   "distinct analogies (one base-and-answer pairing, question, story pair or process pair)": 349,
+   "source records drawn on for analogies": 349,
+   "source items drawn on for analogies (AnalogyKB: list entries)": 349,
+   "partition groups": 78,
+   "partition groups in validation": 11
+  }
+ },
+ "train_validation_overlap": {
+  "groups in both partitions": 0,
+  "source pairings (AnalogyKB items; E-KAR stems and answers) in both partitions": 0,
+  "stories or paragraphs in both partitions": 0,
+  "sentences of five or more words in both partitions": 0,
+  "single expressions of proportional examples in both partitions (ordinary shared vocabulary; not prevented)": {
+   "count": 708,
+   "of validation expressions": 1725
+  },
+  "source items in both partitions, wrong choices included": 0
+ },
+ "files": {
+  "excluded_records.tsv": {
+   "sha256": "e501f805faab3b058067051b68c065d715163ad8fdde75402d39423ca267d27c",
+   "bytes": 1577092
+  },
+  "exclusion_report.json": {
+   "sha256": "614f24bd2de11c23581727c607e1e7af4ab3b74be3a66446bf461379f9b48135",
+   "bytes": 4332
+  },
+  "length_report.json": {
+   "sha256": "50b1c0f80727d58e02ed44bcbe494591b7a3fa0b9c5fdb5fdb211dae03778ac1",
+   "bytes": 4664
+  },
+  "overlap_findings.json": {
+   "sha256": "f667cc25258827f26e3f6fd834bb2b862cf2208c0c2593a226a42cc5427af55e",
+   "bytes": 459
+  },
+  "partition_manifest.tsv": {
+   "sha256": "85378845a5519910f13c8cff92df151c15e735039cdfa563b966a6d6dedf4931",
+   "bytes": 1239968
+  },
+  "representative_examples.jsonl": {
+   "sha256": "1aaa028613856424fd8d5971d9822b136caa3eca84ae599f455b6a02a9709408",
+   "bytes": 84913,
+   "examples": 30
+  },
+  "train.jsonl": {
+   "sha256": "b1a0b467448d1ecfd1e2eede400528942d1b156665df6ca5279af6708acd8b4c",
+   "bytes": 30671943,
+   "examples": 9456
+  },
+  "validation.jsonl": {
+   "sha256": "f9596d5960412f645c1e396da93d7ced354fd62da2637b96ef9a7deff24638ca",
+   "bytes": 3244188,
+   "examples": 1000
+  }
+ },
+ "description": "AI-vetted: every example was accepted by an AI judge under the prompt named below; each example names its judge under 'vetting'. Two judging models are represented. Not human-validated and not a gold standard.",
+ "vetting": {
+  "files": {
+   "candidates": {
+    "path": "docs/training_corpus/v2/vetting_candidates.tsv",
+    "sha256": "92ac2272a2c43028a8557769b18595a9e28d7d6b33ed087feb536074addab143"
+   },
+   "judgments": {
+    "path": "docs/training_corpus/v2/vetting_judgments.jsonl",
+    "sha256": "5b638be19cd6553d8b5b0a1d7e5bc34fb6f30e5c159f6b6688356b0a9c82ab73"
+   },
+   "judge_prompt": {
+    "path": "config/vetting_judge_prompt_v2.md",
+    "sha256": "ca7e7ef022eaf9b6b0e5cb4986ebeb684b8fe28ba57b11f752ec6de9c435ec98"
+   }
+  },
+  "candidates_judged": 13876,
+  "second_judgments_of_the_audit": 1389,
+  "by source, form and task": {
+   "AnalogyKB | proportional | completion": {
+    "ACCEPT": 460,
+    "QUESTIONABLE": 129,
+    "REJECT": 66,
+    "accepted, then not accepted by the second judge of the audit": 3
+   },
+   "AnalogyKB | proportional | recognition": {
+    "ACCEPT": 3642,
+    "REJECT": 287,
+    "QUESTIONABLE": 384,
+    "accepted, then not accepted by the second judge of the audit": 8
+   },
+   "E-KAR | multi-term | explanation": {
+    "ACCEPT": 237,
+    "QUESTIONABLE": 37,
+    "REJECT": 25,
+    "accepted, then not accepted by the second judge of the audit": 1
+   },
+   "E-KAR | multi-term | recognition": {
+    "ACCEPT": 265,
+    "QUESTIONABLE": 71,
+    "REJECT": 21,
+    "accepted, then not accepted by the second judge of the audit": 2
+   },
+   "E-KAR | proportional | explanation": {
+    "ACCEPT": 278,
+    "REJECT": 37,
+    "QUESTIONABLE": 60,
+    "accepted, then not accepted by the second judge of the audit": 1
+   },
+   "E-KAR | proportional | recognition": {
+    "ACCEPT": 310,
+    "QUESTIONABLE": 110,
+    "REJECT": 41,
+    "accepted, then not accepted by the second judge of the audit": 4
+   },
+   "ProPara-Logy | scientific process | explanation": {
+    "ACCEPT": 290,
+    "QUESTIONABLE": 79,
+    "REJECT": 213,
+    "accepted, then not accepted by the second judge of the audit": 2
+   },
+   "ProPara-Logy | scientific process | recognition": {
+    "ACCEPT": 323,
+    "QUESTIONABLE": 85,
+    "REJECT": 186,
+    "accepted, then not accepted by the second judge of the audit": 2
+   },
+   "StoryAnalogy | narrative | generation": {
+    "REJECT": 448,
+    "ACCEPT": 2240,
+    "QUESTIONABLE": 399,
+    "accepted, then not accepted by the second judge of the audit": 7
+   },
+   "StoryAnalogy | narrative | recognition": {
+    "ACCEPT": 2452,
+    "REJECT": 346,
+    "QUESTIONABLE": 355,
+    "accepted, then not accepted by the second judge of the audit": 11
+   }
+  },
+  "accepted": 10456,
+  "accepted by production judge": {
+   "claude-fable-5.2 (Cursor subagent)": 851,
+   "gpt-6.1-sol (low effort, API)": 9605
+  },
+  "accepted and audited, by the two judges": {
+   "claude-fable-5.2 (Cursor subagent), audited by gpt-6.1-sol (low effort, API)": 80,
+   "gpt-6.1-sol (low effort, API), audited by gpt-6.1-sol (low effort, API)": 915
+  },
+  "audit, production judgment then audit judgment": {
+   "claude-fable-5.2 (Cursor subagent), audited by gpt-6.1-sol (low effort, API)": {
+    "ACCEPT then ACCEPT": 80,
+    "ACCEPT then QUESTIONABLE": 4,
+    "ACCEPT then REJECT": 3,
+    "QUESTIONABLE then ACCEPT": 7,
+    "QUESTIONABLE then QUESTIONABLE": 4,
+    "QUESTIONABLE then REJECT": 7,
+    "REJECT then REJECT": 4
+   },
+   "gpt-6.1-sol (low effort, API), audited by gpt-6.1-sol (low effort, API)": {
+    "ACCEPT then ACCEPT": 915,
+    "ACCEPT then QUESTIONABLE": 27,
+    "ACCEPT then REJECT": 7,
+    "QUESTIONABLE then ACCEPT": 45,
+    "QUESTIONABLE then QUESTIONABLE": 101,
+    "QUESTIONABLE then REJECT": 22,
+    "REJECT then ACCEPT": 7,
+    "REJECT then QUESTIONABLE": 23,
+    "REJECT then REJECT": 133
+   }
+  },
+  "audit rule": "an accepted example that the second judge did not accept is left out; a second judgment never admits an example the production judgment did not accept",
+  "validation examples taken out for sharing text with a training example": 0,
+  "released by stage": {
+   "analogykb_more": 1545,
+   "refined": 344,
+   "second_tasks": 423,
+   "story_reserve": 1268,
+   "v1": 6876
+  },
+  "released by production judge": {
+   "claude-fable-5.2 (Cursor subagent)": 851,
+   "gpt-6.1-sol (low effort, API)": 9605
+  },
+  "released derived tasks": 344
+ }
+}

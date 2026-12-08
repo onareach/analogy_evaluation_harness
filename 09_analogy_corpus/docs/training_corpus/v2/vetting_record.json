@@ -1,0 +1,1112 @@
+{
+ "judges": {
+  "openai:gpt-6.1-sol:low:10-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-sol, reasoning effort low, 10 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 10,
+    "max_output_tokens": 6000,
+    "model": "gpt-6.1-sol",
+    "model_returned": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "audit": 1380,
+    "cal_sol_low_b10": 400,
+    "cal_sol_low_b10r": 100,
+    "first": 12778
+   }
+  },
+  "openai:gpt-6.1-sol:low:9-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-sol, reasoning effort low, 9 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 9,
+    "max_output_tokens": 5500,
+    "model": "gpt-6.1-sol",
+    "model_returned": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "audit": 9,
+    "first": 9
+   }
+  },
+  "openai:gpt-6-luna:low:1-per-request": {
+   "description": "OpenAI API (responses), model gpt-6-luna, reasoning effort low, 1 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 1,
+    "max_output_tokens": 1500,
+    "model": "gpt-6-luna",
+    "model_returned": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "cal_luna_low_b1": 100
+   }
+  },
+  "openai:gpt-6-luna:low:10-per-request": {
+   "description": "OpenAI API (responses), model gpt-6-luna, reasoning effort low, 10 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 10,
+    "max_output_tokens": 6000,
+    "model": "gpt-6-luna",
+    "model_returned": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "cal_luna_low_b10": 400,
+    "cal_luna_low_b10r": 100
+   }
+  },
+  "openai:gpt-6-luna:medium:10-per-request": {
+   "description": "OpenAI API (responses), model gpt-6-luna, reasoning effort medium, 10 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 10,
+    "max_output_tokens": 6000,
+    "model": "gpt-6-luna",
+    "model_returned": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "medium",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "cal_luna_medium_b10": 400
+   }
+  },
+  "openai:gpt-6.1-terra:low:1-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-terra, reasoning effort low, 1 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 1,
+    "max_output_tokens": 1500,
+    "model": "gpt-6.1-terra",
+    "model_returned": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "cal_terra_low_b1": 100
+   }
+  },
+  "openai:gpt-6.1-terra:low:10-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-terra, reasoning effort low, 10 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 10,
+    "max_output_tokens": 6000,
+    "model": "gpt-6.1-terra",
+    "model_returned": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "cal_terra_low_b10": 400,
+    "cal_terra_low_b10r": 100
+   }
+  },
+  "openai:gpt-6.1-terra:medium:10-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-terra, reasoning effort medium, 10 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 10,
+    "max_output_tokens": 6000,
+    "model": "gpt-6.1-terra",
+    "model_returned": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "medium",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "cal_terra_medium_b10": 400
+   }
+  },
+  "cursor-subagent:claude-fable-5.2": {
+   "description": "Cursor subagent (generalPurpose) on the model of the coordinating session, which reports itself as Claude Fable 5.2; own knowledge only, no tools but file reading and writing",
+   "config": null,
+   "judgments": {
+    "check1": 90,
+    "check2": 90,
+    "first": 1080
+   }
+  },
+  "openai:gpt-6.1-sol:low:2-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-sol, reasoning effort low, 2 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 2,
+    "max_output_tokens": 2000,
+    "model": "gpt-6.1-sol",
+    "model_returned": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "first": 2
+   }
+  },
+  "openai:gpt-6.1-sol:low:1-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-sol, reasoning effort low, 1 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 1,
+    "max_output_tokens": 1500,
+    "model": "gpt-6.1-sol",
+    "model_returned": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "first": 2
+   }
+  },
+  "openai:gpt-6.1-sol:low:5-per-request": {
+   "description": "OpenAI API (responses), model gpt-6.1-sol, reasoning effort low, 5 example(s) in the request; own knowledge only, no tools",
+   "config": {
+    "api": "responses",
+    "examples_in_request": 5,
+    "max_output_tokens": 3500,
+    "model": "gpt-6.1-sol",
+    "model_returned": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low",
+    "request_format_sha256": "278758ac630a2556b8bc918ca790c847d5f152ebc8e858c05843b80f52c2bad5"
+   },
+   "judgments": {
+    "first": 5
+   }
+  }
+ },
+ "prompt": {
+  "file": "config/vetting_judge_prompt_v2.md",
+  "version": "2",
+  "sha256": "ca7e7ef022eaf9b6b0e5cb4986ebeb684b8fe28ba57b11f752ec6de9c435ec98"
+ },
+ "batch_size_of_cursor_jobs": 30,
+ "batches_per_cursor_judge": 3,
+ "stages": [
+  {
+   "added": "2026-12-04T22:43:02Z",
+   "candidates": 9199,
+   "from": "data/exports/training_corpus/vetting/v2/tmp/v1_all.jsonl",
+   "sha256": "42537367bda40b82b119065039511c0d970472f5171fb1862c438a054d251f14",
+   "stage": "v1"
+  },
+  {
+   "added": "2026-12-05T01:12:21Z",
+   "candidates": 1735,
+   "from": "data/exports/training_corpus/vetting/v2/generated/story_reserve.jsonl",
+   "sha256": "ba3d6533c400aa76419b04bcf700068effe1a38551ad8ff3f0de23b7b456db9b",
+   "stage": "story_reserve"
+  },
+  {
+   "added": "2026-12-05T01:40:17Z",
+   "candidates": 1889,
+   "from": "data/exports/training_corpus/vetting/v2/generated/analogykb_more.jsonl",
+   "sha256": "6f5cc7fc779ac7d4e90fa397b1271042bfc373c0cb0ce31c64dd8391e2874cc6",
+   "stage": "analogykb_more"
+  },
+  {
+   "added": "2026-12-05T01:40:20Z",
+   "candidates": 661,
+   "from": "data/exports/training_corpus/vetting/v2/generated/second_tasks.jsonl",
+   "sha256": "07f3827b0dc7edd0356f429bb36ef1904e771bfc687f2be4042fba675e77d0cf",
+   "stage": "second_tasks"
+  },
+  {
+   "added": "2026-12-05T01:55:24Z",
+   "candidates": 392,
+   "from": "data/exports/training_corpus/vetting/v2/generated/refined.jsonl",
+   "sha256": "bb5cb0b04ec2fb5136ee131fb5dd1bbb1a78c5011949e5e932f6741136d2e194",
+   "stage": "refined"
+  }
+ ],
+ "jobs": [
+  {
+   "job": 1,
+   "round": 1,
+   "pass": "check1",
+   "created": "2026-12-04T22:43:03Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 2,
+   "round": 2,
+   "pass": "check2",
+   "created": "2026-12-04T22:43:05Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 3,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 4,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 5,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 6,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 7,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 8,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 9,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 10,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 11,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 12,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 13,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 14,
+   "round": 3,
+   "pass": "first",
+   "created": "2026-12-04T22:52:42Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 15,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 16,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 17,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 18,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 19,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 20,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 21,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 22,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 23,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 24,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 25,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 26,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 27,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 28,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 29,
+   "round": 4,
+   "pass": "first",
+   "created": "2026-12-04T23:00:43Z",
+   "examples": 90,
+   "judge": null,
+   "batch_size": 30
+  },
+  {
+   "job": 30,
+   "round": 5,
+   "pass": "cal_luna_low_b10",
+   "created": "2026-12-05T00:27:21Z",
+   "examples": 400,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 31,
+   "round": 6,
+   "pass": "cal_terra_low_b10",
+   "created": "2026-12-05T00:28:30Z",
+   "examples": 400,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 32,
+   "round": 7,
+   "pass": "cal_luna_low_b1",
+   "created": "2026-12-05T00:29:58Z",
+   "examples": 100,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 1
+  },
+  {
+   "job": 33,
+   "round": 8,
+   "pass": "cal_luna_low_b10r",
+   "created": "2026-12-05T00:30:34Z",
+   "examples": 100,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 34,
+   "round": 9,
+   "pass": "cal_terra_low_b1",
+   "created": "2026-12-05T00:30:50Z",
+   "examples": 100,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 1
+  },
+  {
+   "job": 35,
+   "round": 10,
+   "pass": "cal_terra_low_b10r",
+   "created": "2026-12-05T00:31:34Z",
+   "examples": 100,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 36,
+   "round": 11,
+   "pass": "cal_sol_low_b10",
+   "created": "2026-12-05T00:32:33Z",
+   "examples": 400,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 37,
+   "round": 12,
+   "pass": "cal_terra_medium_b10",
+   "created": "2026-12-05T00:34:15Z",
+   "examples": 400,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "reasoning_effort": "medium"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 38,
+   "round": 13,
+   "pass": "cal_luna_medium_b10",
+   "created": "2026-12-05T00:37:38Z",
+   "examples": 400,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6-luna",
+    "provider": "openai",
+    "reasoning_effort": "medium"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 39,
+   "round": 14,
+   "pass": "cal_sol_low_b10r",
+   "created": "2026-12-05T00:42:04Z",
+   "examples": 100,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 40,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 41,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 42,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 43,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 44,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 45,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 46,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 47,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 48,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 49,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 50,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 51,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 52,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 53,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 54,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 55,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 56,
+   "round": 15,
+   "pass": "first",
+   "created": "2026-12-05T01:02:20Z",
+   "examples": 41,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 57,
+   "round": 16,
+   "pass": "first",
+   "created": "2026-12-05T01:12:22Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 58,
+   "round": 16,
+   "pass": "first",
+   "created": "2026-12-05T01:12:22Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 59,
+   "round": 16,
+   "pass": "first",
+   "created": "2026-12-05T01:12:22Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 60,
+   "round": 16,
+   "pass": "first",
+   "created": "2026-12-05T01:12:22Z",
+   "examples": 235,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 61,
+   "round": 17,
+   "pass": "first",
+   "created": "2026-12-05T01:40:19Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 62,
+   "round": 17,
+   "pass": "first",
+   "created": "2026-12-05T01:40:19Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 63,
+   "round": 17,
+   "pass": "first",
+   "created": "2026-12-05T01:40:19Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 64,
+   "round": 17,
+   "pass": "first",
+   "created": "2026-12-05T01:40:19Z",
+   "examples": 389,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 65,
+   "round": 18,
+   "pass": "first",
+   "created": "2026-12-05T01:40:22Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 66,
+   "round": 18,
+   "pass": "first",
+   "created": "2026-12-05T01:40:22Z",
+   "examples": 161,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 67,
+   "round": 19,
+   "pass": "first",
+   "created": "2026-12-05T01:55:25Z",
+   "examples": 392,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 68,
+   "round": 20,
+   "pass": "audit",
+   "created": "2026-12-05T01:58:48Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 69,
+   "round": 20,
+   "pass": "audit",
+   "created": "2026-12-05T01:58:48Z",
+   "examples": 500,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  },
+  {
+   "job": 70,
+   "round": 20,
+   "pass": "audit",
+   "created": "2026-12-05T01:58:48Z",
+   "examples": 389,
+   "judge": {
+    "api": "responses",
+    "model": "gpt-6.1-sol",
+    "provider": "openai",
+    "reasoning_effort": "low"
+   },
+   "batch_size": 10
+  }
+ ],
+ "judgments": {
+  "audit": 1389,
+  "cal_luna_low_b1": 100,
+  "cal_luna_low_b10": 400,
+  "cal_luna_low_b10r": 100,
+  "cal_luna_medium_b10": 400,
+  "cal_sol_low_b10": 400,
+  "cal_sol_low_b10r": 100,
+  "cal_terra_low_b1": 100,
+  "cal_terra_low_b10": 400,
+  "cal_terra_low_b10r": 100,
+  "cal_terra_medium_b10": 400,
+  "check1": 90,
+  "check2": 90,
+  "first": 13876
+ },
+ "roles": {
+  "audit": "audit",
+  "cal_luna_low_b1": "calibration",
+  "cal_luna_low_b10": "calibration",
+  "cal_luna_low_b10r": "calibration",
+  "cal_luna_medium_b10": "calibration",
+  "cal_sol_low_b10": "calibration",
+  "cal_sol_low_b10r": "calibration",
+  "cal_terra_low_b1": "calibration",
+  "cal_terra_low_b10": "calibration",
+  "cal_terra_low_b10r": "calibration",
+  "cal_terra_medium_b10": "calibration",
+  "check1": "supplementary",
+  "check2": "supplementary",
+  "first": "production"
+ },
+ "adopted_production_judgments": {
+  "cal_sol_low_b10": 78
+ },
+ "reasons": "not exported; every judgment with its reason is in data/exports/training_corpus/vetting/v2/judgments.jsonl"
+}

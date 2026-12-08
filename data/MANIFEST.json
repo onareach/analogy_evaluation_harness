@@ -1,0 +1,266 @@
+{
+  "created": "2026-11-16T18:45:45+00:00",
+  "root": "/home/ubuntu/aeh/data/raw",
+  "sources": {
+    "relbert": {
+      "kind": "huggingface",
+      "repo_id": "relbert/analogy_questions",
+      "revision": "d607d2b6dbe4cf86623fa542bc6d696e10ec3799",
+      "url": "https://huggingface.co/datasets/relbert/analogy_questions/tree/d607d2b6dbe4cf86623fa542bc6d696e10ec3799",
+      "citation": "Ushio, Espinosa-Anke, Schockaert & Camacho-Collados 2021, ACL",
+      "license": "CC-BY-NC-4.0 (per README)",
+      "files": {
+        "dataset/sat/test.jsonl": {
+          "bytes": 73701,
+          "sha256": "24a37fa9598ac47de643e6b98045987cc3b4443a82eb1832c937bfe15b438eda",
+          "rows": 337
+        },
+        "dataset/sat/valid.jsonl": {
+          "bytes": 7994,
+          "sha256": "d4bc8dfddb4bfc7bec07752602afd3438b4469b6e4c8dc096356d1db9596f1dd",
+          "rows": 37
+        },
+        "dataset/u2/test.jsonl": {
+          "bytes": 40778,
+          "sha256": "8975f03d91e49a180f4c9bc4b8b3a511804498eb377fa6cb0762ec9ee0c4f872",
+          "rows": 228
+        },
+        "dataset/u2/valid.jsonl": {
+          "bytes": 4220,
+          "sha256": "57cc2c17fce6fb817f080e1f4323eefbf371904f181635b00da209b686864081",
+          "rows": 24
+        },
+        "dataset/u4/test.jsonl": {
+          "bytes": 79426,
+          "sha256": "f2e7dc719e45347d4363b769d83b7fef47a41bf3c8c0ede21cb5b7c7cd3d1558",
+          "rows": 432
+        },
+        "dataset/u4/valid.jsonl": {
+          "bytes": 8886,
+          "sha256": "6ed6d3b84f4ce7c7230b760635befc8a25a8ebde565e69282fc50dbeea75d7c4",
+          "rows": 48
+        },
+        "dataset/google/test.jsonl": {
+          "bytes": 90525,
+          "sha256": "126f98cf2ba38c7eba407db65fa6aa0648e5668d581e367be1b186213d7348cb",
+          "rows": 500
+        },
+        "dataset/google/valid.jsonl": {
+          "bytes": 9030,
+          "sha256": "5d98c3eeffd8e5449785f5a28b2b037241425785426aad997ae88920426ea721",
+          "rows": 50
+        },
+        "dataset/bats/test.jsonl": {
+          "bytes": 420995,
+          "sha256": "5d7b723ef16086714d44eec3b3ca2f2fbf950d4980786eb6b511db6d83bbe0f0",
+          "rows": 1799
+        },
+        "dataset/bats/valid.jsonl": {
+          "bytes": 46530,
+          "sha256": "66de1f1ec9a7058029da3379e8a0b5339afb6f7bd885e8627249d5cd2d86809e",
+          "rows": 199
+        },
+        "dataset/scan/test.jsonl": {
+          "bytes": 3180529,
+          "sha256": "3389960300e96b1e4191cc14971a24799d3b3e56b4cfcf9423bd1bbb08cabd29",
+          "rows": 1616
+        },
+        "dataset/scan/valid.jsonl": {
+          "bytes": 343356,
+          "sha256": "8d0ba524ad6a527df1b8f5eec7c348fe32149e39c454559c51f5dd929eb503bd",
+          "rows": 178
+        }
+      }
+    },
+    "analobench": {
+      "kind": "huggingface",
+      "repo_id": "jhu-clsp/AnaloBench",
+      "revision": "58c09414e35f38dd010e7cc87d3e2a5d24f151cc",
+      "url": "https://huggingface.co/datasets/jhu-clsp/AnaloBench/tree/58c09414e35f38dd010e7cc87d3e2a5d24f151cc",
+      "citation": "Ye et al. 2024, EMNLP",
+      "license": "see README.md",
+      "files": {
+        "AnaloBench-T1-Subset-S1.csv": {
+          "bytes": 179818,
+          "sha256": "48183efe4a52c793596be9466177c169c4468bc048c74312d947cd42604f7ca7",
+          "rows": 340
+        },
+        "AnaloBench-T1-Full-S1.csv": {
+          "bytes": 1302577,
+          "sha256": "fd74bf2afeb397de4c01acc8faca154918bf55521180148a2264d4736272144b",
+          "rows": 2460
+        }
+      },
+      "notes": "README says 24.4k rows for T1-Full-S1; the file has 2,460 rows (Index 0-2459, 340 distinct source sentences). HF viewer agrees."
+    },
+    "ekar": {
+      "kind": "huggingface",
+      "repo_id": "jiangjiechen/ekar_english",
+      "revision": "a4aa3ae597a4308ef79cd34138a2ddeba611ed51",
+      "url": "https://huggingface.co/datasets/jiangjiechen/ekar_english/tree/a4aa3ae597a4308ef79cd34138a2ddeba611ed51",
+      "citation": "Chen et al. 2022, ACL Findings",
+      "license": "see README.md",
+      "files": {
+        "test.json": {
+          "bytes": 251487,
+          "sha256": "a71bd48e2a8bf6f523fafef3a7f052196c1f40d5d2bbc3ee71dc1f72feccd39e",
+          "rows": 262
+        },
+        "validation.json": {
+          "bytes": 110793,
+          "sha256": "36e33f104d5aca3d53dc148078c349f7fd95e88c56408a1a550f9c673379b9c3",
+          "rows": 118
+        }
+      },
+      "checks": {
+        "test_labels_present": true,
+        "test_rows_labelled": 262
+      }
+    },
+    "arn": {
+      "kind": "url",
+      "url": "https://zenodo.org/records/11044026/files/Analogical%20Reasoning%20on%20Narratives%20(ARN)%20dataset.xlsx%20-%20Sheet1.csv?download=1",
+      "zenodo_record": 11044026,
+      "citation": "Sourati, Ilievski, Sommerauer & Jiang 2024, TACL",
+      "license": "see Zenodo record page",
+      "files": {
+        "arn.csv": {
+          "bytes": 1256913,
+          "sha256": "a866fe5341ce4a29f00f24987a12278303b2b8ad788352f549b0fe051ad4a7a8",
+          "rows": 1095
+        }
+      },
+      "notes": "Paper reports 1,096 items; released CSV has 1,095 (ids 1-1096, id 753 absent). Cells far/low 294, near/low 294, far/high 254, near/high 253.",
+      "checks": {
+        "correct_answer_counts": {
+          "1": 553,
+          "2": 542
+        },
+        "cells": {
+          "far/high": 254,
+          "near/high": 253,
+          "near/low": 294,
+          "far/low": 294
+        }
+      }
+    },
+    "piqa": {
+      "kind": "url_zip",
+      "url": "https://storage.googleapis.com/ai2-mosaic/public/physicaliqa/physicaliqa-train-dev.zip",
+      "citation": "Bisk, Zellers, Le Bras, Gao & Choi 2020, AAAI",
+      "license": "see https://yonatanbisk.com/piqa/ (AFL-3.0 per the HF dataset card)",
+      "role": "non-analogy control",
+      "files": {
+        "dev.jsonl": {
+          "bytes": 580477,
+          "sha256": "a73f46cb5d72b2cc399522a79f27728a429d9b89d9a236243fcfda8c02588d54",
+          "rows": 1838
+        },
+        "dev-labels.lst": {
+          "bytes": 3676,
+          "sha256": "b4192dc3a2a0363d9d60ccf79800cbbe2f32ebb17726efdde6970e0b8131bceb",
+          "rows": 1838
+        }
+      }
+    },
+    "copa": {
+      "kind": "huggingface",
+      "repo_id": "aps/super_glue",
+      "revision": "3de24cf8022e94f4ee4b9d55a6f539891524d646",
+      "url": "https://huggingface.co/datasets/aps/super_glue/tree/3de24cf8022e94f4ee4b9d55a6f539891524d646",
+      "citation": "Roemmele, Bejan & Gordon 2011 (COPA); SuperGLUE packaging, Wang et al. 2019",
+      "license": "BSD 2-Clause (COPA, per SuperGLUE)",
+      "files": {
+        "copa/validation-00000-of-00001.parquet": {
+          "bytes": 11975,
+          "sha256": "247a7f586c5cc706eb18a15ad20f1a5b543b9c7af0df4161df138a25edc95d67",
+          "rows": 100
+        }
+      },
+      "role": "secondary diagnostic (not a control)"
+    },
+    "slog": {
+      "kind": "github",
+      "repo": "bingzhilee/SLOG",
+      "revision": "1c55df85006d58b842520c79dcb8e1b43df2836f",
+      "url": "https://github.com/bingzhilee/SLOG/tree/1c55df85006d58b842520c79dcb8e1b43df2836f",
+      "citation": "Li, Weissenhorn, Kim & Koller 2023, EMNLP (SLOG); Kim & Linzen 2020, EMNLP (COGS)",
+      "license": "see README.md in the repository",
+      "files": {
+        "data/cogs_LF/train.tsv": {
+          "bytes": 6483566,
+          "sha256": "4cd17fc70cad89bd93304bb46bf5feae10c429680783b35c0bf57bd4d4d50c04",
+          "rows": 32755
+        },
+        "data/cogs_LF/dev.tsv": {
+          "bytes": 807897,
+          "sha256": "177128c3f64be56732a102db119139bbec33a771c485a525ea0f9f4e45926a5c",
+          "rows": 4046
+        },
+        "data/cogs_LF/test.tsv": {
+          "bytes": 807426,
+          "sha256": "b880e0b534f0b050ec43a8d7ede3e3113311561451806f6b72063f4561d3872f",
+          "rows": 4046
+        },
+        "data/generalization_sets.zip": {
+          "bytes": 1659834,
+          "sha256": "99a13618b033b9f5721107f4c163d035d92a2fee340b217a5a1f6abc63842647",
+          "rows": 17000
+        },
+        "README.md": {
+          "bytes": 1408,
+          "sha256": "b08f2ca76ccb884242b8932b09c99c9f879250c666a8746f824592843dfc639a",
+          "rows": null
+        }
+      },
+      "role": "training data, condition B (semantic parsing); never used for analogy evaluation"
+    },
+    "scan_original": {
+      "kind": "github",
+      "repo": "taczin/SCAN_analogies",
+      "revision": "91cb1ef118178be2710e09d16d381ea8b1d1fab4",
+      "url": "https://github.com/taczin/SCAN_analogies/tree/91cb1ef118178be2710e09d16d381ea8b1d1fab4",
+      "citation": "Czinczoll, Yannakoudakis, Mishra & Shutova 2022, Findings of EMNLP (SCAN)",
+      "license": "MIT (LICENSE file in the repository)",
+      "files": {
+        "data/SCAN_dataset.csv": {
+          "bytes": 19988,
+          "sha256": "64fad80964c3584ad51930c70f031ede97938fa6dd716a42745ea8faa74d3c25",
+          "rows": 451
+        },
+        "LICENSE": {
+          "bytes": 1063,
+          "sha256": "e8761e80aa178c63b52e3ef81f191695500ba7ca28d1039492c073671121dc02",
+          "rows": null
+        },
+        "README.md": {
+          "bytes": 1447,
+          "sha256": "3d0cf2c984c34085fe2a0473c684fe61a22d2ac48639c7f77ba17537d5d0a2f5",
+          "rows": null
+        }
+      },
+      "role": "provenance for the scan benchmark: original domain mappings and analogy_type labels"
+    },
+    "scan_mappings": {
+      "kind": "huggingface",
+      "repo_id": "relbert/scientific_and_creative_analogy",
+      "revision": "6c1379cb6e1554f34c878040af700aa798bf9f62",
+      "url": "https://huggingface.co/datasets/relbert/scientific_and_creative_analogy/tree/6c1379cb6e1554f34c878040af700aa798bf9f62",
+      "citation": "Ushio et al. (relbert) packaging of Czinczoll et al. 2022",
+      "license": "other (dataset card); underlying data MIT",
+      "files": {
+        "data.jsonl": {
+          "bytes": 21838,
+          "sha256": "3b9cdb258e6763bc36faf296385df474f45e8bb2a788b6ac45f9db931401e9fc",
+          "rows": 45
+        },
+        "README.md": {
+          "bytes": 2699,
+          "sha256": "e4dce9bc2fbd99e6b4d3279f732991525a3c2b92f77f9c7015495fa4412ab4a7",
+          "rows": null
+        }
+      },
+      "role": "provenance for the scan benchmark: the 45 term lists relbert's scan questions enumerate"
+    }
+  }
+}

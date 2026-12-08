@@ -1,0 +1,22 @@
+{
+ "eval_string_counts": {
+  "sat:test": 1646,
+  "sat:valid": 183,
+  "u2:test": 969,
+  "u2:valid": 101,
+  "u4:test": 1768,
+  "u4:valid": 200,
+  "google:test": 1470,
+  "google:valid": 192,
+  "bats:test": 4958,
+  "bats:valid": 755,
+  "piqa:dev": 5473,
+  "copa:val": 302
+ },
+ "eval_all": 14125,
+ "exact_normalized_overlaps": 0,
+ "overlaps": [],
+ "piqa_goal_substring_in_fim_inputs": 0,
+ "substring_hits": [],
+ "status": "PASS"
+}

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or its records, please cite it as below."
+type: software
+title: "Analogy Evaluation Harness (AEH): code and records for a study of fine-tuning FLAN-T5-large on semantic parsing and analogy material"
+abstract: >-
+  Code, step-by-step procedures and text-free results for a comparison of five conditions of
+  FLAN-T5-large (the pretrained model and four kinds of fine-tuning) on eight analogy benchmarks,
+  two control sets and the SLOG semantic-parsing benchmark, with a reproducible builder for the
+  analogy training corpus.
+authors:
+  - family-names: Long
+    given-names: David
+version: "1.0.0"
+date-released: "2026-12-08"
+license: MIT
+repository-code: "https://github.com/onareach/analogy_evaluation_harness"
+keywords:
+  - analogical reasoning
+  - semantic parsing
+  - FLAN-T5
+  - evaluation
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "Analogy Evaluation Harness (AEH): code and records for a study of fine-tuning FLAN-T5-large on semantic parsing and analogy material"
+  authors:
+    - family-names: Long
+      given-names: David
+  year: 2026
+  url: "https://github.com/onareach/analogy_evaluation_harness"
+  notes: "Final project, ENG 617A, Introduction to Computational Linguistics. The course and the university do not endorse the work."
+  institution:
+    name: "University of Nevada, Reno"

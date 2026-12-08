@@ -1,0 +1,19 @@
+# Loose, portable package constraints for the Analogy Evaluation Harness.
+# Installed by scripts/setup_env.sh.  The exact versions used for the
+# reported EC2 runs are recorded in requirements-lock.txt (pip freeze);
+# that file is Python 3.13 / CUDA 13.2 specific and is a record, not an input.
+#
+# Only two bounds are deliberate:
+#   transformers>=5,<6  the code is written against 5.22; a 6.x could change the
+#                       model-loading and tokenizer interfaces the scripts rely on
+#   torch>=2.4          older builds predate the CUDA 13 wheels and behave
+#                       differently under torch.inference_mode
+torch>=2.4
+transformers>=5,<6
+datasets
+huggingface_hub
+sentencepiece
+safetensors
+accelerate
+pyyaml
+tqdm

@@ -1,0 +1,108 @@
+{
+ "n": 17000,
+ "correct": 4610,
+ "exact_match": 0.2712,
+ "by_record_type": {
+  "CP_3": {
+   "n": 1000,
+   "correct": 365,
+   "exact_match": 0.365
+  },
+  "CP_5-12": {
+   "n": 1000,
+   "correct": 12,
+   "exact_match": 0.012
+  },
+  "PP_3": {
+   "n": 1000,
+   "correct": 839,
+   "exact_match": 0.839
+  },
+  "PP_5-12": {
+   "n": 1000,
+   "correct": 101,
+   "exact_match": 0.101
+  },
+  "PP_modif_iobj": {
+   "n": 1000,
+   "correct": 397,
+   "exact_match": 0.397
+  },
+  "PP_modif_subj": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_dobj_ditransV": {
+   "n": 1000,
+   "correct": 468,
+   "exact_match": 0.468
+  },
+  "Q_iobj_ditransV": {
+   "n": 1000,
+   "correct": 282,
+   "exact_match": 0.282
+  },
+  "Q_long_mv": {
+   "n": 1000,
+   "correct": 519,
+   "exact_match": 0.519
+  },
+  "Q_modified_NPs": {
+   "n": 1000,
+   "correct": 200,
+   "exact_match": 0.2
+  },
+  "Q_subj_active": {
+   "n": 1000,
+   "correct": 977,
+   "exact_match": 0.977
+  },
+  "Q_subj_passive": {
+   "n": 1000,
+   "correct": 175,
+   "exact_match": 0.175
+  },
+  "RC_iobj_extracted": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "RC_modif_iobj": {
+   "n": 1000,
+   "correct": 275,
+   "exact_match": 0.275
+  },
+  "RC_modif_subj": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "center_embed_3": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "center_embed_5-12": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  }
+ },
+ "split": "gen",
+ "model": "selected",
+ "model_source": "/home/ubuntu/aeh/models/SLOG_FIM_convergence_v1/slog_no_fim_early_stopping/selected",
+ "model_revision": "local",
+ "prefix": "Translate this sentence into a logical form: ",
+ "decoding": {
+  "greedy": true,
+  "batch_size": 8,
+  "max_new_tokens": "longest gold in batch + 32",
+  "max_source_len": 128
+ },
+ "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal",
+ "limit": null,
+ "per_type_limit": null,
+ "gold_target_tokens_max": 972,
+ "source_tokens_max": 98
+}

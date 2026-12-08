@@ -1,0 +1,58 @@
+{
+ "n": 4046,
+ "correct": 3964,
+ "exact_match": 0.9797,
+ "by_record_type": {
+  "center_embed_2": {
+   "n": 22,
+   "correct": 18,
+   "exact_match": 0.8182
+  },
+  "center_embed_4": {
+   "n": 21,
+   "correct": 13,
+   "exact_match": 0.619
+  },
+  "cp_4": {
+   "n": 20,
+   "correct": 6,
+   "exact_match": 0.3
+  },
+  "in_distribution": {
+   "n": 3000,
+   "correct": 2986,
+   "exact_match": 0.9953
+  },
+  "object_modifying_RC": {
+   "n": 636,
+   "correct": 604,
+   "exact_match": 0.9497
+  },
+  "pp_4": {
+   "n": 57,
+   "correct": 47,
+   "exact_match": 0.8246
+  },
+  "wh_Q_simple_trans": {
+   "n": 290,
+   "correct": 290,
+   "exact_match": 1.0
+  }
+ },
+ "split": "test",
+ "model": "selected",
+ "model_source": "/home/ubuntu/aeh/models/SLOG_FIM_convergence_v1/slog_no_fim_early_stopping/selected",
+ "model_revision": "local",
+ "prefix": "Translate this sentence into a logical form: ",
+ "decoding": {
+  "greedy": true,
+  "batch_size": 8,
+  "max_new_tokens": "longest gold in batch + 32",
+  "max_source_len": 128
+ },
+ "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal",
+ "limit": null,
+ "per_type_limit": null,
+ "gold_target_tokens_max": 364,
+ "source_tokens_max": 48
+}

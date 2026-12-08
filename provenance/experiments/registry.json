@@ -1,0 +1,361 @@
+{
+ "schema": "aeh_experiment_registry",
+ "schema_version": 1,
+ "notes": [
+  "Public registry of the published experiments. It is a reduction of the study's private registry: descriptive fields only, for six experiments.",
+  "No artifact is listed. The private registry lists result files with their checksums on the author's machine; those entries are left out so that the analysis tools do not compare a reader's own result files with checksums of files the reader does not have.",
+  "A source given to the analysis tools as registry:<experiment>/<run> therefore finds nothing here; give file paths instead.",
+  "Conditions, run identifiers, programs and checkpoints are in provenance/README.md."
+ ],
+ "experiments": [
+  {
+   "id": "pretrained_baseline",
+   "kind": "evaluation",
+   "aliases": [
+    "A",
+    "Condition A",
+    "untrained",
+    "pretrained"
+   ],
+   "scientific_purpose": "Evaluate pretrained FLAN-T5 (small/base/large) on AEH Tier 1 analogy benchmarks and controls with no fine-tuning. Establishes the Condition A baseline of the research proposal.",
+   "status": "completed",
+   "date_range": {
+    "start": "2026-11-12",
+    "end": "2026-12-02",
+    "notes": "Primary Tier 1 runs 2026-11-13; SCAN full evaluation for large on 2026-11-17. Zero-shot SLOG baseline for large on 2026-12-02."
+   },
+   "model_family": "FLAN-T5",
+   "base_models": [
+    {
+     "repo_id": "google/flan-t5-small",
+     "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab"
+    },
+    {
+     "repo_id": "google/flan-t5-base",
+     "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+    },
+    {
+     "repo_id": "google/flan-t5-large",
+     "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    }
+   ],
+   "training_conditions": "none (pretrained only)",
+   "limitations": [
+    "COPA may be skipped on the Mac when pyarrow is missing.",
+    "results/A/letter_format_probe.json does not exist; letter_format_probe is under results/B/ and belongs to slog_only_pilot diagnostics.",
+    "Archive retrieval on 2026-11-21 did not re-verify S3; local staging copies are verified on the Mac only."
+   ],
+   "local_reports": [
+    "docs/baseline_results.md",
+    "docs/published_baselines.md",
+    "docs/selection_large.md",
+    "docs/results_A_large_by_benchmark.md",
+    "docs/results_A_large_by_category.md",
+    "docs/experiments/pretrained_baseline/2026-12-02_slog_zero_shot/report.md"
+   ],
+   "runs": [
+    {
+     "run_id": "flan_t5_small/2026-11-12_preliminary_smoke_tests"
+    },
+    {
+     "run_id": "flan_t5_small/2026-11-12_preliminary_70_questions"
+    },
+    {
+     "run_id": "flan_t5_base/2026-11-13_tier1_and_controls"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-12_preliminary_speed_test"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-12_prompt_selection"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-13_tier1_and_controls"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-14_preliminary_slog_test_sample"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-16_preliminary_scan_pilot"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-17_scan"
+    },
+    {
+     "run_id": "flan_t5_large/2026-11-17_diagnostic_analogy_training_prototype"
+    },
+    {
+     "run_id": "flan_t5_large/2026-12-02_slog_zero_shot"
+    }
+   ]
+  },
+  {
+   "id": "fim_v1",
+   "kind": "dataset_construction",
+   "aliases": [
+    "FLAN Instruction Mixture v1",
+    "FIM"
+   ],
+   "scientific_purpose": "Build a reproducible, contamination-filtered 12,000-example subset of the Flan Collection for instruction-rehearsal experiments.",
+   "status": "completed",
+   "date_range": {
+    "start": "2026-11-21",
+    "end": "2026-11-21",
+    "notes": "built_utc 2026-11-21T23:09:03Z (fim_v1.manifest.json)."
+   },
+   "model_family": "not_applicable",
+   "base_models": [],
+   "training_conditions": "not_applicable",
+   "limitations": [
+    "JSONL dataset files are not on the Mac under data/; only manifests/reports are.",
+    "S3 dataset archival status for fim_v1 itself is unknown from Mac documents alone."
+   ],
+   "local_reports": [
+    "docs/experiments/fim_v1/fim_v1.construction_report.md"
+   ],
+   "runs": [
+    {
+     "run_id": "fim_v1_canonical"
+    },
+    {
+     "run_id": "fim_v1_train_pilot_exheld"
+    },
+    {
+     "run_id": "instr_heldout"
+    }
+   ]
+  },
+  {
+   "id": "slog_fim_convergence_v1",
+   "kind": "training_and_evaluation",
+   "aliases": [
+    "SLOG_FIM_convergence_v1"
+   ],
+   "immutable_executed_id": "SLOG_FIM_convergence_v1",
+   "scientific_purpose": "Full-scale SLOG-only comparison of no-FIM vs interleaved FIM with validation-loss early stopping on the complete ordinary SLOG development set.",
+   "status": "completed",
+   "date_range": {
+    "start": "2026-11-22T17:09:48Z",
+    "end": "2026-11-24T03:00:32Z"
+   },
+   "model_family": "FLAN-T5",
+   "base_models": [
+    {
+     "repo_id": "google/flan-t5-large",
+     "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    }
+   ],
+   "training_conditions": "early stopping every 200 semantic updates; patience 5; min relative improve 0.001; max 5000 semantic updates; interleaved SSSSI; seed 42",
+   "limitations": [
+    "One training run per condition (seed 42): item-level tests compare two checkpoints and do not estimate seed variance.",
+    "Budget confound: the interleaved run received 1,249 FIM updates in addition to the 5,000 semantic updates.",
+    "Both runs stopped at the 5,000-update cap (capped_not_converged); the no-FIM dev loss fell by a further 14% at the last check.",
+    "The selected checkpoints differ in semantic updates (5,000 against 4,800).",
+    "No script hash was recorded at launch; executed-code identity rests on timestamps, logs and bytecode headers.",
+    "Checkpoint identity with the deleted EC2 source files and with the evaluated weights is not proven (no source hash).",
+    "S3 holds no archive manifest for this experiment; three experiment-level log objects in S3 are stale.",
+    "Structural equivalence and index-invariant F1 are not full semantic correctness."
+   ],
+   "local_reports": [
+    "docs/experiments/SLOG_FIM_convergence_v1/report.md",
+    "docs/experiments/SLOG_FIM_convergence_v1/analysis/paired_comparison_2026-11-24.md",
+    "docs/experiments/SLOG_FIM_convergence_v1/directory_map.md"
+   ],
+   "runs": [
+    {
+     "run_id": "slog_no_fim_early_stopping",
+     "schedule": "S_only",
+     "semantic_updates": 5000,
+     "fim_updates": 0,
+     "total_updates": 5000,
+     "stop_reason": "capped_not_converged"
+    },
+    {
+     "run_id": "slog_interleaved_fim_early_stopping",
+     "schedule": "interleaved SSSSI",
+     "semantic_updates": 5000,
+     "fim_updates": 1249,
+     "total_updates": 6249,
+     "stop_reason": "capped_not_converged"
+    }
+   ]
+  },
+  {
+   "id": "slog_fim_convergence_v2",
+   "kind": "training_and_evaluation",
+   "aliases": [
+    "SLOG_FIM_convergence_v2"
+   ],
+   "immutable_executed_id": "SLOG_FIM_convergence_v2",
+   "parent_experiment": "slog_fim_convergence_v1",
+   "scientific_purpose": "Continue the v1 interleaved SLOG/FIM run from 5,000 to at most 10,000 SLOG updates and measure whether analogy accuracy recovers toward the pretrained baseline while SLOG parsing is kept; screen learning rates 1e-4, 3e-4 and 1e-3 and one further seed with 2,000-update runs from pretrained weights.",
+   "status": "completed",
+   "date_range": {
+    "start": "2026-12-02T18:53:02Z",
+    "end": "2026-12-04T14:13:20Z"
+   },
+   "model_family": "FLAN-T5",
+   "base_models": [
+    {
+     "repo_id": "google/flan-t5-large",
+     "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    }
+   ],
+   "training_conditions": "v1 settings (interleaved SSSSI, batch 2 x 8, Adafactor, FP32, clip 1.0, validation every 200 semantic updates). Early-stopping rule (patience 5, min relative improve 0.001): enforced for the continuation from 5,000 to 6,000 semantic updates, recorded but not enforced from 6,000; recorded but not enforced for the 2,000-update runs. See docs/experiments/SLOG_FIM_convergence_v2/README.md",
+   "limitations": [
+    "The 2,000-update learning-rate and seed runs are screening tests.",
+    "Checkpoints on the EC2 instance store are erased if the instance is stopped; the continuation can then lose at most 1,000 semantic updates and the queue must be started again by hand."
+   ],
+   "local_reports": [
+    "docs/experiments/SLOG_FIM_convergence_v2/README.md",
+    "docs/analysis/full_program_results/report.md"
+   ],
+   "runs": [
+    {
+     "run_id": "interleaved_continuation_lr1e-4_seed42",
+     "schedule": "interleaved SSSSI",
+     "seed": 42,
+     "learning_rate": 0.0001,
+     "status": "completed"
+    },
+    {
+     "run_id": "lrscreen_lr1e-4_seed42",
+     "schedule": "interleaved SSSSI",
+     "seed": 42,
+     "learning_rate": 0.0001,
+     "status": "completed"
+    },
+    {
+     "run_id": "lrscreen_lr3e-4_seed42",
+     "schedule": "interleaved SSSSI",
+     "seed": 42,
+     "learning_rate": 0.0003,
+     "status": "completed"
+    },
+    {
+     "run_id": "lrscreen_lr1e-3_seed42",
+     "schedule": "interleaved SSSSI",
+     "seed": 42,
+     "learning_rate": 0.001,
+     "status": "completed"
+    },
+    {
+     "run_id": "lrscreen_lr1e-4_seed42_repeat",
+     "schedule": "interleaved SSSSI",
+     "seed": 42,
+     "learning_rate": 0.0001,
+     "status": "completed"
+    },
+    {
+     "run_id": "lrscreen_lr1e-4_seed43",
+     "schedule": "interleaved SSSSI",
+     "seed": 43,
+     "learning_rate": 0.0001,
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "id": "analogy_conditions_d_e",
+   "kind": "training_and_evaluation",
+   "aliases": [
+    "analogy_conditions_d_e",
+    "Condition D",
+    "Condition E1"
+   ],
+   "immutable_executed_id": "analogy_conditions_d_e",
+   "parent_experiment": "slog_fim_convergence_v2",
+   "scientific_purpose": "Train FLAN-T5-large on the vetted analogy training corpus v2 interleaved with FIM (Condition D), and on SLOG, the same analogy stream and the same FIM stream (Condition E1), each from pretrained weights and for a fixed budget, and evaluate the final checkpoints on the 8 analogy benchmarks, PIQA and COPA, SLOG test (IID) and gen (OOD), and held-out FIM.",
+   "status": "completed",
+   "date_range": {
+    "start": "2026-12-05T04:25:37Z",
+    "end": "2026-12-06T05:22:03Z"
+   },
+   "model_family": "FLAN-T5",
+   "base_models": [
+    {
+     "repo_id": "google/flan-t5-large",
+     "revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    }
+   ],
+   "training_conditions": "Batch 2 x 8 accumulated (16 examples an update), Adafactor, learning rate 1e-4 after a warm-up of 17 cycles, FP32, clip 1.0, seed 42. Analogy and FIM validation every 125 cycles, SLOG development loss every 250 (E1). Fixed budget; no early stopping; no checkpoint is selected by any benchmark result. The trainer starts only with a passing overlap report for exactly its corpus files. See docs/experiments/analogy_conditions_d_e/implementation.md",
+   "limitations": [
+    "One run and one seed per condition.",
+    "E1 has 5,000 more updates than D and a smaller share of FIM updates (1 in 7 against 1 in 3); the analogy and FIM batches are identical.",
+    "No FIM-only and no analogy-only condition.",
+    "The training corpus is AI-vetted, not human-validated.",
+    "Only the final checkpoints were evaluated on the benchmarks; analogy validation loss was lowest at cycle 500 (D) and 375 (E1).",
+    "Checkpoints on the EC2 instance store are erased if the instance is stopped; the five kept checkpoints of each run are on S3, verified."
+   ],
+   "local_reports": [
+    "docs/experiments/analogy_conditions_d_e/implementation.md",
+    "docs/experiments/analogy_conditions_d_e/feasibility.md",
+    "docs/experiments/analogy_conditions_d_e/results/final_results.md",
+    "docs/analysis/full_program_results/report.md"
+   ],
+   "runs": [
+    {
+     "run_id": "condition_d_lr1e-4_seed42",
+     "schedule": "A,A,I x 1,250 cycles",
+     "seed": 42,
+     "learning_rate": 0.0001,
+     "cycles": 1250,
+     "status": "completed"
+    },
+    {
+     "run_id": "condition_e1_lr1e-4_seed42",
+     "schedule": "S,S,A,S,S,A,I x 1,250 cycles",
+     "seed": 42,
+     "learning_rate": 0.0001,
+     "cycles": 1250,
+     "status": "completed"
+    }
+   ]
+  },
+  {
+   "id": "external_reference_gpt_6_1_sol",
+   "kind": "evaluation",
+   "aliases": [
+    "external_reference_gpt_6_1_sol",
+    "GPT-6.1-Sol external reference",
+    "Sol benchmark evaluation"
+   ],
+   "immutable_executed_id": "external_reference_gpt_6_1_sol",
+   "scientific_purpose": "Ask GPT-6.1-Sol, through the OpenAI API, the 8,105 AEH benchmark questions (8 analogy benchmarks, PIQA, COPA) as an external reference model. It is not a controlled FLAN-T5 training condition.",
+   "status": "completed",
+   "date_range": {
+    "start": "2026-12-05T17:03:45Z",
+    "end": "2026-12-05T17:55:32Z"
+   },
+   "model_family": "GPT-6.1 (proprietary, OpenAI API)",
+   "base_models": [
+    {
+     "api_model": "gpt-6.1-sol",
+     "model_string_returned": "gpt-6.1-sol",
+     "reasoning_effort": "low"
+    }
+   ],
+   "training_conditions": "none; no model is trained",
+   "limitations": [
+    "External reference only: generative answer selection against likelihood scoring; different architecture, scale and training history; unknown exposure of the model to these public benchmarks.",
+    "Answers are not deterministic: 194 of 200 identical repeated requests gave the same choice.",
+    "Batching changed the answers in the pilot, mostly on SCAN; the figures are for questions asked alone."
+   ],
+   "local_reports": [
+    "docs/experiments/external_reference_gpt_6_1_sol/README.md"
+   ],
+   "runs": [
+    {
+     "run_id": "pilot_batch10"
+    },
+    {
+     "run_id": "pilot_single"
+    },
+    {
+     "run_id": "main"
+    }
+   ]
+  }
+ ],
+ "analyses": []
+}

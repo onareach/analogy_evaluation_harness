@@ -1,0 +1,79 @@
+{
+ "what this is": "Counts of what was read and what was left out, by source and reason. excluded_records.tsv lists the records left out one by one, where a reason applies to single records.",
+ "counts": {
+  "AnalogyKB": {
+   "analogous relation pairs left out: too few usable items": 7,
+   "analogous relation pairs used": 24,
+   "excluded: a term of more than 3 words": 167509,
+   "excluded: an expression occurs in too few entries of the Wikidata file": 91349,
+   "excluded: below the familiarity floor (page views) or the weight floor": 338728,
+   "excluded: crude or offensive wording": 312,
+   "excluded: one term repeats or contains the other": 64519,
+   "excluded: the pair is a stem or a choice of an evaluation question": 406,
+   "excluded: the same two expressions already listed under another relation used here": 6670,
+   "items read in the relations used": 744398,
+   "relations left out: too few usable items": 13,
+   "relations used": 169
+  },
+  "E-KAR": {
+   "excluded: a pairing of the question is the stem or answer of an evaluation question, or the question holds both": 143,
+   "excluded: choices and stem differ in number of terms, or a term is empty": 2,
+   "excluded: the finished example holds the stem and answer of an evaluation question, or shares its text": 1,
+   "excluded: too long": 7,
+   "groups of questions sharing a stem or answer pairing": 704,
+   "questions in a group of more than one": 35,
+   "source records (questions)": 868
+  },
+  "StoryAnalogy": {
+   "excluded: domain wordanalogy: made from SAT, U2, U4 and SCAN questions": 7503,
+   "excluded: matches an evaluation question (its four terms in the two stories, or shared story text)": 41,
+   "excluded: over the cap of its domain": 1856,
+   "excluded: relation similarity under the floor, or entity similarity at or over the ceiling": 9670,
+   "excluded: shares a story with the authors' 360 multiple-choice questions": 834,
+   "groups of pairs sharing a story or sentence": 3896,
+   "largest group (pairs)": 12,
+   "qualifying pairs, conceptnet": 1071,
+   "qualifying pairs, propara": 4256,
+   "qualifying pairs, rocstories": 1013,
+   "source records (story pairs)": 24388
+  },
+  "ProPara-Logy": {
+   "excluded: matches an evaluation question (its four terms in the two paragraphs, or shared text)": 21,
+   "excluded: same pair of domains as the SCAN mapping respiration / combustion": 1,
+   "excluded: same pair of domains as the SCAN mapping virus / computer virus": 3,
+   "excluded: target reuses the authors' generation example (water pump)": 3,
+   "excluded: validation example sharing a story, paragraph or sentence with a training example": 1,
+   "given its other task because the first was too long or matched an evaluation question": 5,
+   "groups of records sharing a base or target title": 105,
+   "largest group (records)": 95,
+   "source records, gold set": 310,
+   "source records, silver set": 403
+  }
+ },
+ "notes": {
+  "analogykb_relations_too_small": [
+   "ConceptNet MadeOf",
+   "ConceptNet CreatedBy",
+   "P78 top-level Internet domain",
+   "P974 tributary",
+   "P562 central bank/issuer",
+   "P185 doctoral student",
+   "P822 mascot",
+   "P2289 venous drainage",
+   "P183 endemic to",
+   "P1672 this taxon is source of",
+   "P427",
+   "P703 found in taxon",
+   "P2012 cuisine"
+  ],
+  "analogykb_analogous_pairs_too_small": [
+   "record 2: P50 ~ P87 (606 and 14 usable items)",
+   "record 6: P676 ~ P87 (789 and 14 usable items)",
+   "record 8: P87 ~ P86 (14 and 1315 usable items)",
+   "record 11: P1037 ~ P169 (26 and 51 usable items)",
+   "record 26: P169 ~ P35 (51 and 311 usable items)",
+   "record 65: P725 ~ P2438 (1069 and 13 usable items)",
+   "record 68: P277 ~ P407 (444 and 2268 usable items)"
+  ]
+ }
+}

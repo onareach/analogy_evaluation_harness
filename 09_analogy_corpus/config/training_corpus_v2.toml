@@ -1,0 +1,65 @@
+# Training corpus v2 for AEH conditions D and E: corpus v1's candidates and
+# further candidates, kept only where an AI judge accepted them.
+# Read by scripts/build_training_corpus_v2.py. Described in docs/training_corpus_v2.md.
+#
+# Everything that decides which candidates exist is in the v1 configuration
+# (read first, unchanged) and in this file. Which candidates are released is
+# decided by the judgments recorded in docs/training_corpus/v2/.
+
+version = "v2"
+base = "config/training_corpus_v1.toml"
+release_dir = "data/exports/training_corpus/v2"
+
+# Corpus v1 as released. The builder makes v1's examples again and stops if
+# they are not these files, byte for byte.
+[v1_release]
+dir = "data/exports/training_corpus/v1"
+train_sha256 = "683cbfabf82de996ffec7a6e57f8d0d0b8e74c96b0bf17a8982196c0bec7f6ee"
+validation_sha256 = "016be4d3c76b5239de9106bfbd39ef44bad8a313b5e42f24f85d94c264b784d5"
+
+# Sizes aimed at, in accepted tasks. Targets, not quotas.
+[targets]
+total = 10000
+story_analogy = 4900
+analogykb = 3750
+ekar = 1000
+proparalogy = 800
+
+[vetting]
+# The record of the assessment: candidates with checksums, and every judgment.
+candidates = "docs/training_corpus/v2/vetting_candidates.tsv"
+judgments = "docs/training_corpus/v2/vetting_judgments.jsonl"
+judge_prompt = "config/vetting_judge_prompt_v2.md"
+
+# Further candidates.
+[more.analogykb]
+# Further tasks from each relation and each pair of analogous relations that
+# v1 used, made from items v1 did not use, in the same seeded order.
+extra_tasks_per_relation = 18
+extra_tasks_per_conceptnet_relation = 16
+extra_tasks_per_analogous_pair = 12
+# No further tasks from a relation of which the judge accepted less than this
+# share of v1's tasks: its items are too often wrong or too loosely related.
+min_accepted_share = 0.5
+
+[more.story_analogy]
+# The qualifying pairs that v1 left out because their domain was over its cap.
+use_pairs_over_domain_caps = true
+
+[more.second_tasks]
+# E-KAR: an explanation task for a question that had none in v1.
+# ProPara-Logy: the task (recognition or explanation) that v1 did not make.
+# Only where the judge found the analogy itself sound in the first task.
+ekar = true
+proparalogy = true
+
+[more.refinements]
+# A derived task for a candidate whose analogy the judge found sound and whose
+# only fault is in the way the task is put. The original candidate is kept as
+# it was (and is not released); the derived task is judged afresh.
+#   competing choice -> the competing wrong choices are replaced by fresh ones
+#                       (E-KAR: one competing choice is removed, three remain);
+#   AnalogyKB completion whose answer needs a context or is not the only one
+#                    -> the same analogy as a recognition task.
+replace_competing_choices = true
+completion_to_recognition = true

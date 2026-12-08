@@ -1,0 +1,708 @@
+{
+ "judgments": {
+  "all": 17945,
+  "by role": {
+   "supplementary": 180,
+   "production": 13876,
+   "calibration": 2500,
+   "audit": 1389
+  },
+  "by role, pass and judge": {
+   "audit": {
+    "audit": {
+     "gpt-6.1-sol (low effort, API)": 1389
+    }
+   },
+   "calibration": {
+    "cal_luna_low_b1": {
+     "gpt-6-luna (low effort, API)": 100
+    },
+    "cal_luna_low_b10": {
+     "gpt-6-luna (low effort, API)": 400
+    },
+    "cal_luna_low_b10r": {
+     "gpt-6-luna (low effort, API)": 100
+    },
+    "cal_luna_medium_b10": {
+     "gpt-6-luna (medium effort, API)": 400
+    },
+    "cal_sol_low_b10": {
+     "gpt-6.1-sol (low effort, API)": 400
+    },
+    "cal_sol_low_b10r": {
+     "gpt-6.1-sol (low effort, API)": 100
+    },
+    "cal_terra_low_b1": {
+     "gpt-6.1-terra (low effort, API)": 100
+    },
+    "cal_terra_low_b10": {
+     "gpt-6.1-terra (low effort, API)": 400
+    },
+    "cal_terra_low_b10r": {
+     "gpt-6.1-terra (low effort, API)": 100
+    },
+    "cal_terra_medium_b10": {
+     "gpt-6.1-terra (medium effort, API)": 400
+    }
+   },
+   "production": {
+    "first": {
+     "claude-fable-5.2 (Cursor subagent)": 1080,
+     "gpt-6.1-sol (low effort, API)": 12796
+    }
+   },
+   "supplementary": {
+    "check1": {
+     "claude-fable-5.2 (Cursor subagent)": 90
+    },
+    "check2": {
+     "claude-fable-5.2 (Cursor subagent)": 90
+    }
+   }
+  }
+ },
+ "candidates": {
+  "registered": 13876,
+  "with a production judgment": 13876,
+  "by stage": {
+   "analogykb_more": 1889,
+   "refined": 392,
+   "second_tasks": 661,
+   "story_reserve": 1735,
+   "v1": 9199
+  },
+  "production judgments adopted from a calibration pass": 78
+ },
+ "production": {
+  "by judge": {
+   "claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 858,
+    "QUESTIONABLE": 180,
+    "REJECT": 42
+   },
+   "gpt-6.1-sol (low effort, API)": {
+    "REJECT": 1628,
+    "QUESTIONABLE": 1529,
+    "ACCEPT": 9639
+   }
+  },
+  "by stage": {
+   "analogykb_more": {
+    "QUESTIONABLE": 196,
+    "REJECT": 143,
+    "ACCEPT": 1550
+   },
+   "refined": {
+    "ACCEPT": 344,
+    "QUESTIONABLE": 42,
+    "REJECT": 6
+   },
+   "second_tasks": {
+    "ACCEPT": 425,
+    "QUESTIONABLE": 97,
+    "REJECT": 139
+   },
+   "story_reserve": {
+    "QUESTIONABLE": 206,
+    "ACCEPT": 1271,
+    "REJECT": 258
+   },
+   "v1": {
+    "ACCEPT": 6907,
+    "QUESTIONABLE": 1168,
+    "REJECT": 1124
+   }
+  },
+  "by cell and judge": {
+   "AnalogyKB | proportional | completion | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 21,
+    "REJECT": 5,
+    "QUESTIONABLE": 11
+   },
+   "AnalogyKB | proportional | completion | gpt-6.1-sol (low effort, API)": {
+    "QUESTIONABLE": 118,
+    "ACCEPT": 439,
+    "REJECT": 61
+   },
+   "AnalogyKB | proportional | recognition | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 239,
+    "REJECT": 13,
+    "QUESTIONABLE": 47
+   },
+   "AnalogyKB | proportional | recognition | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 274,
+    "ACCEPT": 3403,
+    "QUESTIONABLE": 337
+   },
+   "E-KAR | multi-term | explanation | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 25,
+    "QUESTIONABLE": 4,
+    "REJECT": 1
+   },
+   "E-KAR | multi-term | explanation | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 24,
+    "ACCEPT": 212,
+    "QUESTIONABLE": 33
+   },
+   "E-KAR | multi-term | recognition | claude-fable-5.2 (Cursor subagent)": {
+    "QUESTIONABLE": 7,
+    "ACCEPT": 30
+   },
+   "E-KAR | multi-term | recognition | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 21,
+    "ACCEPT": 235,
+    "QUESTIONABLE": 64
+   },
+   "E-KAR | proportional | explanation | claude-fable-5.2 (Cursor subagent)": {
+    "QUESTIONABLE": 6,
+    "REJECT": 1,
+    "ACCEPT": 20
+   },
+   "E-KAR | proportional | explanation | gpt-6.1-sol (low effort, API)": {
+    "QUESTIONABLE": 54,
+    "REJECT": 36,
+    "ACCEPT": 258
+   },
+   "E-KAR | proportional | recognition | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 32,
+    "REJECT": 2,
+    "QUESTIONABLE": 10
+   },
+   "E-KAR | proportional | recognition | gpt-6.1-sol (low effort, API)": {
+    "ACCEPT": 278,
+    "REJECT": 39,
+    "QUESTIONABLE": 100
+   },
+   "ProPara-Logy | scientific process | explanation | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 32,
+    "REJECT": 6,
+    "QUESTIONABLE": 11
+   },
+   "ProPara-Logy | scientific process | explanation | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 207,
+    "ACCEPT": 258,
+    "QUESTIONABLE": 68
+   },
+   "ProPara-Logy | scientific process | recognition | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 21,
+    "QUESTIONABLE": 12,
+    "REJECT": 4
+   },
+   "ProPara-Logy | scientific process | recognition | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 182,
+    "QUESTIONABLE": 73,
+    "ACCEPT": 302
+   },
+   "StoryAnalogy | narrative | generation | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 219,
+    "QUESTIONABLE": 37,
+    "REJECT": 7
+   },
+   "StoryAnalogy | narrative | generation | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 441,
+    "QUESTIONABLE": 362,
+    "ACCEPT": 2021
+   },
+   "StoryAnalogy | narrative | recognition | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 219,
+    "QUESTIONABLE": 35,
+    "REJECT": 3
+   },
+   "StoryAnalogy | narrative | recognition | gpt-6.1-sol (low effort, API)": {
+    "QUESTIONABLE": 320,
+    "REJECT": 343,
+    "ACCEPT": 2233
+   }
+  },
+  "by stage and judge": {
+   "analogykb_more | gpt-6.1-sol (low effort, API)": {
+    "QUESTIONABLE": 196,
+    "REJECT": 143,
+    "ACCEPT": 1550
+   },
+   "refined | gpt-6.1-sol (low effort, API)": {
+    "ACCEPT": 344,
+    "QUESTIONABLE": 42,
+    "REJECT": 6
+   },
+   "second_tasks | gpt-6.1-sol (low effort, API)": {
+    "ACCEPT": 425,
+    "QUESTIONABLE": 97,
+    "REJECT": 139
+   },
+   "story_reserve | gpt-6.1-sol (low effort, API)": {
+    "QUESTIONABLE": 206,
+    "ACCEPT": 1271,
+    "REJECT": 258
+   },
+   "v1 | claude-fable-5.2 (Cursor subagent)": {
+    "ACCEPT": 858,
+    "QUESTIONABLE": 180,
+    "REJECT": 42
+   },
+   "v1 | gpt-6.1-sol (low effort, API)": {
+    "REJECT": 1082,
+    "QUESTIONABLE": 988,
+    "ACCEPT": 6049
+   }
+  },
+  "defects of candidates not accepted, by source": {
+   "AnalogyKB": {
+    "factual_error": 243,
+    "wrong_output": 164,
+    "unclear": 33,
+    "factual_doubt": 98,
+    "weak_correspondence": 268,
+    "needs_context": 176,
+    "inadequate_output": 11,
+    "competing_choice": 213,
+    "garbled": 13
+   },
+   "E-KAR": {
+    "unclear": 58,
+    "weak_correspondence": 177,
+    "competing_choice": 144,
+    "garbled": 19,
+    "wrong_output": 44,
+    "inadequate_output": 104,
+    "factual_doubt": 4,
+    "low_value": 3,
+    "factual_error": 57,
+    "needs_context": 12,
+    "near_duplicate": 2,
+    "surface_cue": 1
+   },
+   "ProPara-Logy": {
+    "near_duplicate": 90,
+    "competing_choice": 27,
+    "low_value": 10,
+    "inadequate_output": 64,
+    "surface_cue": 9,
+    "factual_error": 432,
+    "garbled": 3,
+    "weak_correspondence": 79,
+    "factual_doubt": 9,
+    "wrong_output": 37,
+    "unclear": 3
+   },
+   "StoryAnalogy": {
+    "weak_correspondence": 961,
+    "inadequate_output": 96,
+    "near_duplicate": 146,
+    "low_value": 18,
+    "wrong_output": 56,
+    "factual_error": 557,
+    "unclear": 124,
+    "competing_choice": 60,
+    "surface_cue": 109,
+    "garbled": 29,
+    "needs_context": 19,
+    "factual_doubt": 29
+   }
+  }
+ },
+ "derived tasks": {
+  "AnalogyKB | completion made a recognition task": {
+   "made": 101,
+   "ACCEPT": 96,
+   "QUESTIONABLE": 5
+  },
+  "AnalogyKB | wrong choices made again without the competing one": {
+   "made": 161,
+   "QUESTIONABLE": 19,
+   "ACCEPT": 139,
+   "REJECT": 3
+  },
+  "E-KAR | competing choice left out (E-KAR)": {
+   "made": 96,
+   "ACCEPT": 80,
+   "QUESTIONABLE": 14,
+   "REJECT": 2
+  },
+  "ProPara-Logy | wrong choices made again without the competing one": {
+   "made": 13,
+   "ACCEPT": 10,
+   "QUESTIONABLE": 2,
+   "REJECT": 1
+  },
+  "StoryAnalogy | wrong choices made again without the competing one": {
+   "made": 21,
+   "ACCEPT": 19,
+   "QUESTIONABLE": 2
+  }
+ },
+ "audit": {
+  "sample": {
+   "drawn": 1389,
+   "judged": 1389,
+   "strata": 20,
+   "by stratum": {
+    "AnalogyKB | proportional | completion | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 37,
+     "drawn": 4,
+     "judged": 4
+    },
+    "AnalogyKB | proportional | completion | gpt-6.1-sol (low effort, API)": {
+     "candidates": 618,
+     "drawn": 62,
+     "judged": 62
+    },
+    "AnalogyKB | proportional | recognition | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 299,
+     "drawn": 30,
+     "judged": 30
+    },
+    "AnalogyKB | proportional | recognition | gpt-6.1-sol (low effort, API)": {
+     "candidates": 4014,
+     "drawn": 401,
+     "judged": 401
+    },
+    "E-KAR | multi-term | explanation | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 30,
+     "drawn": 3,
+     "judged": 3
+    },
+    "E-KAR | multi-term | explanation | gpt-6.1-sol (low effort, API)": {
+     "candidates": 269,
+     "drawn": 27,
+     "judged": 27
+    },
+    "E-KAR | multi-term | recognition | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 37,
+     "drawn": 4,
+     "judged": 4
+    },
+    "E-KAR | multi-term | recognition | gpt-6.1-sol (low effort, API)": {
+     "candidates": 320,
+     "drawn": 32,
+     "judged": 32
+    },
+    "E-KAR | proportional | explanation | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 27,
+     "drawn": 3,
+     "judged": 3
+    },
+    "E-KAR | proportional | explanation | gpt-6.1-sol (low effort, API)": {
+     "candidates": 348,
+     "drawn": 35,
+     "judged": 35
+    },
+    "E-KAR | proportional | recognition | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 44,
+     "drawn": 4,
+     "judged": 4
+    },
+    "E-KAR | proportional | recognition | gpt-6.1-sol (low effort, API)": {
+     "candidates": 417,
+     "drawn": 42,
+     "judged": 42
+    },
+    "ProPara-Logy | scientific process | explanation | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 49,
+     "drawn": 5,
+     "judged": 5
+    },
+    "ProPara-Logy | scientific process | explanation | gpt-6.1-sol (low effort, API)": {
+     "candidates": 533,
+     "drawn": 53,
+     "judged": 53
+    },
+    "ProPara-Logy | scientific process | recognition | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 37,
+     "drawn": 4,
+     "judged": 4
+    },
+    "ProPara-Logy | scientific process | recognition | gpt-6.1-sol (low effort, API)": {
+     "candidates": 557,
+     "drawn": 56,
+     "judged": 56
+    },
+    "StoryAnalogy | narrative | generation | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 263,
+     "drawn": 26,
+     "judged": 26
+    },
+    "StoryAnalogy | narrative | generation | gpt-6.1-sol (low effort, API)": {
+     "candidates": 2824,
+     "drawn": 282,
+     "judged": 282
+    },
+    "StoryAnalogy | narrative | recognition | claude-fable-5.2 (Cursor subagent)": {
+     "candidates": 257,
+     "drawn": 26,
+     "judged": 26
+    },
+    "StoryAnalogy | narrative | recognition | gpt-6.1-sol (low effort, API)": {
+     "candidates": 2896,
+     "drawn": 290,
+     "judged": 290
+    }
+   }
+  },
+  "by pair of judges": {
+   "claude-fable-5.2 (Cursor subagent), audited by gpt-6.1-sol (low effort, API)": {
+    "kind": "cross-model agreement",
+    "audited": 109,
+    "same disposition": 88,
+    "same accept-or-not": 95,
+    "kappa of accept-or-not": 0.601,
+    "accepted by the production judgment": 87,
+    "of those, not accepted by the second judge (left out)": 7,
+    "not accepted by the production judgment": 22,
+    "of those, accepted by the second judge (they stay out)": 7,
+    "production judgment then audit judgment": {
+     "ACCEPT then ACCEPT": 80,
+     "ACCEPT then QUESTIONABLE": 4,
+     "ACCEPT then REJECT": 3,
+     "QUESTIONABLE then ACCEPT": 7,
+     "QUESTIONABLE then QUESTIONABLE": 4,
+     "QUESTIONABLE then REJECT": 7,
+     "REJECT then REJECT": 4
+    },
+    "by source": {
+     "AnalogyKB": {
+      "audited": 34,
+      "same disposition": 28,
+      "same accept-or-not": 29,
+      "kappa of accept-or-not": 0.465,
+      "accepted by the production judgment": 27,
+      "of those, not accepted by the second judge (left out)": 1,
+      "not accepted by the production judgment": 7,
+      "of those, accepted by the second judge (they stay out)": 4,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 26,
+       "ACCEPT then REJECT": 1,
+       "QUESTIONABLE then ACCEPT": 4,
+       "QUESTIONABLE then QUESTIONABLE": 1,
+       "QUESTIONABLE then REJECT": 1,
+       "REJECT then REJECT": 1
+      }
+     },
+     "E-KAR": {
+      "audited": 14,
+      "same disposition": 10,
+      "same accept-or-not": 11,
+      "kappa of accept-or-not": 0.432,
+      "accepted by the production judgment": 11,
+      "of those, not accepted by the second judge (left out)": 2,
+      "not accepted by the production judgment": 3,
+      "of those, accepted by the second judge (they stay out)": 1,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 9,
+       "ACCEPT then QUESTIONABLE": 2,
+       "QUESTIONABLE then ACCEPT": 1,
+       "QUESTIONABLE then REJECT": 1,
+       "REJECT then REJECT": 1
+      }
+     },
+     "ProPara-Logy": {
+      "audited": 9,
+      "same disposition": 3,
+      "same accept-or-not": 6,
+      "kappa of accept-or-not": 0.308,
+      "accepted by the production judgment": 3,
+      "of those, not accepted by the second judge (left out)": 1,
+      "not accepted by the production judgment": 6,
+      "of those, accepted by the second judge (they stay out)": 2,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 2,
+       "ACCEPT then REJECT": 1,
+       "QUESTIONABLE then ACCEPT": 2,
+       "QUESTIONABLE then REJECT": 3,
+       "REJECT then REJECT": 1
+      }
+     },
+     "StoryAnalogy": {
+      "audited": 52,
+      "same disposition": 47,
+      "same accept-or-not": 49,
+      "kappa of accept-or-not": 0.768,
+      "accepted by the production judgment": 46,
+      "of those, not accepted by the second judge (left out)": 3,
+      "not accepted by the production judgment": 6,
+      "of those, accepted by the second judge (they stay out)": 0,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 43,
+       "ACCEPT then QUESTIONABLE": 2,
+       "ACCEPT then REJECT": 1,
+       "QUESTIONABLE then QUESTIONABLE": 3,
+       "QUESTIONABLE then REJECT": 2,
+       "REJECT then REJECT": 1
+      }
+     }
+    }
+   },
+   "gpt-6.1-sol (low effort, API), audited by gpt-6.1-sol (low effort, API)": {
+    "kind": "same-model repeatability",
+    "audited": 1280,
+    "same disposition": 1149,
+    "same accept-or-not": 1194,
+    "kappa of accept-or-not": 0.822,
+    "accepted by the production judgment": 949,
+    "of those, not accepted by the second judge (left out)": 34,
+    "not accepted by the production judgment": 331,
+    "of those, accepted by the second judge (they stay out)": 52,
+    "production judgment then audit judgment": {
+     "ACCEPT then ACCEPT": 915,
+     "ACCEPT then QUESTIONABLE": 27,
+     "ACCEPT then REJECT": 7,
+     "QUESTIONABLE then ACCEPT": 45,
+     "QUESTIONABLE then QUESTIONABLE": 101,
+     "QUESTIONABLE then REJECT": 22,
+     "REJECT then ACCEPT": 7,
+     "REJECT then QUESTIONABLE": 23,
+     "REJECT then REJECT": 133
+    },
+    "by source": {
+     "AnalogyKB": {
+      "audited": 463,
+      "same disposition": 424,
+      "same accept-or-not": 436,
+      "kappa of accept-or-not": 0.793,
+      "accepted by the production judgment": 381,
+      "of those, not accepted by the second judge (left out)": 10,
+      "not accepted by the production judgment": 82,
+      "of those, accepted by the second judge (they stay out)": 17,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 371,
+       "ACCEPT then QUESTIONABLE": 6,
+       "ACCEPT then REJECT": 4,
+       "QUESTIONABLE then ACCEPT": 14,
+       "QUESTIONABLE then QUESTIONABLE": 29,
+       "QUESTIONABLE then REJECT": 7,
+       "REJECT then ACCEPT": 3,
+       "REJECT then QUESTIONABLE": 5,
+       "REJECT then REJECT": 24
+      }
+     },
+     "E-KAR": {
+      "audited": 136,
+      "same disposition": 119,
+      "same accept-or-not": 123,
+      "kappa of accept-or-not": 0.775,
+      "accepted by the production judgment": 94,
+      "of those, not accepted by the second judge (left out)": 6,
+      "not accepted by the production judgment": 42,
+      "of those, accepted by the second judge (they stay out)": 7,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 88,
+       "ACCEPT then QUESTIONABLE": 6,
+       "QUESTIONABLE then ACCEPT": 7,
+       "QUESTIONABLE then QUESTIONABLE": 18,
+       "QUESTIONABLE then REJECT": 1,
+       "REJECT then QUESTIONABLE": 3,
+       "REJECT then REJECT": 13
+      }
+     },
+     "ProPara-Logy": {
+      "audited": 109,
+      "same disposition": 100,
+      "same accept-or-not": 103,
+      "kappa of accept-or-not": 0.888,
+      "accepted by the production judgment": 62,
+      "of those, not accepted by the second judge (left out)": 3,
+      "not accepted by the production judgment": 47,
+      "of those, accepted by the second judge (they stay out)": 3,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 59,
+       "ACCEPT then QUESTIONABLE": 3,
+       "QUESTIONABLE then ACCEPT": 3,
+       "QUESTIONABLE then QUESTIONABLE": 5,
+       "QUESTIONABLE then REJECT": 1,
+       "REJECT then QUESTIONABLE": 2,
+       "REJECT then REJECT": 36
+      }
+     },
+     "StoryAnalogy": {
+      "audited": 572,
+      "same disposition": 506,
+      "same accept-or-not": 532,
+      "kappa of accept-or-not": 0.823,
+      "accepted by the production judgment": 412,
+      "of those, not accepted by the second judge (left out)": 15,
+      "not accepted by the production judgment": 160,
+      "of those, accepted by the second judge (they stay out)": 25,
+      "production judgment then audit judgment": {
+       "ACCEPT then ACCEPT": 397,
+       "ACCEPT then QUESTIONABLE": 12,
+       "ACCEPT then REJECT": 3,
+       "QUESTIONABLE then ACCEPT": 21,
+       "QUESTIONABLE then QUESTIONABLE": 49,
+       "QUESTIONABLE then REJECT": 13,
+       "REJECT then ACCEPT": 4,
+       "REJECT then QUESTIONABLE": 13,
+       "REJECT then REJECT": 60
+      }
+     }
+    }
+   }
+  },
+  "disagreements": 152,
+  "disagreements by outcome": {
+   "stays out: not accepted by the production judgment; the second judgment does not admit it": 59,
+   "left out: accepted, then not accepted by the second judge": 41,
+   "stays out: accepted by neither": 52
+  },
+  "defects named by the second judge for accepted candidates it did not accept": {
+   "weak_correspondence": 16,
+   "factual_error": 7,
+   "competing_choice": 7,
+   "near_duplicate": 4,
+   "surface_cue": 4,
+   "inadequate_output": 3,
+   "factual_doubt": 3,
+   "needs_context": 3,
+   "unclear": 2,
+   "garbled": 1,
+   "wrong_output": 1,
+   "low_value": 1
+  }
+ },
+ "api": {
+  "production (pass first)": {
+   "requests": 1275,
+   "failed_or_retried": 0,
+   "examples": 12718,
+   "input_tokens": 5862154,
+   "cached_input_tokens": 3269100,
+   "visible_output_tokens": 879998,
+   "reasoning_tokens": 139272,
+   "cost_usd": 17.0003,
+   "began": "2026-12-05T01:04:05Z",
+   "elapsed_minutes": 52.9,
+   "busy_minutes": 43.7,
+   "examples_per_minute": 290.8,
+   "usd_per_1000_examples": 1.337
+  },
+  "audit": {
+   "requests": 139,
+   "failed_or_retried": 0,
+   "examples": 1389,
+   "input_tokens": 639289,
+   "cached_input_tokens": 356396,
+   "visible_output_tokens": 95668,
+   "reasoning_tokens": 15681,
+   "cost_usd": 1.8562,
+   "began": "2026-12-05T01:59:00Z",
+   "elapsed_minutes": 4.0,
+   "busy_minutes": 4.0,
+   "examples_per_minute": 347.2,
+   "usd_per_1000_examples": 1.336
+  },
+  "production and audit": {
+   "requests": 1414,
+   "failed_or_retried": 0,
+   "examples": 14107,
+   "input_tokens": 6501443,
+   "cached_input_tokens": 3625496,
+   "visible_output_tokens": 975666,
+   "reasoning_tokens": 154953,
+   "cost_usd": 18.8565,
+   "began": "2026-12-05T01:04:05Z",
+   "elapsed_minutes": 58.9,
+   "busy_minutes": 47.7,
+   "examples_per_minute": 295.5,
+   "usd_per_1000_examples": 1.337
+  }
+ }
+}

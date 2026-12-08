@@ -1,0 +1,293 @@
+{
+  "rules": "word benchmarks and controls: likelihood; arn and analobench: calibrated",
+  "analogy_pooled": {
+    "benchmarks": [
+      "sat",
+      "u2",
+      "u4",
+      "google",
+      "bats",
+      "scan",
+      "arn",
+      "analobench"
+    ],
+    "n": 6167,
+    "correct": 2665,
+    "accuracy": 0.4321388033079293,
+    "macro_accuracy": 0.45309159213834926
+  },
+  "controls_pooled": {
+    "benchmarks": [
+      "piqa",
+      "copa"
+    ],
+    "n": 1938,
+    "correct": 1376,
+    "accuracy": 0.7100103199174407,
+    "macro_accuracy": 0.7100054406964091
+  },
+  "per_benchmark": {
+    "analobench": {
+      "group": "analogy",
+      "headline_rule": "calibrated",
+      "n": 280,
+      "correct": 127,
+      "accuracy": 0.45357142857142857,
+      "methods": {
+        "likelihood": {
+          "n": 280,
+          "correct": 95,
+          "accuracy": 0.3392857142857143
+        },
+        "calibrated": {
+          "n": 280,
+          "correct": 127,
+          "accuracy": 0.45357142857142857
+        },
+        "letter": {
+          "n": 280,
+          "correct": 134,
+          "accuracy": 0.4785714285714286
+        }
+      }
+    },
+    "arn": {
+      "group": "analogy",
+      "headline_rule": "calibrated",
+      "n": 975,
+      "correct": 521,
+      "accuracy": 0.5343589743589744,
+      "methods": {
+        "likelihood": {
+          "n": 975,
+          "correct": 508,
+          "accuracy": 0.521025641025641
+        },
+        "calibrated": {
+          "n": 975,
+          "correct": 521,
+          "accuracy": 0.5343589743589744
+        },
+        "letter": {
+          "n": 975,
+          "correct": 549,
+          "accuracy": 0.563076923076923
+        }
+      }
+    },
+    "bats": {
+      "group": "analogy",
+      "headline_rule": "likelihood",
+      "n": 1799,
+      "correct": 1096,
+      "accuracy": 0.6092273485269594,
+      "methods": {
+        "likelihood": {
+          "n": 1799,
+          "correct": 1096,
+          "accuracy": 0.6092273485269594
+        },
+        "calibrated": {
+          "n": 1799,
+          "correct": 830,
+          "accuracy": 0.4613674263479711
+        },
+        "letter": {
+          "n": 1799,
+          "correct": 899,
+          "accuracy": 0.49972206781545303
+        }
+      }
+    },
+    "copa": {
+      "group": "control",
+      "headline_rule": "likelihood",
+      "n": 100,
+      "correct": 71,
+      "accuracy": 0.71,
+      "methods": {
+        "likelihood": {
+          "n": 100,
+          "correct": 71,
+          "accuracy": 0.71
+        },
+        "calibrated": {
+          "n": 100,
+          "correct": 67,
+          "accuracy": 0.67
+        },
+        "letter": {
+          "n": 100,
+          "correct": 87,
+          "accuracy": 0.87
+        }
+      }
+    },
+    "google": {
+      "group": "analogy",
+      "headline_rule": "likelihood",
+      "n": 500,
+      "correct": 349,
+      "accuracy": 0.698,
+      "methods": {
+        "likelihood": {
+          "n": 500,
+          "correct": 349,
+          "accuracy": 0.698
+        },
+        "calibrated": {
+          "n": 500,
+          "correct": 293,
+          "accuracy": 0.586
+        },
+        "letter": {
+          "n": 500,
+          "correct": 238,
+          "accuracy": 0.476
+        }
+      }
+    },
+    "piqa": {
+      "group": "control",
+      "headline_rule": "likelihood",
+      "n": 1838,
+      "correct": 1305,
+      "accuracy": 0.7100108813928183,
+      "methods": {
+        "likelihood": {
+          "n": 1838,
+          "correct": 1305,
+          "accuracy": 0.7100108813928183
+        },
+        "calibrated": {
+          "n": 1838,
+          "correct": 1195,
+          "accuracy": 0.6501632208922742
+        },
+        "letter": {
+          "n": 1838,
+          "correct": 1448,
+          "accuracy": 0.7878128400435256
+        }
+      }
+    },
+    "sat": {
+      "group": "analogy",
+      "headline_rule": "likelihood",
+      "n": 337,
+      "correct": 132,
+      "accuracy": 0.3916913946587537,
+      "methods": {
+        "likelihood": {
+          "n": 337,
+          "correct": 132,
+          "accuracy": 0.3916913946587537
+        },
+        "calibrated": {
+          "n": 337,
+          "correct": 128,
+          "accuracy": 0.3798219584569733
+        },
+        "letter": {
+          "n": 337,
+          "correct": 129,
+          "accuracy": 0.3827893175074184
+        }
+      }
+    },
+    "scan": {
+      "group": "analogy",
+      "headline_rule": "likelihood",
+      "n": 1616,
+      "correct": 166,
+      "accuracy": 0.10272277227722772,
+      "methods": {
+        "likelihood": {
+          "n": 1616,
+          "correct": 166,
+          "accuracy": 0.10272277227722772
+        },
+        "calibrated": {
+          "n": 1616,
+          "correct": 220,
+          "accuracy": 0.13613861386138615
+        }
+      }
+    },
+    "u2": {
+      "group": "analogy",
+      "headline_rule": "likelihood",
+      "n": 228,
+      "correct": 97,
+      "accuracy": 0.42543859649122806,
+      "methods": {
+        "likelihood": {
+          "n": 228,
+          "correct": 97,
+          "accuracy": 0.42543859649122806
+        },
+        "calibrated": {
+          "n": 228,
+          "correct": 84,
+          "accuracy": 0.3684210526315789
+        },
+        "letter": {
+          "n": 228,
+          "correct": 84,
+          "accuracy": 0.3684210526315789
+        }
+      }
+    },
+    "u4": {
+      "group": "analogy",
+      "headline_rule": "likelihood",
+      "n": 432,
+      "correct": 177,
+      "accuracy": 0.4097222222222222,
+      "methods": {
+        "likelihood": {
+          "n": 432,
+          "correct": 177,
+          "accuracy": 0.4097222222222222
+        },
+        "calibrated": {
+          "n": 432,
+          "correct": 145,
+          "accuracy": 0.33564814814814814
+        },
+        "letter": {
+          "n": 432,
+          "correct": 187,
+          "accuracy": 0.43287037037037035
+        }
+      }
+    }
+  },
+  "jsonl_sha256": "4a8e57acc896444c818a314023f6f3319a10f79d0b5d2e37b1a9eea7f76c9fa6",
+  "command": [
+    "/home/ubuntu/aeh/env/bin/python",
+    "-m",
+    "aeh.run",
+    "--model",
+    "/opt/dlami/nvme/aeh/SLOG_FIM_convergence_v2/interleaved_continuation_lr1e-4_seed42/ckpt_S07500",
+    "--benchmarks",
+    "tier1",
+    "scan",
+    "control",
+    "--out",
+    "/home/ubuntu/aeh/results/experiments/slog_fim_convergence_v2/interleaved_continuation_lr1e-4_seed42/S07500/analogy/analogy.jsonl",
+    "--template",
+    "bare",
+    "--shots",
+    "1",
+    "--methods",
+    "likelihood",
+    "calibrated",
+    "letter",
+    "--batch-size",
+    "16",
+    "--seed",
+    "0"
+  ],
+  "problems": []
+}

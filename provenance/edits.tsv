@@ -1,0 +1,23 @@
+release_path	what_was_done	occurrences	lines_in_released_file_that_differ_from_the_original
+scripts/experiments/SLOG_FIM_convergence_v2/run_queue.py	private bucket name replaced by the environment variable AEH_S3_BUCKET	1	38
+scripts/experiments/analogy_conditions_d_e/tests/test_queue.py	folder the test looks in for the built corpus: analogy_gold -> 09_analogy_corpus	1	145
+scripts/experiments/external_reference_gpt_6_1_sol/evaluate.py	folder that holds judge_with_api.py: analogy_gold/scripts -> 09_analogy_corpus/scripts	1	62
+scripts/experiments/SLOG_FIM_convergence_v1/run_orchestrator.sh	private bucket name replaced by the environment variable AEH_S3_BUCKET	1	18,163
+scripts/experiments/SLOG_FIM_convergence_v1/run_orchestrator.sh	private bucket name replaced by the name part of AEH_S3_BUCKET	1	18,163
+09_analogy_corpus/docs/training_corpus.md	note added at the top: this is the base stage and no reported run trained on it	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	sentence about the private database removed	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	path of the private project's Python environment removed from the command	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	install command of the private project's package removed	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	three quoted AnalogyKB entries removed (the source states no licence)	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	mention of the private database removed	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	mention of the private database removed	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus.md	reference to a superseded script that is not published reworded	1	3,10,15,18,126,166,258,262
+09_analogy_corpus/docs/training_corpus_v2.md	path of the private project's Python environment removed from the command	1	28,310
+09_analogy_corpus/docs/training_corpus_v2.md	mention of private work folders and backups reworded	1	28,310
+09_analogy_corpus/docs/training_corpus_v2.md	table row naming the private backup folder removed	1	28,310
+09_analogy_corpus/tests/test_judge_with_api.py	invented key-shaped test value written as two adjacent string pieces (same value when the test runs)	6	68,69,70,126,142,147,183,195
+09_analogy_corpus/tests/test_judge_with_api.py	invented key-shaped test value inside a formatted string written in two pieces (same value when the test runs)	2	68,69,70,126,142,147,183,195
+tests/test_scan.py	skip condition added to LoaderTests for a checkout in which the SCAN question files have not been downloaded; one sentence added to the docstring; no assertion changed	1	9,10,23,28
+provenance/experiments/SLOG_FIM_convergence_v1/manifest.json	private bucket name replaced by the placeholder <private-bucket>	1	93
+09_analogy_corpus/docs/training_corpus_v2.md	references to working documents that are not part of this repository removed (calibration report, progress log, verification reports)	5	
+scripts/experiments/analogy_conditions_d_e/configs/README.md	reference to a launch script that is not part of this repository reworded	1	54

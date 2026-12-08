@@ -1,0 +1,234 @@
+{
+  "experiment_id": "analogy_conditions_d_e",
+  "run_id": "condition_e1_lr1e-4_seed42",
+  "smoke": false,
+  "stop_reason": "budget_reached",
+  "training_complete": true,
+  "seed": 42,
+  "seed_a": 42,
+  "learning_rate": 0.0001,
+  "pattern": "S,S,A,S,S,A,I",
+  "cycles_planned": 1250,
+  "cycles_done": 1250,
+  "budget": {
+    "S": 5000,
+    "A": 2500,
+    "I": 1250,
+    "total": 8750
+  },
+  "semantic_updates": 5000,
+  "analogy_updates": 2500,
+  "fim_updates": 1250,
+  "total_updates": 8750,
+  "streams": {
+    "S": {
+      "updates": 5000,
+      "micro_batches": 40000,
+      "examples": 80000,
+      "src_tokens": 1843172,
+      "tgt_tokens": 6533480,
+      "src_padded_positions": 2028176,
+      "tgt_padded_positions": 8506252,
+      "truncated_sources": 0,
+      "truncated_targets": 0,
+      "seconds": 13208.99,
+      "gpu_peak_mb": 9623,
+      "in_pattern": true,
+      "records": 32755,
+      "batches_per_epoch": 16377,
+      "epochs_completed": 2,
+      "epochs_exact": 2.4424,
+      "seconds_mean_per_update": 2.6418
+    },
+    "A": {
+      "updates": 2500,
+      "micro_batches": 20000,
+      "examples": 40000,
+      "src_tokens": 3117134,
+      "tgt_tokens": 739218,
+      "src_padded_positions": 4224332,
+      "tgt_padded_positions": 1027418,
+      "truncated_sources": 0,
+      "truncated_targets": 0,
+      "seconds": 6531.45,
+      "gpu_peak_mb": 9821,
+      "in_pattern": true,
+      "records": 9456,
+      "batches_per_epoch": 4728,
+      "epochs_completed": 4,
+      "epochs_exact": 4.2301,
+      "seconds_mean_per_update": 2.6126
+    },
+    "I": {
+      "updates": 1250,
+      "micro_batches": 10000,
+      "examples": 20000,
+      "src_tokens": 3628844,
+      "tgt_tokens": 369545,
+      "src_padded_positions": 5139066,
+      "tgt_padded_positions": 604252,
+      "truncated_sources": 0,
+      "truncated_targets": 0,
+      "seconds": 5645.69,
+      "gpu_peak_mb": 12291,
+      "in_pattern": true,
+      "records": 8522,
+      "batches_per_epoch": 4261,
+      "epochs_completed": 2,
+      "epochs_exact": 2.3469,
+      "seconds_mean_per_update": 4.5166
+    }
+  },
+  "timing": {
+    "S": {
+      "seconds_total": 13208.99,
+      "seconds_mean_per_update": 2.6418
+    },
+    "A": {
+      "seconds_total": 6531.45,
+      "seconds_mean_per_update": 2.6126
+    },
+    "I": {
+      "seconds_total": 5645.69,
+      "seconds_mean_per_update": 4.5166
+    }
+  },
+  "peak_gpu_memory_mb": {
+    "training_by_stream": {
+      "S": 9623,
+      "A": 9821,
+      "I": 12291
+    },
+    "validation": 3825
+  },
+  "validation": {
+    "history_file": "/home/ubuntu/aeh/models/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/history.json",
+    "entries": {
+      "validation_analogy": 11,
+      "validation_fim_heldout": 11,
+      "validation_slog_dev": 6,
+      "generation_analogy": 5,
+      "generation_fim_heldout": 5,
+      "generation_slog_dev_subset": 5
+    },
+    "predictions_dir": "/home/ubuntu/aeh/models/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/extra_val"
+  },
+  "final_checkpoint": "ckpt_C01250",
+  "checkpoints": {
+    "resume": {
+      "dir": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/resume",
+      "kind": "resume",
+      "cycles_done": 1250,
+      "semantic_updates": 5000,
+      "analogy_updates": 2500,
+      "fim_updates": 1250,
+      "total_updates": 8750,
+      "weights_sha256": "9b7e9d6ec3127ce0e318c3860bd6813a455b7d8ebe455d57a351df1eeccf7133",
+      "weights_bytes": 3132668808,
+      "resumable": true,
+      "created_utc": "2026-12-05T20:35:29+00:00"
+    },
+    "ckpt_C00250": {
+      "dir": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/ckpt_C00250",
+      "kind": "kept",
+      "cycles_done": 250,
+      "semantic_updates": 1000,
+      "analogy_updates": 500,
+      "fim_updates": 250,
+      "total_updates": 1750,
+      "weights_sha256": "01eb0407e22254223f234f601433f8a6b0fb5ab48e51edd1f7d81fa72caab6a2",
+      "weights_bytes": 3132668808,
+      "resumable": true,
+      "created_utc": "2026-12-05T13:43:27+00:00"
+    },
+    "ckpt_C00500": {
+      "dir": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/ckpt_C00500",
+      "kind": "kept",
+      "cycles_done": 500,
+      "semantic_updates": 2000,
+      "analogy_updates": 1000,
+      "fim_updates": 500,
+      "total_updates": 3500,
+      "weights_sha256": "d205bd39a09353c2bb460081f411f5ffda1e1a626c89edb37097f755f5e8123e",
+      "weights_bytes": 3132668808,
+      "resumable": true,
+      "created_utc": "2026-12-05T15:26:18+00:00"
+    },
+    "ckpt_C00750": {
+      "dir": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/ckpt_C00750",
+      "kind": "kept",
+      "cycles_done": 750,
+      "semantic_updates": 3000,
+      "analogy_updates": 1500,
+      "fim_updates": 750,
+      "total_updates": 5250,
+      "weights_sha256": "9be15a82515ccdf1a5aff825fa3b85b77d6e6ef88dc6d3b3a986b23aa0f82f1d",
+      "weights_bytes": 3132668808,
+      "resumable": true,
+      "created_utc": "2026-12-05T17:09:28+00:00"
+    },
+    "ckpt_C01000": {
+      "dir": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/ckpt_C01000",
+      "kind": "kept",
+      "cycles_done": 1000,
+      "semantic_updates": 4000,
+      "analogy_updates": 2000,
+      "fim_updates": 1000,
+      "total_updates": 7000,
+      "weights_sha256": "8702e6f905bc8e22814dcf555e09649b0869503b1677e421f0cb676cf130e8c8",
+      "weights_bytes": 3132668808,
+      "resumable": true,
+      "created_utc": "2026-12-05T18:53:05+00:00"
+    },
+    "ckpt_C01250": {
+      "dir": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42/ckpt_C01250",
+      "kind": "kept",
+      "cycles_done": 1250,
+      "semantic_updates": 5000,
+      "analogy_updates": 2500,
+      "fim_updates": 1250,
+      "total_updates": 8750,
+      "weights_sha256": "9b7e9d6ec3127ce0e318c3860bd6813a455b7d8ebe455d57a351df1eeccf7133",
+      "weights_bytes": 3132668808,
+      "resumable": true,
+      "created_utc": "2026-12-05T20:35:43+00:00"
+    }
+  },
+  "ckpt_root": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_e1_lr1e-4_seed42",
+  "data_sha256": {
+    "analogy_train": "b1a0b467448d1ecfd1e2eede400528942d1b156665df6ca5279af6708acd8b4c",
+    "analogy_val": "f9596d5960412f645c1e396da93d7ced354fd62da2637b96ef9a7deff24638ca",
+    "semantic_train": "4cd17fc70cad89bd93304bb46bf5feae10c429680783b35c0bf57bd4d4d50c04",
+    "semantic_dev": "177128c3f64be56732a102db119139bbec33a771c485a525ea0f9f4e45926a5c",
+    "dev_subset_ids": "b0b506b2d4ee7995f3704d3020e716832a02b35979c6bb8e3b5ae9f49a14604d",
+    "fim": "31cfedacc1dc4acd7d5bfc34c820f7b7e2141a094508b7f4b419afb33937d80b",
+    "fim_heldout": "1c44bf779f2374f0633ee71a041522c3c10868147c59288ebc15cca274f53023"
+  },
+  "code_sha256": {
+    "trainer": "cd6c705da1cd33b1f609f2c5f807fb96a05e1233f35b7b28133d40a59b676a70",
+    "streams": "08fa282df73bb75fddaec06518bcf0139ab90a7b27dcc27f663053658fed5d80",
+    "cli": "95aeb9389f670cc31a1d9d7bb9c23b22d880a9abc6b460fb65c09f061808420b",
+    "train_v2": "989f11c840f24416d4fff87fb5e8e6cd21b8419071de0f872af440af77aba636",
+    "v2_metrics": "8bcb4bdd4ee49de0fdb73e28fc3e3e7ab765bf1f4e3c84309c4bef7047818dc0",
+    "archive_run": "50e9837d8b3821846b5c6ea9f0cb04aa0c4b3d065e08af5495906ddd2beaec19",
+    "train_slog": "53b83464697c921b2d439482ae49dabf26f11018b3b999c3afdcbb7e9b03b42e",
+    "train_streams": "ce10d177d4acdd6f71dc22ba9d50726c49d6c865d29de44341fa5817126ef35f",
+    "aeh_slog": "f40183393abcd252bbe3f15c08ffcd395fefc8cd53677317015623b90858d9c4"
+  },
+  "overlap_gate": {
+    "applied": true,
+    "report": "/home/ubuntu/aeh/logs/analogy_conditions_d_e/overlap_report.json",
+    "report_sha256": "ae2c596236c07bb33be36a41389de0af20597c0d0f56ac73d8dae3c2365e79d7",
+    "status": "pass",
+    "prohibited_matches": 0,
+    "analogy_train_sha256": "b1a0b467448d1ecfd1e2eede400528942d1b156665df6ca5279af6708acd8b4c",
+    "analogy_val_sha256": "f9596d5960412f645c1e396da93d7ced354fd62da2637b96ef9a7deff24638ca",
+    "passed": true,
+    "problems": [],
+    "checked_utc": "2026-12-05T11:56:59+00:00"
+  },
+  "settings_sha256": "d74712835aa696d0f61aaf988a642ec61a12d08639416ab41cf0f73999ec40dc",
+  "resume_events": 0,
+  "wall_clock_hours_cumulative": 8.662,
+  "finished": "2026-12-05T20:36:41+00:00"
+}

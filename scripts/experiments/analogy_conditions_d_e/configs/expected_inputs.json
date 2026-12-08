@@ -1,0 +1,18 @@
+{
+ "description": "The analogy corpus and the evaluation-item manifest that conditions D and E1 use; both conditions read the same two corpus files. The queue does not start if a file differs. The corpus is analogy_gold's training corpus v2 (scripts/build_training_corpus_v2.py, config/training_corpus_v2.toml; AI-vetted, not human-validated; described in analogy_gold/docs/training_corpus_v2.md); the manifest by scripts/analysis/eval_item_manifest/export_eval_item_manifest.py. Corpus v1 (train 683cbfab..., 8281 lines; validation 016be4d3..., 918 lines) was the corpus of the smoke tests of 2026-12-04 and is not used for the runs.",
+ "corpus_version": "v2",
+ "files": {
+  "ANALOGY_TRAIN": {
+   "sha256": "b1a0b467448d1ecfd1e2eede400528942d1b156665df6ca5279af6708acd8b4c",
+   "lines": 9456
+  },
+  "ANALOGY_VAL": {
+   "sha256": "f9596d5960412f645c1e396da93d7ced354fd62da2637b96ef9a7deff24638ca",
+   "lines": 1000
+  },
+  "EVAL_MANIFEST": {
+   "sha256": "24c321e08360d0db8d7a05e25d53ca3d5ed01e71f30250a54eeec7e13249a76f",
+   "lines": 9723
+  }
+ }
+}

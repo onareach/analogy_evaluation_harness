@@ -1,0 +1,91 @@
+models:
+  small:
+    repo_id: google/flan-t5-small
+    revision: 0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab
+    parameters: 76961152
+    downloaded: '2026-11-11T23:33:58+00:00'
+  base:
+    repo_id: google/flan-t5-base
+    revision: 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
+    parameters: 247577856
+    downloaded: '2026-11-11T23:34:09+00:00'
+  large:
+    repo_id: google/flan-t5-large
+    revision: 0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a
+    parameters: 783150080
+    downloaded: '2026-11-12T19:28:19+00:00'
+study:
+  primary_model: large
+  secondary_model: base
+  development_model: small
+  optimizer: adafactor
+  precision: fp32
+  gradient_checkpointing: false
+  train_batch_size: 4
+  decided: '2026-11-12'
+  basis: scripts/train_probe.py on Tesla T4 (dev_logs/2026-11-12_train_probe_output.txt);
+    large+adafactor peak 6398 MB, 0.70 s/step, 1.17 h per COGS epoch; large+adamw does
+    not fit; checkpointing saved no memory at these sequence lengths
+eval:
+  # Defaults read by aeh.run; every key can be overridden on the command line
+  # (do not, for study runs: run_all.sh passes none).
+  # FROZEN 2026-11-12 on selection data only (relbert validation splits, 358
+  # word items; dev slices of ARN and AnaloBench, 180 story items) with model
+  # large; grid and numbers in docs/selection_large.md.  Criterion: macro-
+  # average accuracy over benchmarks.  Word: bare/likelihood best at every
+  # shot count (0.460, 0.475, 0.477); 1 vs 2 shots differ by one item, tie
+  # broken toward fewer demonstrations.  Story: raw likelihood is at chance on
+  # AnaloBench (0.267), calibrated under bare is 0.550 at 0 or 1 shot; letter
+  # under explicit is nominally higher (0.604) but depends on instruction
+  # following, which fine-tuning may remove, so it stays secondary.
+  template: bare
+  shots: 1
+  demo_draws: 3
+  methods: [likelihood, calibrated, letter]
+  primary_method:         # headline per kind; all three are always reported
+    word: likelihood
+    story: calibrated
+  rotations: 0            # letter method: 0 = every cyclic ordering
+  batch_size: 16
+  seed: 0
+  max_prompt_tokens: 1024
+  max_option_tokens: 256
+  frozen: '2026-11-12'
+  benchmarks:
+    tier1: [sat, u2, u4, google, bats, arn, analobench]
+    tier2: [scan, ekar, analobench-full]
+    # piqa = non-analogy control; copa = secondary diagnostic (cause/effect is
+    # itself a relation).  Fixed prompt frames; not part of prompt selection.
+    control: [piqa, copa]
+slog:
+  # Condition B training (scripts/train_slog.py) and logical-form evaluation
+  # (scripts/eval_slog.py).  Prototype settings, 2026-11-14: the ENG 617A
+  # Assignment 3 recipe (lr 1e-4, clip 1.0, seed 42, fp32) with the batch and
+  # optimizer choices from study: above.  NOT the final Phase 4 budget; the
+  # matched budget for B/C/D is set when C exists.
+  prefix: 'Translate this sentence into a logical form: '   # our choice, not the SLOG authors'; identical at train and eval time
+  base_model: large                 # starting checkpoint, revision pinned in models: above
+  optimizer: adafactor              # transformers.optimization.Adafactor, fixed lr, no relative step
+  learning_rate: 1.0e-4
+  warmup_updates: 50                # linear warm-up from 0 to learning_rate, then constant
+  schedule: warmup_constant
+  physical_batch_size: 4            # sequences per forward/backward pass (fits the T4, study: basis)
+  grad_accumulation: 4              # -> effective batch 16 examples per optimizer update
+  max_grad_norm: 1.0
+  epochs: 1                         # 32,755 / 16 = 2,048 optimizer updates (last batch partial)
+  max_source_len: 64                # prefix + sentence; longest training sentence is 28 words
+  max_target_len: 512               # longest training LF is 229 whitespace tokens; no truncation at 512
+  dev_subset: 512                   # fixed dev sample for periodic dev loss (seed below)
+  eval_every_updates: 128
+  checkpoint_every_updates: 512     # resumable checkpoints; the last 2 are kept
+  seed: 42
+  precision: fp32
+  max_hours: 6                      # wall-clock guard: save and exit
+  exact_match: strip and collapse whitespace runs; otherwise literal (aeh.slog.normalize_lf)
+conditions:
+  # name -> what aeh.run --model receives.  B, C, D are the folders the
+  # training scripts (Phase 4) saved to; ~ is expanded by aeh.models.resolve.
+  A: large
+  B: ~/aeh/models/B_slog      # 2026-11-14 one-epoch SLOG prototype; docs/slog_condition_b_prototype.md
+  C: null
+  D: null

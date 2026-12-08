@@ -1,0 +1,58 @@
+{
+ "n": 4046,
+ "correct": 0,
+ "exact_match": 0.0,
+ "by_record_type": {
+  "center_embed_2": {
+   "n": 22,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "center_embed_4": {
+   "n": 21,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "cp_4": {
+   "n": 20,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "in_distribution": {
+   "n": 3000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "object_modifying_RC": {
+   "n": 636,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "pp_4": {
+   "n": 57,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "wh_Q_simple_trans": {
+   "n": 290,
+   "correct": 0,
+   "exact_match": 0.0
+  }
+ },
+ "split": "test",
+ "model": "ckpt_C01250",
+ "model_source": "/opt/dlami/nvme/aeh/analogy_conditions_d_e/condition_d_lr1e-4_seed42/ckpt_C01250",
+ "model_revision": "local",
+ "prefix": "Translate this sentence into a logical form: ",
+ "decoding": {
+  "greedy": true,
+  "batch_size": 8,
+  "max_new_tokens": "longest gold in batch + 32",
+  "max_source_len": 128
+ },
+ "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal",
+ "limit": null,
+ "per_type_limit": null,
+ "gold_target_tokens_max": 364,
+ "source_tokens_max": 48
+}

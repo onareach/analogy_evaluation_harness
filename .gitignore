@@ -1,0 +1,42 @@
+# Nothing below is distributed by this repository. See NOTICE.md.
+
+# Results written by the programs (the text-free published subset is in 15_results/records/)
+/results/
+/results
+
+# Downloaded or rebuilt data: benchmarks, SLOG, FIM, the analogy corpus and its sources
+/data/raw/
+/data/fim/
+/data/analogy_corpus/
+/09_analogy_corpus/data/
+
+# Models and checkpoints
+/models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Environments and caches
+/env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials
+.aws/
+
+# Editors and operating system
+.DS_Store
+.idea/
+.vscode/
+*.swp

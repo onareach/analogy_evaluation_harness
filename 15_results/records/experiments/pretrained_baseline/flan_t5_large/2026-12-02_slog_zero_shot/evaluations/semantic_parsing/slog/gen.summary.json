@@ -1,0 +1,108 @@
+{
+ "n": 17000,
+ "correct": 0,
+ "exact_match": 0.0,
+ "by_record_type": {
+  "CP_3": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "CP_5-12": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "PP_3": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "PP_5-12": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "PP_modif_iobj": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "PP_modif_subj": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_dobj_ditransV": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_iobj_ditransV": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_long_mv": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_modified_NPs": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_subj_active": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "Q_subj_passive": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "RC_iobj_extracted": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "RC_modif_iobj": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "RC_modif_subj": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "center_embed_3": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  },
+  "center_embed_5-12": {
+   "n": 1000,
+   "correct": 0,
+   "exact_match": 0.0
+  }
+ },
+ "split": "gen",
+ "model": "large",
+ "model_source": "google/flan-t5-large",
+ "model_revision": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a",
+ "prefix": "Translate this sentence into a logical form: ",
+ "decoding": {
+  "greedy": true,
+  "batch_size": 8,
+  "max_new_tokens": "longest gold in batch + 32",
+  "max_source_len": 128
+ },
+ "comparison": "aeh.slog.normalize_lf (strip, collapse whitespace), else literal",
+ "limit": null,
+ "per_type_limit": null,
+ "gold_target_tokens_max": 972,
+ "source_tokens_max": 98
+}

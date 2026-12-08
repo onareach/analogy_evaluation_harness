@@ -1,0 +1,51 @@
+{
+ "description": "SHA-256 of the code and data that SLOG_FIM_convergence_v2 depends on. The code hashes are those of the files that ran SLOG_FIM_convergence_v1 on EC2 (recovered snapshot of 2026-11-24, confirmed identical on the instance on 2026-12-02). The queue refuses to start if any differs.",
+ "frozen_code": {
+  "aeh/__init__.py": "2ee1071788b789839222fc5bc34e51bba20d8005864997ec279c2c520c3afe65",
+  "aeh/analogy_corpus.py": "867feb971a45b06f26b3e494c5fe57e55dc612330a53e4d4b86a22f540c9656d",
+  "aeh/datasets.py": "b964f953d171614dac8f6e415a8e06035266f814312773baed2949aa52f6c3b6",
+  "aeh/models.py": "0db2395bfa48ad63f293b723bff5628c1159df2804f32c2df35d50772cb477ce",
+  "aeh/prompts.py": "ca0bb232c02ef95c290111a65d87b262da2e807bc4d184ec1b5c3572a36130ff",
+  "aeh/report.py": "96c995b4903d1fd3f35b40853f7d8bc3b9704b2bead897ec2e7338d05bd52067",
+  "aeh/run.py": "7094ae798d09aa4ce421eaff747b4a28bb24036eecae5c7419fb961554de5200",
+  "aeh/scan.py": "84cc5773c1e7c85da9c839badf9212302cf82e8663fffaea2c1a6b77ea2229a2",
+  "aeh/scoring.py": "95d59364edac076c7635bf3eba9615fdf8e858cc8b97aec1b27008aa7218458d",
+  "aeh/slog.py": "f40183393abcd252bbe3f15c08ffcd395fefc8cd53677317015623b90858d9c4",
+  "config.yaml": "79855203f20dcb53b64cd7733fe91e98c59251710c25f1a9d3b481c8120b5f75",
+  "scripts/train_slog.py": "53b83464697c921b2d439482ae49dabf26f11018b3b999c3afdcbb7e9b03b42e",
+  "scripts/train_streams.py": "ce10d177d4acdd6f71dc22ba9d50726c49d6c865d29de44341fa5817126ef35f",
+  "scripts/eval_slog.py": "494851642f10becc13f1a422b29eefc75658cdd9475c52bd4e64a84aed9ca757",
+  "scripts/fim/run_pilot_eval.py": "c4f60d9c152c6477e1646654a2237a61fc486a7c6ae8772269fa37d11196083d",
+  "scripts/experiments/SLOG_FIM_convergence_v1/enrich_predictions_for_f1.py": "4c52e59a13e4f65221e384554232b15ff5fdcc6139774ff62b9ec68a5fba3f30"
+ },
+ "added_module": {
+  "aeh/lf_relational_metrics.py": "6493c4f7e94a62f4585571624fdde7b574443cd1ec8371cebb46aca3cdf1f806"
+ },
+ "data": {
+  "SLOG_TRAIN": {
+   "sha256": "4cd17fc70cad89bd93304bb46bf5feae10c429680783b35c0bf57bd4d4d50c04",
+   "lines": 32755
+  },
+  "SLOG_DEV": {
+   "sha256": "177128c3f64be56732a102db119139bbec33a771c485a525ea0f9f4e45926a5c",
+   "lines": 4046
+  },
+  "FIM_TRAIN": {
+   "sha256": "31cfedacc1dc4acd7d5bfc34c820f7b7e2141a094508b7f4b419afb33937d80b",
+   "lines": 8522
+  },
+  "FIM_HELDOUT": {
+   "sha256": "1c44bf779f2374f0633ee71a041522c3c10868147c59288ebc15cca274f53023",
+   "lines": 200
+  }
+ },
+ "parent_checkpoint": {
+  "run": "SLOG_FIM_convergence_v1/slog_interleaved_fim_early_stopping",
+  "folder": "resume",
+  "semantic_updates": 5000,
+  "total_updates": 6249,
+  "dev_loss_recorded": 0.001129,
+  "model.safetensors": "c718978b1d78739c7d2913d4a753fbfadf5000abc9f3d3141cf5a0d6e53c49db",
+  "training_state.pt": "b060c4e7e0b8980be6404a26d2567a98ea019894d0050342026496dc5a0bda4e"
+ }
+}
